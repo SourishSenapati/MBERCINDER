@@ -101,8 +101,7 @@ MBERCINDER/
 │   ├── run_sustained_470.py               # 3+1 heterogeneous CUDA/OpenCL/CPU campaign orchestrator
 │   ├── system_guardian.py                 # Asynchronous thermal & Windows memory-commit guardian
 │   ├── finalize_rbfe_submissions.py       # Birge-calibrated Laplacian MLE & deliverables builder
-│   ├── generate_paper_figures.py          # Telemetry, parity, hysteresis, and concordance plot suite
-│   └── generate_intermediate_lean4_pdf_report.py # Legacy ReportLab prototype (superseded by paper.tex)
+│   └── generate_paper_figures.py          # Telemetry, parity, hysteresis, and concordance plot suite
 ├── data/
 │   ├── datasets/                          # Blinded 54-compound CSV & 2.6 A crystal reference PDB
 │   ├── chembl_flavivirus_ns2b_ns3_clean.csv # Public ChEMBL benchmark (N=708, 0 test overlap)
