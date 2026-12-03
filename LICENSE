@@ -1,0 +1,66 @@
+MBERCinder Dual-Layer Open Scientific License
+Copyright (c) 2026 Sourish Senapati (Jadavpur University, Kolkata, India)
+
+========================================================================
+PART 1: MBERCINDER PIPELINE SOURCE CODE, FORMAL PROOFS & DOCUMENTATION
+(Applicable to original code in src/, *.py, *.lean, *.ps1, *.md, *.pdf)
+========================================================================
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+1. Attribution & Evidentiary Notice:
+   The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software. Any derivative scientific
+   publication or benchmark report referencing MBERCinder outputs must cite
+   the repository (https://github.com/SourishSenapati/MBERCINDER) and preserve
+   exact provenance separation between (a) kernel-checked Lean 4 algebraic
+   invariants, (b) internal explicit-solvent MD diagnostics, (c) retrospective
+   public ChEMBL cross-validation, and (d) prospective blind predictions.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+========================================================================
+PART 2: UPSTREAM OPEN-SOURCE SOFTWARE & SCIENTIFIC DATA NOTICE
+(Upstream libraries and external datasets retain their respective licenses)
+========================================================================
+
+MBERCinder interfaces with and attributes the following external projects,
+none of which are relicensed by Part 1 above:
+
+1. Molecular Simulation & Parameterization Stack
+   - OpenMM (8.6.1) ......................... MIT / LGPL-3.0 License
+   - OpenFF Toolkit / Interchange / NAGL ..... MIT License
+   - PyMBAR .................................. MIT License
+   - RDKit ................................... BSD-3-Clause License
+   - Amber force field XML ports ............. OpenMM / AmberTools terms
+   - PDBFixer ................................ MIT License
+
+2. Machine Learning, Graph Inference, Proof Kernel & Reporting
+   - Lean 4 (4.36.0) ......................... Apache-2.0 License
+   - ONNX Runtime / ONNX Runtime DirectML .... MIT License
+   - PyTorch / AIMNet2 ....................... BSD-3-Clause / MIT License
+   - LightGBM / Scikit-Learn / SciPy / NumPy . MIT / BSD-3-Clause License
+   - XGBoost / CatBoost ...................... Apache-2.0 License
+   - NetworkX / Pandas / Matplotlib .......... BSD-3-Clause License
+   - ReportLab ............................... BSD License
+
+3. External Scientific Datasets & Challenge Assets
+   - Public ChEMBL Flavivirus NS2B-NS3 Bioactivity Curations (N = 708):
+     EMBL-EBI ChEMBL Database — Creative Commons Attribution-ShareAlike 3.0
+     Unported (CC BY-SA 3.0). Derivatives of data records remain subject
+     to CC BY-SA terms.
+   - Challenge Blinded Dataset, Reference Complex, & Space UI Snapshot:
+     OpenADMET / OMSF Alchemistry 2027 Antiviral Blind Challenge Organizers
+     and RCSB PDB terms (structures 3U1I, 5YOD, 5ZMS, reference_complex.pdb).
+   - No proprietary, closed, or non-public potency data is included or used.

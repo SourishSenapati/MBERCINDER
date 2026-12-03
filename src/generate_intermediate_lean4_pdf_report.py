@@ -117,6 +117,8 @@ def build_pdf_report(out_pdf_path: Path) -> None:
     fig1 = fig_dir / "fig1_rbfe_network_and_cycles.png"
     fig2 = fig_dir / "fig2_potency_predictions_and_sar.png"
     fig3 = fig_dir / "fig3_mbar_overlap_and_hybrid_cv.png"
+    fig4 = RESULTS_DIR / "fig4_orchestration_and_diagnostics.png"
+    fig5 = RESULTS_DIR / "fig5_chiral_pose_and_concordance.png"
     if not fig1.exists():
         fig1 = RESULTS_DIR / "fig1_rbfe_network_and_cycles.png"
     if not fig2.exists():
@@ -465,10 +467,20 @@ def build_pdf_report(out_pdf_path: Path) -> None:
     story.append(Spacer(1, 4))
 
     code_box = (
-        "<b>Lean 4 Excerpt (src/AlchemistryInvariants.lean, Verified under Lean 4.36.0):</b><br/>"
-        "<code>theorem P14_hess_law_cycle_closure {V : Type} (phi : V -&gt; R) (v0 : V) (mid : List V) :<br/>"
-        "&nbsp;&nbsp;walkDiffSum phi v0 (mid ++ [v0]) = F.zero := by<br/>"
-        "&nbsp;&nbsp;rw [walkDiffSum_telescope, sub_self]</code>"
+        "<b>Selected Verbatim Lean 4.36.0 Kernel Proofs (src/AlchemistryInvariants.lean, 0 sorry, 0 custom axioms):</b><br/>"
+        "<code>theorem P1_boltzmann_upper (rt e : R) (xs : List R) (hrt : F.le F.zero rt) (hone_ne : F.one /= F.zero) :<br/>"
+        "&nbsp;&nbsp;F.le (boltzmannCombine rt e xs) (listMin e xs) := by<br/>"
+        "&nbsp;&nbsp;unfold boltzmannCombine; dsimp only; let e0 := listMin e xs<br/>"
+        "&nbsp;&nbsp;have hge1 := partZShift_ge_one_of_mem rt e0 (e :: xs) (listMin_mem e xs)<br/>"
+        "&nbsp;&nbsp;have hlog := F.log_mono F.zero_le_one hone_ne hge1; rw [F.log_one] at hlog<br/>"
+        "&nbsp;&nbsp;have hsub := sub_le_sub_left e0 (mul_nonneg hrt hlog); rw [sub_zero] at hsub; exact hsub<br/><br/>"
+        "theorem P9_charge_conservation_exact (q_prot q_bg q_lig q_cl lam : R) (h_env : F.add q_prot q_bg = F.zero) (h_pair : F.add q_lig q_cl = F.zero) :<br/>"
+        "&nbsp;&nbsp;totalBoxCharge q_prot q_bg q_lig q_cl lam = F.zero := by unfold totalBoxCharge; rw [h_env, h_pair, F.mul_zero, F.add_zero]<br/><br/>"
+        "theorem P14_hess_law_cycle_closure {V : Type} (phi : V -&gt; R) (v0 : V) (mid : List V) :<br/>"
+        "&nbsp;&nbsp;walkDiffSum phi v0 (mid ++ [v0]) = F.zero := by rw [walkDiffSum_telescope, sub_self]<br/><br/>"
+        "theorem mle_gauge_invariance {V : Type} (phi : V -&gt; R) (c : R) (u v : V) :<br/>"
+        "&nbsp;&nbsp;sub (gaugeShift phi c v) (gaugeShift phi c u) = sub (phi v) (phi u) := by<br/>"
+        "&nbsp;&nbsp;unfold gaugeShift sub; rw [F.neg_add]; have h := add_four (phi v) c (F.neg (phi u)) (F.neg c); rw [h, F.add_neg c, F.add_zero]</code>"
     )
     story.append(Paragraph(code_box, body_style))
     story.append(Spacer(1, 4))
@@ -481,17 +493,47 @@ def build_pdf_report(out_pdf_path: Path) -> None:
         story.append(Spacer(1, 4))
 
     # -------------------------------------------------------------------------
-    # SECTION 4: OVERLAP DISCLOSURE, CHIRAL DISCRIMINATION & FREEZE
+    # SECTION 4: MULTI-ACCELERATOR ORCHESTRATION & TELEMETRY
     # -------------------------------------------------------------------------
-    story.append(Paragraph("4. Transparent Failure-Mode Disclosure, Stereochemistry &amp; Reproducibility", h1_style))
+    story.append(Paragraph("4. Heterogeneous Multi-Accelerator Orchestration &amp; Telemetry", h1_style))
+    p_orch = (
+        "<b>3+1 Non-Blocking Execution (run_sustained_470.py):</b> Execution ran concurrently across CUDA (RTX 4050: "
+        "520 K HREX+REST2), Radeon 880M OpenCL (Wave-3 OPC spilling into shared HREX with ALCHEM_NO_CUPY=1), and CPU "
+        "(Ryzen AI 9 365, 8 threads at BELOW_NORMAL priority, ALCHEM_NO_CUPY=1), coordinated via atomic mkdir directory locks "
+        "(stale_sec=10800s), lazy on-demand 3D pose generation (_LazyPoseStore), and EmptyWorkingSet trimming.<br/>"
+        "<b>SystemGuardian Watchdog (system_guardian.py):</b> Polled Windows PDH paging (8192 p/s gated on &lt;1.25 GiB phys or "
+        "&lt;2.50 GiB page headroom) and NVIDIA thermals (88.5 C), toggling pause_*.flag between lambda windows without stalling runs. "
+        "Stabilization used cKDTree solvent clash removal, OpenCL OPC 0.25*dt_ps recovery ramps, and densified t2_sched windows."
+    )
+    story.append(Paragraph(p_orch, body_style))
+
+    if fig4.exists():
+        story.append(KeepTogether([
+            Image(str(fig4), width=7.4 * inch, height=2.85 * inch),
+            Paragraph("<b>Figure 4:</b> Left: 7-wave runtime breakdown (470 raw runs, 265.34 h raw / 262.59 GPU-h merged) and 94-run HREX acceptance (median 0.360). Right: Edge MBAR SE ECDF (median 0.356 kcal/mol) and AIMNet2 Kish ESS failure (0/67 accepted at ESS &gt;= 15).", callout_style),
+        ]))
+        story.append(Spacer(1, 4))
+
+    if fig5.exists():
+        story.append(KeepTogether([
+            Image(str(fig5), width=7.4 * inch, height=2.85 * inch),
+            Paragraph("<b>Figure 5:</b> Left: 35-compound dual-pose Boltzmann shift (A_048 resolved at -1.4517 kcal/mol, 91.37% pose 1) and R/S pocket selectivity with exact 0.0000 kcal/mol solvent parity. Right: Pure Physics vs. Hybrid track concordance (tau=0.9930, rho=0.9996).", callout_style),
+        ]))
+        story.append(Spacer(1, 4))
+
+    # -------------------------------------------------------------------------
+    # SECTION 5: FAILURE-MODE DISCLOSURE, ROADMAP & LICENSING
+    # -------------------------------------------------------------------------
+    story.append(Paragraph("5. Limitations, Engineering Roadmap &amp; Licensing Governance", h1_style))
     p_conc = (
-        "<b>MBAR Overlap Transparency (P11):</b> Across all 114 merged edges, median adjacent overlap is 0.1326 (complex) and "
-        "0.1434 (solvent). Exactly 8 complex legs (min 0.0093 on Q2EXT_008) and 4 solvent legs (min 0.0127) fell below 0.05; "
-        "elevated SEs (0.57-2.80 kcal/mol vs. median 0.3561) automatically downweight them in Fisher-information MLE.<br/>"
-        "<b>Chiral Pocket Resolution:</b> Enantiomeric pairs A_001(R)/A_010(S) (-7.4534 vs -5.7268 kcal/mol) and "
-        "A_017(R)/A_038(S) (-8.2097 vs -6.0812 kcal/mol) are cleanly separated despite exact 0.0000 kcal/mol achiral solvent symmetry.<br/>"
-        "<b>Submission Deliverables:</b> submission_rbfe_relative_cuda.csv (54 rows, 0 NaN), edges_rbfe_network.csv (100 edges), "
-        "predicted_poses_54.zip (54/54 PDBs with LIG residue), submission_rbfe_hybrid_qsar.csv (tau=0.9930 vs pure RBFE), and PAPER.md."
+        "<b>MBAR Overlap &amp; Improvement Roadmap:</b> Across 114 merged edges, 8 complex legs (min 0.0093 on Q2EXT_008) and 4 solvent legs "
+        "(min 0.0127) fell below O[k,k+1]=0.05 (automatically downweighted by sigma_e^-2, Birge=1.9555, cycle RMSE=2.9032 kcal/mol). "
+        "Targeted upgrades: (1) Fisher-metric adaptive lambda trail-blazing for bulky R/S mirrors, (2) bidirectional NEQ Crooks switching "
+        "to replace single-step AIMNet2 reweighting (ESS 1-5 -&gt; &gt;=50), (3) wider REST2 sidechain tempering + &gt;=5 ns windows on "
+        "high-hysteresis hubs (max 11.09 kcal/mol), and (4) verified IEEE-754 interval bounds in Lean 4.<br/>"
+        "<b>Dual-Layer Licensing (LICENSE):</b> Original pipeline code, Lean 4 proofs, and documentation are released under MIT with "
+        "mandatory provenance separation. OpenMM (MIT/LGPL), OpenFF/PyMBAR/LightGBM/ONNX Runtime (MIT), RDKit/NetworkX/SciPy (BSD-3), "
+        "Lean 4/XGBoost/CatBoost (Apache-2.0), and ChEMBL data (CC BY-SA 3.0) retain upstream licenses."
     )
     story.append(Paragraph(p_conc, body_style))
     story.append(Spacer(1, 4))
