@@ -4,7 +4,7 @@
 **Target:** Dengue Virus Serotype 2 (DENV-2) NS2B-NS3 Serine Protease (`N = 54` congeneric 2-aminobenzimidazoles)  
 **Assay Conditions:** Enamine / Weizmann FRET assay ($\text{pH } 8.50$, $T = 298.15\text{ K}$, $I = 0.020\text{ M}$)  
 **Repository:** [SourishSenapati/MBERCINDER](https://github.com/SourishSenapati/MBERCINDER)  
-**Full End-to-End Paper:** **[PAPER.md](PAPER.md)** | **[results/MBERCINDER_Method_Paper.pdf](results/MBERCINDER_Method_Paper.pdf)**
+**Full End-to-End Paper:** **[paper.tex](paper.tex)** (LaTeX Q1 Manuscript) | **[results/MBERCINDER_Method_Paper.pdf](results/MBERCINDER_Method_Paper.pdf)** (11-Page Compiled PDF) | **[PAPER.md](PAPER.md)**
 
 ---
 
@@ -80,7 +80,8 @@ Running `470` explicit-solvent simulations (~19,500 atoms in complex boxes) on a
 
 ```text
 MBERCINDER/
-├── PAPER.md                               # Full end-to-end methodological paper + Lean 4 proofs
+├── paper.tex                              # Two-column LaTeX manuscript compiled with Tectonic 0.17.0
+├── PAPER.md                               # Markdown technical companion + proof tables
 ├── README.md                              # Project architecture & reproduction index
 ├── LICENSE                                # Dual-layer MIT-with-attribution + upstream data notices
 ├── src/
@@ -100,21 +101,21 @@ MBERCINDER/
 │   ├── run_sustained_470.py               # 3+1 heterogeneous CUDA/OpenCL/CPU campaign orchestrator
 │   ├── system_guardian.py                 # Asynchronous thermal & Windows memory-commit guardian
 │   ├── finalize_rbfe_submissions.py       # Birge-calibrated Laplacian MLE & deliverables builder
-│   ├── generate_paper_figures.py          # Telemetry, negative-control, and concordance plot suite
-│   └── generate_intermediate_lean4_pdf_report.py # ReportLab builder for MBERCINDER_Method_Paper.pdf
+│   ├── generate_paper_figures.py          # Telemetry, parity, hysteresis, and concordance plot suite
+│   └── generate_intermediate_lean4_pdf_report.py # Legacy ReportLab prototype (superseded by paper.tex)
 ├── data/
 │   ├── datasets/                          # Blinded 54-compound CSV & 2.6 A crystal reference PDB
 │   ├── chembl_flavivirus_ns2b_ns3_clean.csv # Public ChEMBL benchmark (N=708, 0 test overlap)
 │   └── rbfe_*.json                        # Planned perturbation graphs (base, induced q+2, bridges)
 └── results/
-    ├── MBERCINDER_Method_Paper.pdf        # Typeset end-to-end paper & proof summary
+    ├── MBERCINDER_Method_Paper.pdf        # 11-page two-column LaTeX PDF compiled via Tectonic
     ├── submission_rbfe_relative_cuda.csv  # Primary submission track (54 compounds, 0 NaN)
     ├── submission_rbfe_hybrid_qsar.csv    # Secondary Other/hybrid track
     ├── edges_rbfe_network.csv             # 100 compound-level perturbation edges
     ├── predicted_poses_54.zip             # 54 protonated complex PDBs (LIG residue verified)
     ├── HF_SUBMIT_DISCLOSURES.txt          # Verified field values for challenge Submit tab
     ├── final_verification_summary.json    # Complete P1-P14 & MLE closure audit
-    └── fig1..fig5_*.png                   # Network, SAR, MBAR overlap, telemetry & concordance plots
+    └── fig1..fig6_*.png                   # Network, SAR, overlap, telemetry, concordance & FF parity plots
 ```
 
 ---
@@ -141,9 +142,10 @@ tools\elan\toolchains\leanprover--lean4---v4.36.tmp\bin\lean.exe src\Alchemistry
   --aimnet2-json results/nnp_aimnet2_corrections.json `
   --dual-pose-json results/dual_pose_audit.json
 
-# 4. Regenerate telemetry figures (fig4, fig5) and MBERCINDER_Method_Paper.pdf
+# 4. Regenerate publication figures (fig4-fig6) and compile LaTeX PDF (paper.tex)
 .venv\Scripts\python.exe src\generate_paper_figures.py
-.venv\Scripts\python.exe src\generate_intermediate_lean4_pdf_report.py
+tools\tectonic\tectonic.exe -X compile --outdir results paper.tex
+Move-Item -Force results\paper.pdf results\MBERCINDER_Method_Paper.pdf
 ```
 
 ---

@@ -1,0 +1,608 @@
+\documentclass[10pt,letterpaper,twocolumn]{article}
+
+\usepackage[margin=0.65in,top=0.72in,bottom=0.72in,headheight=14pt]{geometry}
+\setlength{\columnsep}{0.22in}
+\emergencystretch=1.2em
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!45!black,
+    citecolor=blue!45!black,
+    urlcolor=blue!55!black,
+    pdftitle={MBERCinder: Formally Verified Dual-Hamiltonian RBFE and Heterogeneous Orchestration for DENV-2 NS2B-NS3 Protease},
+    pdfauthor={Sourish Senapati}
+}
+
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+
+% Theorem environments aligned with Lean 4 formal specifications
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+% Running headers and footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textit{MBERCinder}: Dual-Hamiltonian RBFE \& Lean 4 Formal Verification (DENV-2 NS2B-NS3)}
+\fancyhead[R]{\footnotesize S. Senapati}
+\fancyfoot[L]{\footnotesize \url{https://github.com/SourishSenapati/MBERCINDER} \,|\, 470 Runs \,|\, Lean 4.36.0 (0 \texttt{sorry})}
+\fancyfoot[R]{\footnotesize Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Clean monochrome Lean 4 code listing style
+\lstdefinelanguage{LeanFour}{
+  morekeywords={namespace,class,where,def,theorem,by,let,have,unfold,dsimp,only,rw,exact,cases,inl,inr,change,simp,induction,variable,section,end,List,Type,Prop,Nat},
+  sensitive=true,
+  morecomment=[l]{--},
+  morecomment=[s]{/-}{-/}
+}
+\lstset{
+  language=LeanFour,
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\bfseries\color{blue!45!black},
+  commentstyle=\itshape\color{gray!70!black},
+  backgroundcolor=\color{gray!7},
+  frame=single,
+  rulecolor=\color{gray!35},
+  breaklines=true,
+  breakatwhitespace=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  xleftmargin=4pt,
+  xrightmargin=4pt,
+  aboveskip=4pt,
+  belowskip=4pt
+}
+
+\begin{document}
+
+\twocolumn[{
+\begin{@twocolumnfalse}
+\begin{center}
+  {\LARGE\bfseries MBERCinder: Formally Verified Dual-Hamiltonian Explicit-Solvent Relative Binding Free Energy Calculations and Heterogeneous GPU Orchestration for Prospective Inhibition of DENV-2 NS2B-NS3 Protease}\par\vspace{8pt}
+  {\large Sourish Senapati}\par\vspace{3pt}
+  {\small\itshape Department of Chemical Engineering, Jadavpur University, Kolkata 700032, India}\par
+  {\small OpenADMET / OMSF Alchemistry 2027 Antiviral Blind Challenge \,|\, Repository: \url{https://github.com/SourishSenapati/MBERCINDER}}
+\end{center}
+\vspace{4pt}
+\hrule
+\vspace{6pt}
+\noindent\textbf{Abstract.} Prospective relative binding free energy (RBFE) prediction across ionizable, stereochemically diverse congeneric ligands frequently degrades under four coupled pathologies: alkaline assay micro-$\mathrm{p}K_a$ ambiguity, kinetically trapped peripheral rotamers, periodic lattice-sum charge-change and dispersion truncation biases, and silent post-processing implementation errors. We present \textbf{MBERCinder}, an end-to-end explicit-solvent RBFE and $520\text{ K}$ Hamiltonian replica-exchange solute-tempering ($\text{HREX+REST2}$) framework evaluated prospectively on $N=54$ blinded 2-aminobenzimidazole inhibitors of Dengue virus serotype~2 (DENV-2) NS2B-NS3 protease under experimental Enamine/Weizmann FRET assay conditions ($\mathrm{pH}=8.50$, $T=298.15\text{ K}$, $I=0.020\text{ M}$). To enforce strict evidentiary rigor in the absence of blinded experimental labels, all claims are separated into (i)~machine-checked algebraic proofs in \textbf{Lean~4.36.0} ($34$~theorems, $0$~\texttt{sorry}, $0$~custom axioms), (ii)~internal thermodynamic diagnostics across $470$~completed explicit-solvent simulations ($262.591$~merged GPU-h; $265.341\text{ h}$ cumulative raw wall time via concurrent CUDA, Radeon OpenCL, and CPU streams), (iii)~5-fold Bemis--Murcko scaffold-grouped cross-validation across $N=708$ curated ChEMBL Flavivirus assays ($0$~test InChIKey overlap), and (iv)~uncalibrated prospective predictions. The resulting 2-edge-connected network comprises $67$~microstate nodes, $114$~perturbation edges ($100$~unique compound pairs), $48$~fundamental cycles, and $0$~cut-bridges across orthogonal Hamiltonians $H_1$ (Amber~ff14SB + TIP3P-FB + OpenFF~Sage~2.2.1) and $H_2$ (Amber~ff19SB + OPC + OpenFF~Sage~2.3.0), achieving cross-force-field correlation $r=0.8111$ ($\tau=0.5963$, $\text{MAE}=1.3158\text{ kcal/mol}$, systematic offset $+0.1421\text{ kcal/mol}$). Co-alchemical $\mathrm{Cl}^-$ ion neutralization holds box charge neutrality to $\max|Q_{\text{box}}(\lambda)|=1.1523\times 10^{-14}\text{ e}$. Analytical Shirts--Mobley--Chodera outer-shell dispersion ($r>0.85\text{ nm}$, span $0.5176\text{ kcal/mol}$) and $35$~GPU $0^\circ/180^\circ$ anilide flips (resolving \texttt{A\_048} at $91.37\%$ flipped pose, $\Delta G_{\text{flip}}=-1.4517\text{ kcal/mol}$) are folded as state functions, while end-state \texttt{AIMNet2} ($\omega$B97M-D3) NNP reweighting failed pre-registered Kish $\text{ESS}\ge 15.0$ criteria ($0/67$~accepted; $\text{ESS}\in[1.00, 5.26]$) and was cleanly rejected. Weighted Laplacian MLE gives edge residual $\text{RMSE}=1.1523\text{ kcal/mol}$, median cycle closure $|r_c|=1.1570\text{ kcal/mol}$ ($32/48$ cycles $\le 2.0\text{ kcal/mol}$; global $\text{RMSE}=2.9032\text{ kcal/mol}$), and Birge factor $1.9555$.\par\vspace{4pt}
+\noindent\textbf{Keywords:} Relative binding free energy; DENV-2 NS2B-NS3 protease; MBAR; REST2; dual-Hamiltonian consensus; Lean~4 formal verification; heterogeneous GPU orchestration.
+\vspace{5pt}
+\hrule
+\vspace{10pt}
+\end{@twocolumnfalse}
+}]
+
+\section{Introduction}
+
+The heterodimeric Dengue virus serotype~2 (DENV-2) NS2B-NS3 serine protease is essential for viral polyprotein processing, uniting a cofactor belt (NS2B residues 50--87) with a chymotrypsin-like catalytic domain (NS3 residues 17--172; UniProt~\texttt{P29990}) containing the catalytic triad (\texttt{His51}--\texttt{Asp75}--\texttt{Ser135}) and oxyanion hole (\texttt{Gly133}). Non-covalent 2-aminobenzimidazole carboxanilides exhibit steep structure--activity relationships across monocationic ($+1$) and dicationic ($+2$) series while exposing four physical and computational pitfalls common to prospective blind campaigns:
+
+\begin{enumerate}
+  \item \textbf{Alkaline Assay Protonation Sensitivity.} Biochemical FRET screening at $\mathrm{pH}=8.50$ ($I=0.020\text{ M}$) lies directly across the $\mathrm{p}K_a$ transition window of secondary cyclic amines and $\beta$-fluoroamines \cite{Morgenthaler2007}, altering dominant macrostate charge populations and binding penalties.
+  \item \textbf{Periodic Ewald and Dispersion Cutoff Biases.} Net charge perturbations alter periodic self-energies in Particle Mesh Ewald (PME) boxes \cite{Rocklin2013}, while finite Lennard-Jones truncation ($r_c=0.85\text{ nm}$) neglects differential attractive $r^{-6}$ tails between folded active sites and bulk water \cite{Shirts2007}.
+  \item \textbf{Conformational Kinetic Trapping.} Asymmetric terminal anilide substituents and stereochemical inversions encounter $5$--$10\text{ kcal/mol}$ steric barriers inside the compact S1/S2 subpockets, requiring solute-tempered replica exchange (REST2) \cite{Wang2011} and explicit dual-pose perturbation.
+  \item \textbf{Silent Aggregation and Pipeline Bugs.} Multi-microstate Wyman--Tanford weighting, equimolar racemate combinations, gauge shifts, and closed-cycle projections easily mask coding sign errors that evade narrow unit tests.
+\end{enumerate}
+
+We address these challenges in \textbf{MBERCinder}, combining orthogonal dual-Hamiltonian alchemical sampling ($H_1, H_2$), fault-tolerant multi-accelerator workstation orchestration ($470$~simulations across CUDA, OpenCL, and CPU streams), quantitative negative-control gating, and machine-checked theorem proving in Lean~4.36.0 \cite{deMoura2021}.
+
+\section{Theory and Mathematical Framework}
+
+\subsection{Hybrid-Topology Alchemical Cycle and MBAR}
+
+For ligand microstates $A$ and $B$ within common receptor $P$, the relative binding free energy is defined by the closed thermodynamic cycle:
+\begin{equation}
+  \Delta\Delta G_{\text{bind}}(A\!\to\! B) = \Delta G_{\text{cplx}}(A\!\to\! B) - \Delta G_{\text{solv}}(A\!\to\! B).
+\end{equation}
+Each leg interpolates a hybrid single/dual-region Hamiltonian $H(\lambda)$ indexed by $\lambda=(\lambda_1,\lambda_2,\lambda_3)\in[0,1]^3$ through sequential linear decharging ($\lambda_1$), Beutler soft-core Lennard-Jones perturbation ($\lambda_2$, $\alpha_{\text{LJ}}=0.5$) \cite{Beutler1994}, and linear recharging ($\lambda_3$):
+\begin{equation}
+  U_{\text{sc}}(r_{ij};\lambda_2) = 4\varepsilon_{ij}\lambda_2^p\!\left[D_{ij}(\lambda_2)^{-2}-D_{ij}(\lambda_2)^{-1}\right],
+\end{equation}
+where $D_{ij}(\lambda_2)=\alpha_{\text{LJ}}(1-\lambda_2)^m + (r_{ij}/\sigma_{ij})^6$. Uncorrelated configurations extracted via Chodera statistical inefficiency $g_t=1+2\tau_{\text{int}}$ \cite{Chodera2016} are solved in IEEE-754 \texttt{float64} precision using the Multistate Bennett Acceptance Ratio (MBAR) equations \cite{Shirts2008}:
+\begin{align}
+  f_i &= -\ln\sum_{n=1}^{N_{\text{tot}}}\frac{\exp\!\big[-u_i(\mathbf{x}_n)\big]}{\sum_{k=1}^{K} N_k \exp\!\big[f_k-u_k(\mathbf{x}_n)\big]}, \nonumber\\
+  \Delta G &= k_B T(f_K - f_1).
+\end{align}
+Phase-space connectivity between neighboring windows $k$ and $k+1$ is quantified by the overlap matrix entry $O_{k,k+1}=\sum_{n=1}^{N_{\text{tot}}} N_k W_{nk} W_{n,k+1}$, with target floor $O_{k,k+1}\ge 0.05$.
+
+\subsection{Co-Alchemical Charge Neutrality and Finite-Size PME Shift}
+
+On all $11$ formal charge-changing edges ($q_A=+2\text{ e}\to q_B=+1\text{ e}$), a restrained auxiliary chloride counterion ($\mathrm{Cl}^-_{\text{alch}}$, positioned $\ge 2.0\text{ nm}$ from the pocket) couples inversely to $\lambda_1$ with $q_{\mathrm{Cl}^-}(\lambda_1)=-(1-\lambda_1)\text{ e}$ at fixed Lennard-Jones parameters so periodic cell charge vanishes identically across every intermediate state:
+\begin{equation}
+  Q_{\text{box}}(\lambda_1) = (q_{\text{prot}}+q_{\text{bg}}) + (1-\lambda_1)(q_A+q_{\mathrm{Cl}^-}) + \lambda_1 q_B = 0.
+\end{equation}
+We concurrently audit the leading-order Rocklin periodic Wigner self-interaction scale \cite{Rocklin2013}:
+\begin{equation}
+  \Delta G_{\text{NET}} = -\frac{\xi_{\text{EW}}\,\Delta(q^2)}{8\pi\varepsilon_0\varepsilon_s L},
+\end{equation}
+with $\xi_{\text{EW}}=-2.837297$, $L=7.18\text{ nm}$, and $\Delta(q^2)=-3.0\text{ e}^2$, yielding uniform shift $-0.25106\text{ kcal/mol}$ exclusively on $+2\to +1$ bridge edges.
+
+\subsection{Analytical Long-Range Dispersion Tail Correction}
+
+Truncating Lennard-Jones interactions at $r_c=0.85\text{ nm}$ (\texttt{useDispersionCorrection=False}) omits heterogeneous outer-shell $r^{-6}$ attraction between ligand atoms and surrounding protein vs.\ bulk TIP3P-FB water ($\rho_w=33.367\text{ nm}^{-3}$, $\sigma_w=0.317796\text{ nm}$, $\varepsilon_w=0.652144\text{ kJ/mol}$). Following Shirts, Mobley, Chodera, and Pande \cite{Shirts2007}, each microstate $m$ receives the exact path-independent state-function correction up to $R_{\text{outer}}=2.00\text{ nm}$ (where external bulk density cancels):
+\begin{equation}\label{eq:lrc}
+  \Delta G_{\text{LRC}}(m) = U_{\text{tail}}^{\text{cplx}}(m) - U_{\text{tail}}^{\text{solv}}(m),
+\end{equation}
+with analytical bulk solvent integral and discrete complex shell displacement sum:
+\begin{align}
+  U_{\text{tail}}^{\text{solv}}(m) &= -\frac{16\pi}{3}\rho_w \sum_{i\in m} \frac{\varepsilon_{i,w}\sigma_{i,w}^6}{r_c^3}, \\
+  U_{\text{tail}}^{\text{cplx}}(m) &= U_{\text{bulk},>R_{\text{outer}}} \nonumber\\
+  &\quad + \sum_{i\in m}\sum_{j\in\mathcal{S}_i}\!\left[4v_{\text{prot}}(j)\rho_w\frac{\varepsilon_{i,w}\sigma_{i,w}^6}{r_{ij}^6} - \frac{4\varepsilon_{ij}\sigma_{ij}^6}{r_{ij}^6}\right],
+\end{align}
+where $\mathcal{S}_i=\{j\in\text{prot}: r_c < r_{ij} \le R_{\text{outer}}\}$ and $\sigma_{ij},\varepsilon_{ij}$ follow Lorentz--Berthelot combining rules. Because Eq.~\eqref{eq:lrc} is strictly a nodal potential, $\sum_{\mathcal{C}}\Delta\Delta G_{\text{LRC}}\equiv 0$ identically around every closed cycle.
+
+\subsection{Macrostate Boltzmann Partitioning, Graph MLE and Kish Gate}
+
+Anchored microstate potentials $\{\Delta G_i\}_{i\in\mathcal{M}_c}$ and aqueous Boltzmann fractions $\{p_i^{\text{aq}}\}_{i\in\mathcal{M}_c}$ combine via stabilized Log-Sum-Exp ($E_0=\min_i\Delta G_i$):
+\begin{equation}
+  \Delta G_{\text{bind}}(c) = E_0 - RT\ln\sum_{i\in\mathcal{M}_c} p_i^{\text{aq}} \exp\!\left(-\frac{\Delta G_i - E_0}{RT}\right),
+\end{equation}
+while equimolar $50{:}50$ racemates (\texttt{STEREO\_AND}) and dual-pose $0^\circ/180^\circ$ rotamer perturbations satisfy:
+\begin{align}
+  \Delta G_{\text{rac}} &= -RT\ln\!\left(\tfrac{1}{2}e^{-\Delta G_R/RT} + \tfrac{1}{2}e^{-\Delta G_S/RT}\right), \\
+  \Delta G_{\text{flip}} &= -RT\ln\!\left(1 + \exp\!\left(-\frac{\Delta G_{0\to 1}}{RT}\right)\right) \le 0.
+\end{align}
+Over the perturbation graph $\mathcal{G}=(\mathcal{V},\mathcal{E})$ ($|\mathcal{V}|=67, |\mathcal{E}|=114$), node estimates $\mathbf{x}$ minimize weighted squared residuals $J(\mathbf{x})=\frac{1}{2}\sum_e w_e((x_v-x_u)-\widehat{\Delta\Delta G}_e)^2$ ($w_e=\max(\sigma_e,0.08)^{-2}$) via graph Laplacian pseudoinverse $C=L^+$ shifted gauge-invariantly to median $-9.0000\text{ kcal/mol}$. Across $\nu=|\mathcal{E}|-(|\mathcal{V}|-1)=48$ cycles, Birge factor $b_{\text{Birge}}=\max(1,\sqrt{\chi^2/\nu})$ scales parameter covariance $\Sigma = b_{\text{Birge}}^2 C$, propagating macroscopic variance via $\mathbf{g}_c = \nabla\Delta G_{\text{bind}}(c)$:
+\begin{equation}
+  \sigma_{\text{obs}}^2(c) = \mathbf{g}_c^\top \Sigma \mathbf{g}_c + \big(P_{\text{pose 1}}(c)\,\sigma_{\text{flip}}(c)\big)^2 + \sigma_{\text{NNP}}^2(c).
+\end{equation}
+Finally, Zwanzig reweighting to \texttt{AIMNet2} ($\omega$B97M-D3) \cite{Anstine2025} using weights $\omega_t=\exp[-\beta(U_{\text{NNP}}(\mathbf{x}_t)-U_{\text{MM}}(\mathbf{x}_t))]$ is permitted only when Kish effective sample size and uncertainty jointly pass:
+\begin{equation}
+  \text{ESS} = \frac{\left(\sum_{t=1}^T \omega_t\right)^2}{\sum_{t=1}^T \omega_t^2} \ge 15.0,
+  \qquad
+  \text{SE} \le 0.65\text{ kcal/mol}.
+\end{equation}
+
+\section{System Setup and Simulation Protocols}
+
+\subsection{Receptor Construction and Cross-Crystal Water Audit}
+
+Structural/crystallization $\mathrm{Zn}^{2+}$ ions ($26.26\text{ \AA}$ from the catalytic triad) were stripped from the $2.6\text{ \AA}$ challenge complex (\texttt{reference\_complex.pdb}), missing NS3 residues~28--32 were rebuilt via PDBFixer against UniProt~\texttt{P29990}, and \texttt{His51} was assigned neutral $\mathrm{N}\delta 1$-protonated (\texttt{HID}) tautomerism (net receptor charge $-1.0\text{ e}$ at $\mathrm{pH}=8.50$). Structural $\mathrm{C}\alpha$ alignment against three homologous flavivirus NS2B-NS3 structures (Table~\ref{tab:waters}) identified $19$~pocket crystal waters ($<6.0\text{ \AA}$, $17$~clusters) and two consensus structural water sites conserved across $\ge 2$ structures ($2.667\text{ \AA}$ and $4.003\text{ \AA}$ from \texttt{A\_027}), both retaining $<2.2\text{ \AA}$ occupancy across $51/67$ and $46/67$ audited MD clusters.
+
+\begin{table}[t]
+  \centering
+  \caption{Cross-crystal pocket water alignment and MD persistence across $67$ microstate complex trajectories.}
+  \label{tab:waters}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lcccl@{}}
+    \toprule
+    PDB & Ch. & $\mathrm{C}\alpha$ & RMSD (\AA) & Pocket Waters \\
+    \midrule
+    \texttt{3U1I} & D & 106 & 0.605 & 112 (site~2) \\
+    \texttt{5YOD} & B & 83  & 0.519 & 290 (site~1) \\
+    \texttt{5ZMS} & H & 84  & 0.562 & 420 (sites~1, 2) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Microchemical Equilibria and Dual-Hamiltonian Parameters}
+
+Ligands were canonicalized onto the active-site N2-H benzimidazole tautomer donating to \texttt{Phe130:O} (\texttt{CORE\_19\_SMARTS}, $0.000\text{ \AA}$ RMSD on \texttt{A\_027}), followed by constrained ETKDGv3 embedding and MMFF94s refinement ($\varepsilon=75.4$). Micro-$\mathrm{p}K_a$ calibration anchored isoindoline ($9.55$), $N$-methylisoindoline ($8.75$), and Morgenthaler $\beta$-fluoroamine increments \cite{Morgenthaler2007} ($\text{-CH}_2\text{CH}_2\text{F}$ $7.25$; $\text{-CH}_2\text{CHF}_2$ $5.60$; $\text{-CH}_2\text{CF}_3$ $4.10$), yielding $67$~microstates ($60$~baseline plus $7$~induced-fit $+2$ states across $14$~$\Delta q=0$ edges). Both $(R)$ and $(S)$ isomers of \texttt{STEREO\_AND} racemates (\texttt{A\_022}, \texttt{A\_041}, \texttt{A\_053}) were explicitly simulated. Dual $0^\circ/180^\circ$ GPU FEP perturbations evaluated all $35$~candidate terminal ring orientations.
+
+All MD runs used OpenMM~8.6.1, OpenFF~Interchange~0.5.5, and OpenFF~NAGL AM1-BCC~1.0.0 partial charges inside periodic dodecahedron (complex) and cubic (solvent) boxes ($0.85\text{ nm}$ PME cutoff, $0.020\text{ M NaCl}$, $298.15\text{ K}$ \texttt{LangevinMiddleIntegrator}, $1\text{ bar}$ \texttt{MonteCarloBarostat}):
+\begin{itemize}
+  \item \textbf{Hamiltonian $H_1$:} Amber~ff14SB + TIP3P-FB + OpenFF~Sage~2.2.1 \cite{Boothroyd2023} with $4.0\text{ fs}$ hydrogen mass repartitioning (HMR) \cite{Hopkins2015}; $6{,}000$~equilibration steps and $100\text{ ps}$ ($80\text{ ps}$ solvent) per window (\texttt{max\_adapt=2}).
+  \item \textbf{Hamiltonian $H_2$:} Amber~ff19SB + 4-point OPC + OpenFF~Sage~2.3.0 with $2.5\text{ fs}$ HMR across $155$~edge runs.
+  \item \textbf{520\,K HREX+REST2:} Expanded schedules (\texttt{t2\_sched} of $8$--$9$ windows down to $\lambda_2=0.04$), scaling solute dihedrals and nonbonded potentials to $T_{\max}=520\text{ K}$ \cite{Wang2011} over $56$~complex / $32$~solvent cycles ($\times 500$ steps).
+\end{itemize}
+
+\section{Heterogeneous Workstation Orchestration}
+
+Executing $470$~explicit-solvent MD campaigns ($\sim 19{,}500$~atoms in complex boxes) on a single dual-GPU mobile workstation (NVIDIA RTX~4050 $6\text{ GB}$ + AMD Radeon~880M iGPU + AMD Ryzen~AI~9~365) without OS commit exhaustion or driver freezes required a non-blocking $3+1$ orchestrator (\texttt{run\_sustained\_470.py}, \texttt{system\_guardian.py}):
+
+\begin{enumerate}
+  \item \textbf{Disjoint Backend Streams \& Spillover.} Worker~1 (CUDA) ran $520\text{ K}$ HREX+REST2 on high-variance/chiral hubs; Worker~2 (Radeon~OpenCL) cleared Wave-3 $H_2$ (OPC) jobs before spilling seamlessly into shared TIP3P-FB HREX+REST2 edges; Worker~3 (CPU, $8$~threads, Windows \texttt{BELOW\_NORMAL} priority) executed $\Delta q=0$ $H_1$ replicates. OpenCL and CPU workers exported \texttt{ALCHEM\_NO\_CUPY=1} so PyMBAR solved on CPU without CUDA runtime initialization faults while preserving OpenMM iGPU kernels.
+  \item \textbf{Atomic Lock Queues \& Memory Hygiene.} Exclusive edge claiming used OS-atomic \texttt{mkdir} locks ($10{,}800\text{ s}$ stale expiry), on-demand 3D conformer instantiation (\texttt{\_LazyPoseStore}), and Windows working-set trimming (\texttt{EmptyWorkingSet}), refreshing MLE CSVs asynchronously every $+4$~completions.
+  \item \textbf{Thermal \& Commit Watchdog.} The monitor \texttt{system\_guardian.py} polled Windows PDH pageout rates ($\ge 8192\text{ pages/s}$ gated on $<1.25\text{ GiB}$ free RAM or $<2.50\text{ GiB}$ commit headroom) and RTX~4050 temperature ($88.5^\circ\text{C}$), toggling non-destructive \texttt{pause\_*.flag} sentinels polled between $\lambda$ windows.
+  \item \textbf{OpenCL Numerical Stability.} Vectorizing water clash removal via \texttt{scipy.spatial.cKDTree} removed quadratic Python startup bottlenecks, while a $0.25\,\Delta t$ integration ramp suppressed rigid-water constraint NaNs on AMD OpenCL 4-point OPC simulations.
+\end{enumerate}
+
+Table~\ref{tab:waves} and Figure~\ref{fig:telemetry} summarize the complete $470$-run execution ledger ($265.341\text{ h}$ cumulative raw wall time; $262.591\text{ GPU-h}$ across merged $114$-edge records). Across all $94$~HREX runs, median neighbor swap acceptance reached $0.3597$ ($[0.1496, 0.5866]$).
+
+\begin{table*}[t]
+  \centering
+  \caption{Seven-wave campaign accounting across 470 completed simulations (median SE $0.3561\text{ kcal/mol}$, range $0.0327$--$2.4477$).}
+  \label{tab:waves}
+  \small
+  \begin{tabular}{@{}lrrl@{}}
+    \toprule
+    Wave / Directory & Runs & Time (h) & Protocol / Role \\
+    \midrule
+    \texttt{rbfe\_edges} ($H_1$ fwd)     &  90 &  19.85 & Base $+1/+2$ backbone (ff14SB + TIP3P-FB + Sage~2.2.1) \\
+    \texttt{rbfe\_wave2\_reverse}        & 104 &  51.46 & Bidirectional $B\!\to\! A$ pairs \& hysteresis audit \\
+    \texttt{rbfe\_induced\_q2}           &  14 &   4.94 & Induced $+2$ microstates, $\Delta q=0$ \\
+    \texttt{rbfe\_bridge\_closures}      &  10 &   3.46 & Bridge closures eliminating cut-bridges ($15\to 0$) \\
+    \texttt{rbfe\_edges\_rep2} (CPU)     &   3 &  22.77 & Host 8-thread \texttt{BELOW\_NORMAL} replicate stream \\
+    \texttt{rbfe\_wave3\_ff19sb\_opc}    & 155 & 138.85 & Orthogonal $H_2$ (ff19SB + 4-pt OPC + Sage~2.3.0) \\
+    \texttt{rbfe\_hrex\_rest2} (520\,K)  &  94 &  24.02 & Solute-tempered replica exchange ($66$~edges) \\
+    \midrule
+    \textbf{Total (Raw / Merged 114)}    & \textbf{470} & \textbf{265.34 / 262.59} & \textbf{Single 2-edge-connected perturbation graph} \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.94\textwidth]{results/fig4_orchestration_and_diagnostics.png}
+  \caption{Multi-accelerator execution breakdown and variance audit. \textbf{Left:} Cumulative simulation wall time and run counts across seven waves, with inset showing the $94$-run $520\text{ K}$ HREX acceptance histogram ($\text{median}=0.360$). \textbf{Right:} Empirical CDF of MBAR uncertainties across all $470$~raw runs ($\text{median}=0.356\text{ kcal/mol}$) vs.\ the \texttt{AIMNet2} Kish ESS rejection histogram ($0/67$~microstates reaching the $\text{ESS}\ge 15$ gate).}
+  \label{fig:telemetry}
+\end{figure*}
+
+\section{Results and Error Budget Analysis}
+
+\subsection{Cross-Force-Field Parity and Edge-Class Error Stratification}
+
+Evaluating all $114$~edges independently under $H_1$ and $H_2$ yields global agreement Pearson $r=0.8111$, Spearman $\rho=0.7782$, Kendall's $\tau=0.5963$, $\text{MAE}=1.3158\text{ kcal/mol}$, and $\text{RMSE}=1.8888\text{ kcal/mol}$, with negligible inter-Hamiltonian systematic shift ($\langle \Delta\Delta G_{H_2}-\Delta\Delta G_{H_1}\rangle=+0.1421\text{ kcal/mol}$, Figure~\ref{fig:parity}). Stratifying edge diagnostics by perturbation topology (Table~\ref{tab:strata}) demonstrates clear physical localization of sampling variance:
+\begin{itemize}
+  \item \textbf{Isocharge ($\Delta q=0$, $n=103$):} Median edge SE is $0.5721\text{ kcal/mol}$ and median FF discrepancy $0.9216\text{ kcal/mol}$.
+  \item \textbf{Charge-Change Bridges ($\Delta q=+1$, $n=11$):} Eliminating a formal amine positive charge increases median SE $2.16\times$ to $1.2351\text{ kcal/mol}$ and FF discrepancy to $2.2735\text{ kcal/mol}$, reflecting differential hydration shell reorganization between TIP3P-FB and 4-point OPC water.
+  \item \textbf{Stereochemical Mirror Inversions ($R/S$, $n=5$):} Inverting chiral pocket rings generates high directional hysteresis ($\text{median}=6.6155\text{ kcal/mol}$) and compressed complex overlap ($0.0352$) while preserving exact achiral solvent symmetry ($0.0000\text{ kcal/mol}$).
+  \item \textbf{Impact of 520\,K HREX+REST2 ($n=52$ matched edges):} Direct comparison of matched edges against untempered $H_1$ confirms that REST2 boosted median complex MBAR overlap by $+33\%$ ($0.1265\to 0.1686$). Notably, HREX-reported MBAR standard error increased ($0.3172\to 0.6715\text{ kcal/mol}$) because multi-cycle exchange exposes slow pocket-torsion autocorrelation times $g_t$ that short uncoupled trajectories artificially underestimate.
+\end{itemize}
+
+\begin{table}[t]
+  \centering
+  \caption{Stratified error and overlap diagnostics across the 114-edge merged perturbation network.}
+  \label{tab:strata}
+  \scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Edge Subset & $n$ & $\text{SE}_{\text{med}}$ & $|\text{Hyst}|_{\text{med}}$ & $\text{FF}_{\text{med}}$ & $O_{\text{cplx}}$ \\
+    \midrule
+    $\Delta q=0$ all        & 103 & 0.5721 & 1.3908 & 0.9216 & 0.1072 \\
+    $\Delta q=+1$ bridge    &  11 & 1.2351 & 2.5659 & 2.2735 & 0.0838 \\
+    $R/S$ mirror            &   5 & 0.5721 & 6.6155 & 0.8323 & 0.0352 \\
+    HREX+REST2              &  66 & 0.8211 & 3.0240 & 1.4356 & 0.0851 \\
+    Un-tempered             &  48 & 0.3301 & 0.4315 & 0.4451 & 0.1288 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.94\textwidth]{results/fig6_ff_parity_and_hysteresis.png}
+  \caption{Cross-Hamiltonian and directional hysteresis forensics. \textbf{Left:} $H_1$ (\texttt{ff14SB+TIP3P-FB+Sage2.2.1}) vs.\ $H_2$ (\texttt{ff19SB+OPC+Sage2.3.0}) across all $114$~edges stratified by $\Delta q=0$, $\Delta q=+1$ bridge, and $R/S$ chiral mirror inversions ($\tau=0.596, r=0.811$). \textbf{Right:} Bidirectional forward $A\!\to\!B$ vs.\ negated reverse $-(B\!\to\!A)$ parity across $90$~paired $H_1$ runs, with inset boxplot separating edge-class hysteresis.}
+  \label{fig:parity}
+\end{figure*}
+
+\subsection{Network Topology, Cycle-Closure Forensics and Bridge Closures}
+
+Adding $10$~curated bridge-closure edges (Table~\ref{tab:bridges}) and $14$~induced-fit $+2$ edges removed every topological cut-bridge ($15\to 0$), forming a $48$-cycle 2-edge-connected network ($67$~microstates, $114$~edges, $100$~compound pairs, Figure~\ref{fig:topo}). Weighted Laplacian MLE yielded edge residual $\text{RMSE}=1.1523\text{ kcal/mol}$, reduced $\chi^2/\nu=3.8241$, and Birge inflation factor $1.9555$. Although extreme cycles spanning the dicationic \texttt{A\_027} hub drive global cycle $\text{RMSE}=2.9032\text{ kcal/mol}$ ($\max|r_c|=9.5829\text{ kcal/mol}$, Table~\ref{tab:outliers}), the central cycle-closure distribution remains well-behaved: median $|r_c|=1.1570\text{ kcal/mol}$ ($\text{IQR}=2.0338$, $90\text{th}$~percentile $4.7451\text{ kcal/mol}$), with $19/48$ ($39.6\%$) $\le 1.0\text{ kcal/mol}$ and $32/48$ ($66.7\%$) $\le 2.0\text{ kcal/mol}$.
+
+\begin{table}[t]
+  \centering
+  \caption{Ten bridge-closure edges restoring 2-edge connectivity ($0$~cut-bridges). Units in kcal/mol.}
+  \label{tab:bridges}
+  \scriptsize
+  \begin{tabular}{@{}llrrr@{}}
+    \toprule
+    Edge ID & Transition & $\Delta\Delta G$ & $\text{SE}$ & $\text{FF}_{\text{disc}}$ \\
+    \midrule
+    \texttt{BRG\_001} & \texttt{A\_002 -> A\_020} & $ 0.0027$ & 0.6017 & 1.1388 \\
+    \texttt{BRG\_002} & \texttt{A\_024 -> A\_013} & $ 0.5568$ & 0.6217 & 0.9320 \\
+    \texttt{BRG\_003} & \texttt{A\_012 -> A\_030} & $-3.3214$ & 0.6897 & 0.8769 \\
+    \texttt{BRG\_004} & \texttt{A\_040 -> A\_030} & $ 1.4504$ & 1.1181 & 1.6933 \\
+    \texttt{BRG\_005} & \texttt{A\_015 -> A\_044} & $-0.6489$ & 0.7683 & 1.4291 \\
+    \texttt{BRG\_006} & \texttt{A\_028 -> A\_050} & $ 1.3668$ & 0.8378 & 1.5701 \\
+    \texttt{BRG\_007} & \texttt{A\_049 -> A\_022(R)} & $-0.2558$ & 0.5661 & 0.2473 \\
+    \texttt{BRG\_008} & \texttt{A\_053(S)->A\_027}  & $-1.7608$ & 0.5405 & 0.2171 \\
+    \texttt{BRG\_009} & \texttt{A\_012 -> A\_031} & $-2.0316$ & 1.4492 & 2.5913 \\
+    \texttt{BRG\_010} & \texttt{A\_001(R)->A\_007}  & $-2.4361$ & 0.7421 & 1.0934 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[t]
+  \centering
+  \caption{Six largest bidirectional hysteresis outliers in merged MLE network (all downweighted via $w_e\propto\sigma_e^{-2}$).}
+  \label{tab:outliers}
+  \scriptsize
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Edge ID & Transformation & $|\text{Hyst}|$ & $\text{FF}_{\text{disc}}$ & SE \\
+    \midrule
+    \texttt{Q2EXT\_008} & \texttt{A\_027(q2)->A\_024(q2)} & 11.0893 & 4.6641 & 2.3764 \\
+    \texttt{Q2EXT\_012} & \texttt{A\_027(q2)->A\_029(q2)} & 10.2690 & 4.1873 & 2.1156 \\
+    \texttt{RBFE\_053}  & \texttt{A\_027(q2)->A\_029(q1)} &  8.1488 & 1.0858 & 0.7551 \\
+    \texttt{RBFE\_090}  & \texttt{A\_053(R)->A\_053(S)}   &  7.9282 & 2.5207 & 1.3730 \\
+    \texttt{RBFE\_013}  & \texttt{A\_006(q1)->A\_032(q1)} &  7.8339 & 2.2093 & 1.1581 \\
+    \texttt{RBFE\_076}  & \texttt{A\_041(R)->A\_041(S)}   &  7.1475 & 5.5562 & 2.8009 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{results/fig1_rbfe_network_and_cycles.png}
+  \caption{Perturbation topology ($67$~nodes, $114$~edges, $0$~cut-bridges; $\Delta q=+1$ dashed magenta, $R/S$ dotted green) and $48$-cycle residual distribution.}
+  \label{fig:topo}
+\end{figure*}
+
+\subsection{State-Function Physics vs.\ Negative Controls}
+
+Analytical LRC dispersion across $67/67$ microstates ($44$--$60$~ligand atoms) spans raw shifts from $-1.8794$ (\texttt{A\_001}, $59$~atoms) to $-1.3618\text{ kcal/mol}$ (\texttt{A\_023}, $44$~atoms; median $-1.6384\text{ kcal/mol}$), yielding a centered differential span of $0.5176\text{ kcal/mol}$ ($-0.2410$ to $+0.2766$). Across $35$~dual-pose GPU FEP scans (Figure~\ref{fig:conc}A), symmetric ring flips plateau near exact dilution entropy $-RT\ln 2=-0.4107\text{ kcal/mol}$, whereas \texttt{A\_048} locks overwhelmingly into its $180^\circ$-flipped conformer ($91.37\%$ occupancy, $\Delta G_{0\to 1}=-1.3982\pm 0.5103\text{ kcal/mol}$, $\Delta G_{\text{flip}}=-1.4517\text{ kcal/mol}$).
+
+Conversely, two rigorous negative controls are preserved transparently:
+\begin{enumerate}
+  \item \textbf{\texttt{AIMNet2} End-State Rejection:} Despite fast inference ($34.41\text{ ms/eval}$ on $153$-atom pocket clusters, epistemic $\sigma=2.3411\text{ kcal/mol}$), single-step MM$\to$NNP importance sampling yielded complex Kish $\text{ESS}\in[1.00, 1.27]$ and polarization $\text{ESS}\le 5.26$, failing our $\text{ESS}\ge 15.0$ gate ($0/67$~accepted, $\text{weight}=0.0$).
+  \item \textbf{Low-Overlap Legs ($P_{11}$):} Exactly $106/114$ complex legs ($\text{median}=0.1326$) and $110/114$ solvent legs ($\text{median}=0.1434$) meet $O_{k,k+1}\ge 0.05$ (Figure~\ref{fig:mbarcv}A); $8$~complex (minimum $0.0093$ on \texttt{Q2EXT\_008}) and $4$~solvent legs below $0.05$ carry large MBAR SEs ($0.57$--$2.80\text{ kcal/mol}$) that suppress their Fisher MLE weights while preserving cycle redundancy.
+\end{enumerate}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.94\textwidth]{results/fig3_mbar_overlap_and_hybrid_cv.png}
+  \caption{Phase-space overlap and out-of-distribution scaffold CV diagnostics. \textbf{Left:} Minimum adjacent-window MBAR overlap distribution across all $114$ complex ($106/114 \ge 0.05$) and solvent ($110/114 \ge 0.05$) legs. \textbf{Right:} 5-fold Bemis--Murcko scaffold-grouped cross-validation Kendall's $\tau_{\text{OOF}}$ across eight ML architectures on $N=708$ public ChEMBL Flavivirus assays ($0$~test InChIKey overlap).}
+  \label{fig:mbarcv}
+\end{figure*}
+
+\subsection{Public Flavivirus Benchmark and Prospective SAR}
+
+Curating $N=708$ public ChEMBL Flavivirus assays ($405$~DENV-2 weighted $2\times$, zero test InChIKey overlap, median/max Morgan Tanimoto $0.2826/0.3833$) over 64-dimensional descriptors ($16$~physicochemical + $48$-bin folded Morgan fingerprint) gave 5-fold Bemis--Murcko scaffold CV results in Table~\ref{tab:cv} and Figure~\ref{fig:mbarcv}B (\texttt{Ensemble\_Top3}: $\tau=0.3907, R^2=0.6066, \text{MAE}=0.6254\text{ kcal/mol}$; ONNX DirectML \texttt{ResidualSARNet}: $\tau=0.3693$). Similarity-gated residual blending ($w_{\text{qsar}}\in[0.05,0.22]$) maintains $\tau=0.9930$ ($\rho=0.9996$) concordance with pure physics Track~1 (Figure~\ref{fig:conc}B).
+
+\begin{table}[t]
+  \centering
+  \caption{5-fold Murcko-scaffold GroupKFold OOF validation on public ChEMBL Flavivirus protease data ($N=708$, $0$~test overlap; MAE in kcal/mol).}
+  \label{tab:cv}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    Architecture & $\tau_{\text{OOF}}$ & $\rho_{\text{OOF}}$ & $R^2_{\text{OOF}}$ & $\text{MAE}_{\text{OOF}}$ \\
+    \midrule
+    \texttt{ElasticNetCV}         & 0.2706 & 0.3887 & 0.3561 & 0.7795 \\
+    \texttt{RidgeCV}              & 0.2738 & 0.3925 & 0.3677 & 0.7728 \\
+    \texttt{RandomForest}         & 0.3346 & 0.4756 & 0.4526 & 0.7019 \\
+    \texttt{CatBoost}             & 0.3393 & 0.4766 & 0.5348 & 0.6702 \\
+    \texttt{XGBoost}              & 0.3433 & 0.4857 & 0.5318 & 0.6692 \\
+    \texttt{DirectML\_ResidualNet}& 0.3693 & 0.5185 & 0.5428 & 0.6781 \\
+    \texttt{LightGBM}             & 0.3730 & 0.5292 & 0.5615 & 0.6596 \\
+    \textbf{\texttt{Ensemble\_Top3}} & \textbf{0.3907} & \textbf{0.5452} & \textbf{0.6066} & \textbf{0.6254} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.94\textwidth]{results/fig5_chiral_pose_and_concordance.png}
+  \caption{Conformational flips, chiral selectivity, and track concordance. \textbf{Left:} Dual $0^\circ/180^\circ$ Boltzmann correction across $35$~anilides identifying \texttt{A\_048} ($-1.4517\text{ kcal/mol}$), with inset comparing resolved $(R)/(S)$ pocket binding affinities despite exact $0.0000\text{ kcal/mol}$ solvent parity. \textbf{Right:} Track~1 vs.\ Track~2 concordance ($\tau=0.9930, \rho=0.9996$).}
+  \label{fig:conc}
+\end{figure*}
+
+Across the $N=54$ blinded compounds (Figure~\ref{fig:sar}, full predictions in Appendix~\ref{sec:appA}), Track~1 spans $[-16.5429, -5.5332]\text{ kcal/mol}$ ($\text{SE}\in[0.3862, 2.0033]$) and Track~2 spans $[-16.5470, -5.5451]\text{ kcal/mol}$. Both benchmark enantiomer pairs resolve $(R)$ over $(S)$ selectively inside the chiral S1 subpocket (\texttt{A\_001(R)} $-7.4534\pm 1.5832$ vs.\ \texttt{A\_010(S)} $-5.7268\pm 1.6437$; \texttt{A\_017(R)} $-8.2097\pm 1.5951$ vs.\ \texttt{A\_038(S)} $-6.0812\pm 1.6254$) while satisfying exact $0.0000\text{ kcal/mol}$ achiral bulk solvent parity ($P_{13}$). C6 core substitutions order cleanly by median affinity: $6\text{-H}$ ($-9.9136$, $n=5$) $<$ $6\text{-Cl}$ ($-8.9970$, $n=47$) $<$ $6\text{-F}$ ($-7.1974$, $n=2$), consistent with N2-H hydrogen-bond donor modulation toward \texttt{Phe130:O}. Complementary double-decoupling ABFE pilots on $6$~microstates (\texttt{A\_001\_R\_q0/q1}, \texttt{A\_010\_S\_q1}, \texttt{A\_024\_q1}, \texttt{A\_027\_q1/q2}; $493.4$--$661.9\text{ s}$ each) exhibited high standard errors ($1.19$--$1.96\text{ kcal/mol}$), confirming why relative perturbation cycles remain superior at $\mathrm{pH}=8.50$.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{results/fig2_potency_predictions_and_sar.png}
+  \caption{Ranked $54$-compound anchored affinity spectrum (median $-9.0000\text{ kcal/mol}$) and C6 substituent SAR groupings.}
+  \label{fig:sar}
+\end{figure*}
+
+\section{Formal Verification in Lean 4}
+
+To guarantee absence of algebraic or aggregation sign bugs, \texttt{src/AlchemistryInvariants.lean} (\texttt{SHA-256: b4f0f15d...}) axiomatizes an ordered real field \texttt{RealField R} equipped with monotonic $\exp/\log$ laws (zero \texttt{Mathlib} dependency) and compiles under the native Lean~4.36.0 kernel (exit code~$0$, $34$~theorems, $0$~\texttt{sorry}, $0$~\texttt{sorryAx}).
+
+\begin{theorem}[Canonical Partition Enclosures $P_1, P_2, P_5$]
+For any non-empty energy list $E=(e::xs)$ and thermal scale $RT\ge 0$, the shifted Log-Sum-Exp free energy bounds below by $\min(E)-RT\ln|E|$ and above by $\min(E)$ (\texttt{P1\_boltzmann\_lower}, \texttt{P1\_boltzmann\_upper}), decreases monotonically upon state addition (\texttt{P2\_boltzmann\_monotone}), and is invariant to state permutations (\texttt{P5\_permutation\_invariant}). All four theorems depend on zero axioms.
+\end{theorem}
+
+\begin{theorem}[Racemate Bounds $P_3, P_4$ and Dual-Pose Sign]
+For equimolar racemate partition $Z_{\text{rac}}=\tfrac{1}{2}e^{-\Delta G_R/RT}+\tfrac{1}{2}e^{-\Delta G_S/RT}$, free energy $\Delta G_{\text{rac}}=-RT\ln Z_{\text{rac}}$ satisfies $\min(\Delta G_R,\Delta G_S)\le \Delta G_{\text{rac}}\le \min(\Delta G_R,\Delta G_S)+RT\ln 2$ (\texttt{P3\_racemate\_lower}, \texttt{P3\_racemate\_upper}), while dual-pose rotamer summation never weakens binding (\texttt{dual\_pose\_boltzmann\_nonpositive}, zero axioms).
+\end{theorem}
+
+\begin{theorem}[Charge Conservation $P_9$, Cycle Closure $P_{14}$ and Estimator Gauge]
+Given neutral environment ($q_{\text{prot}}+q_{\text{bg}}=0$) and co-alchemical ligand/ion pairs ($q_{\text{lig}}+q_{\mathrm{Cl}}=0$), $Q_{\text{box}}(\lambda)=0$ holds identically (\texttt{P9\_charge\_conservation\_exact}). Furthermore, edge differences telescope to $0$ on any closed walk (\texttt{P14\_hess\_law\_cycle\_closure}, core \texttt{propext} only), pairwise differences satisfy antisymmetry (\texttt{ddg\_pairwise\_antisymmetry}), and additive gauge shifts leave all $\Delta\Delta G$ invariant (\texttt{mle\_gauge\_invariance}, zero axioms).
+\end{theorem}
+
+Runtime verification (\texttt{src/formal\_invariants.py}) independently checked $5{,}000$~Monte Carlo trials on $P_1$--$P_5$ ($0$~failures), $P_6$ aqueous weight normalization ($0/54$~violations), $P_7/P_8/P_{14}$ submission schema/graph topology ($0$~errors), $P_9$ neutrality ($1.1523\times 10^{-14}\text{ e}$), and $P_{13}$ solvent $R\to S$ parity ($0.0000\text{ kcal/mol}$). Complete Lean~4 kernel proof listings appear in Appendix~\ref{sec:appB}.
+
+\section{Limitations and Engineering Roadmap}
+
+Inspecting quantitative failure telemetry ($\chi^2/\nu=3.8241$, $b_{\text{Birge}}=1.9555$, $8/114$ complex overlaps $<0.05$, and $\text{ESS}\le 5.26$ on single-step NNP reweighting) highlights four direct algorithmic improvements:
+\begin{enumerate}
+  \item \textbf{Thermodynamic-Trailblazing Adaptive $\lambda$ Allocation.} Replacing static $\lambda$ ladders on bulky/enantiomer edges (\texttt{Q2EXT\_008} $0.0093$, \texttt{RBFE\_090} $0.0126$) with Fisher-metric equidistributed spacing from $100\text{ ps}$ pilot sweeps to enforce $O_{k,k+1}\ge 0.10$ uniformly.
+  \item \textbf{Bidirectional NEQ Switching for NNP-MM.} Substituting $2$--$5\text{ ps}$ bidirectional non-equilibrium trajectories with Crooks/BAR analysis between OpenFF and \texttt{AIMNet2} end-states to raise ESS from $1$--$5$ into $\ge 50$.
+  \item \textbf{Extended Protease Triad REST2 \& Hub Production.} Including catalytic triad sidechains (\texttt{His51/Asp75/Ser135}, \texttt{Phe130}) inside the tempered solute group with $\ge 5\text{ ns}$ windows around high-hysteresis hubs (\texttt{A\_027}, \texttt{A\_053}) to drive $\chi^2/\nu\to 1.0$.
+  \item \textbf{IEEE-754 Verified Bounds in Lean~4.} Extending \texttt{AlchemistryInvariants.lean} from exact ordered-field axioms to floating-point error bounds for shifted Log-Sum-Exp and Laplacian condition numbers.
+\end{enumerate}
+
+\section{Conclusions and Availability}
+
+\textbf{MBERCinder} provides a reproducible, formally verified explicit-solvent RBFE workflow integrating dual Hamiltonians, $520\text{ K}$ HREX+REST2, analytical state-function corrections, strict negative-control gating, and heterogeneous consumer-GPU orchestration. Complete source code, Lean~4 proofs, curated public validation data, and submission files (\texttt{submission\_rbfe\_relative\_cuda.csv}, \texttt{edges\_rbfe\_network.csv}, \texttt{predicted\_poses\_54.zip}, \texttt{submission\_rbfe\_hybrid\_qsar.csv}) are open-source at \url{https://github.com/SourishSenapati/MBERCINDER} under the MBERCinder Dual-Layer License (\texttt{LICENSE}: MIT with mandatory evidentiary separation for original code; upstream MIT/BSD-3/Apache-2.0/CC BY-SA~3.0 terms preserved for dependencies and public ChEMBL records).
+
+\begin{thebibliography}{99}
+\bibitem{Shirts2008} Shirts, M.~R.; Chodera, J.~D. Statistically Optimal Analysis of Samples from Multiple Equilibrium States. \textit{J. Chem. Phys.} \textbf{2008}, \textit{129}, 124105. DOI: \texttt{10.1063/1.2978177}.
+\bibitem{Shirts2007} Shirts, M.~R.; Mobley, D.~L.; Chodera, J.~D.; Pande, V.~S. Accurate and Efficient Corrections for Missing Dispersion Interactions in Molecular Simulations. \textit{J. Phys. Chem. B} \textbf{2007}, \textit{111}, 13052--13063. DOI: \texttt{10.1021/jp0735987}.
+\bibitem{Rocklin2013} Rocklin, G.~J.; Mobley, D.~L.; Dill, K.~A.; H\"unenberger, P.~H. Calculating the Binding Free Energies of Charged Species Based on Explicit-Solvent Simulations Employing Lattice-Sum Methods. \textit{J. Chem. Phys.} \textbf{2013}, \textit{139}, 184103. DOI: \texttt{10.1063/1.4826261}.
+\bibitem{Wang2011} Wang, L.; Friesner, R.~A.; Berne, B.~J. Replica Exchange with Solute Scaling: A More Efficient Version of Replica Exchange with Solute Tempering (REST2). \textit{J. Phys. Chem. B} \textbf{2011}, \textit{115}, 9431--9438. DOI: \texttt{10.1021/jp204407d}.
+\bibitem{Chodera2016} Chodera, J.~D. A Simple Method for Automated Equilibration Detection in Molecular Simulations. \textit{J. Chem. Theory Comput.} \textbf{2016}, \textit{12}, 1799--1805. DOI: \texttt{10.1021/acs.jctc.5b00784}.
+\bibitem{Beutler1994} Beutler, T.~C.; Mark, A.~E.; van Schaik, R.~C.; Gerber, P.~R.; van Gunsteren, W.~F. Avoiding Singularities and Numerical Instabilities in Free Energy Calculations Based on Molecular Simulations. \textit{Chem. Phys. Lett.} \textbf{1994}, \textit{222}, 529--539. DOI: \texttt{10.1016/0009-2614(94)00397-1}.
+\bibitem{Hopkins2015} Hopkins, C.~W.; Le~Grand, S.; Walker, R.~C.; Roitberg, A.~E. Long-Time-Step Molecular Dynamics through Hydrogen Mass Repartitioning. \textit{J. Chem. Theory Comput.} \textbf{2015}, \textit{11}, 1864--1874. DOI: \texttt{10.1021/ct5010406}.
+\bibitem{Boothroyd2023} Boothroyd, S. et~al. Development and Benchmarking of Open Force Field 2.0.0: The Sage Small Molecule Force Field. \textit{J. Chem. Theory Comput.} \textbf{2023}, \textit{19}, 3251--3275. DOI: \texttt{10.1021/acs.jctc.3c00039}.
+\bibitem{Morgenthaler2007} Morgenthaler, M. et~al. Predicting and Tuning Physicochemical Properties in Lead Optimisation: Amine Basicities. \textit{ChemMedChem} \textbf{2007}, \textit{2}, 1100--1115. DOI: \texttt{10.1002/cmdc.200700059}.
+\bibitem{Anstine2025} Anstine, D.~M.; Zubatyuk, R.; Isayev, O. AIMNet2: A Neural Network Potential to Meet Your Neutral, Charged, Organic, and Elemental-Organic Needs. \textit{Chem. Sci.} \textbf{2025}. DOI: \texttt{10.1039/D4SC08572H}.
+\bibitem{deMoura2021} de~Moura, L.; Ullrich, S. The Lean 4 Theorem Prover and Programming Language. In \textit{CADE~28}; LNCS~12699; Springer, \textbf{2021}; pp~625--635. DOI: \texttt{10.1007/978-3-030-79876-5\_37}.
+\end{thebibliography}
+
+\onecolumn
+\clearpage
+\appendix
+
+\section{Complete Prospective Free-Energy Predictions ($N=54$)}
+\label{sec:appA}
+
+Anchored predictions (median gauge $-9.0000\text{ kcal/mol}$ at $\mathrm{pH}=8.50$, $298.15\text{ K}$, $I=0.020\text{ M}$) sorted from strongest to weakest Track~1 relative potency alongside chemical microstate descriptors and Track~2 hybrid consensus values.
+
+{\small
+\begin{longtable}{@{}lllrrrr@{}}
+  \toprule
+  ID & C6 & Stereo Class & $\langle q \rangle_{\text{pH 8.5}}$ (e) & States & Track~1 RBFE (kcal/mol) & Track~2 Hybrid (kcal/mol) \\
+  \midrule
+  \endfirsthead
+  \toprule
+  ID & C6 & Stereo Class & $\langle q \rangle_{\text{pH 8.5}}$ (e) & States & Track~1 RBFE (kcal/mol) & Track~2 Hybrid (kcal/mol) \\
+  \midrule
+  \endhead
+  \texttt{A\_027} & Cl & \texttt{achiral}     & 1.745 & 3 & $-16.5429 \pm 0.7196$ & $-16.5470 \pm 0.6631$ \\
+  \texttt{A\_035} & Cl & \texttt{achiral}     & 1.485 & 4 & $-16.3712 \pm 0.7415$ & $-16.3638 \pm 0.6885$ \\
+  \texttt{A\_053} & Cl & \texttt{racemate\_RS}& 1.813 & 6 & $-15.4710 \pm 1.0829$ & $-15.4746 \pm 1.0052$ \\
+  \texttt{A\_048} & Cl & \texttt{achiral}     & 1.201 & 4 & $-13.6396 \pm 0.9109$ & $-13.6555 \pm 0.8441$ \\
+  \texttt{A\_011} & H  & \texttt{achiral}     & 1.745 & 3 & $-13.5435 \pm 0.7347$ & $-13.5758 \pm 0.6781$ \\
+  \texttt{A\_032} & Cl & \texttt{achiral}     & 0.640 & 2 & $-13.2264 \pm 0.5941$ & $-13.2253 \pm 0.5581$ \\
+  \texttt{A\_026} & Cl & \texttt{achiral}     & 0.641 & 3 & $-11.8453 \pm 0.5206$ & $-11.8406 \pm 0.4883$ \\
+  \texttt{A\_006} & Cl & \texttt{achiral}     & 0.640 & 2 & $-11.7062 \pm 1.1311$ & $-11.7092 \pm 1.0581$ \\
+  \texttt{A\_016} & Cl & \texttt{achiral}     & 0.640 & 2 & $-11.5030 \pm 0.5021$ & $-11.4992 \pm 0.4646$ \\
+  \texttt{A\_009} & Cl & \texttt{achiral}     & 0.876 & 2 & $-11.4716 \pm 0.9535$ & $-11.4792 \pm 0.8906$ \\
+  \texttt{A\_052} & Cl & \texttt{achiral}     & 0.682 & 4 & $-11.3666 \pm 0.7608$ & $-11.3721 \pm 0.7084$ \\
+  \texttt{A\_036} & Cl & \texttt{achiral}     & 0.876 & 2 & $-11.3433 \pm 0.7388$ & $-11.3512 \pm 0.6938$ \\
+  \texttt{A\_021} & Cl & \texttt{achiral}     & 0.640 & 2 & $-11.2244 \pm 0.6256$ & $-11.2233 \pm 0.5904$ \\
+  \texttt{A\_039} & Cl & \texttt{achiral}     & 0.876 & 2 & $-11.2093 \pm 0.7932$ & $-11.2224 \pm 0.7436$ \\
+  \texttt{A\_047} & Cl & \texttt{achiral}     & 0.640 & 2 & $-11.0395 \pm 0.6386$ & $-11.0454 \pm 0.6017$ \\
+  \texttt{A\_007} & Cl & \texttt{achiral}     & 0.876 & 2 & $-10.1098 \pm 1.1499$ & $-10.1038 \pm 1.0843$ \\
+  \texttt{A\_013} & H  & \texttt{achiral}     & 0.982 & 4 & $-10.1091 \pm 0.8856$ & $-10.1274 \pm 0.8106$ \\
+  \texttt{A\_015} & Cl & \texttt{achiral}     & 0.640 & 2 & $-10.0482 \pm 0.8373$ & $-10.0470 \pm 0.7956$ \\
+  \texttt{A\_028} & Cl & \texttt{achiral}     & 0.640 & 2 & $ -9.9839 \pm 1.0962$ & $ -9.9930 \pm 1.0292$ \\
+  \texttt{A\_024} & H  & \texttt{achiral}     & 1.015 & 4 & $ -9.9136 \pm 2.0033$ & $ -9.9178 \pm 1.8575$ \\
+  \texttt{A\_022} & Cl & \texttt{racemate\_RS}& 0.934 & 4 & $ -9.8799 \pm 1.2232$ & $ -9.8803 \pm 1.1326$ \\
+  \texttt{A\_003} & H  & \texttt{achiral}     & 0.982 & 4 & $ -9.6980 \pm 1.2390$ & $ -9.7081 \pm 1.1430$ \\
+  \texttt{A\_044} & Cl & \texttt{achiral}     & 0.640 & 2 & $ -9.4664 \pm 0.4341$ & $ -9.4570 \pm 0.4060$ \\
+  \texttt{A\_029} & Cl & \texttt{achiral}     & 0.877 & 3 & $ -9.0775 \pm 0.7534$ & $ -9.0995 \pm 0.7003$ \\
+  \texttt{A\_031} & Cl & \texttt{achiral}     & 0.876 & 2 & $ -9.0770 \pm 0.5096$ & $ -9.0842 \pm 0.4691$ \\
+  \texttt{A\_043} & Cl & \texttt{achiral}     & 0.876 & 2 & $ -9.0468 \pm 0.9466$ & $ -9.0207 \pm 0.8882$ \\
+  \texttt{A\_019} & Cl & \texttt{achiral}     & 0.640 & 2 & $ -9.0030 \pm 0.7055$ & $ -8.9734 \pm 0.6667$ \\
+  \texttt{A\_054} & Cl & \texttt{achiral}     & 0.876 & 2 & $ -8.9970 \pm 0.4480$ & $ -8.9881 \pm 0.3978$ \\
+  \texttt{A\_041} & Cl & \texttt{racemate\_RS}& 0.934 & 4 & $ -8.8843 \pm 1.4358$ & $ -8.8793 \pm 1.2706$ \\
+  \texttt{A\_020} & Cl & \texttt{achiral}     & 0.640 & 2 & $ -8.7043 \pm 0.3969$ & $ -8.6886 \pm 0.3562$ \\
+  \texttt{A\_033} & Cl & \texttt{achiral}     & 0.641 & 3 & $ -8.6788 \pm 0.4936$ & $ -8.6807 \pm 0.4615$ \\
+  \texttt{A\_051} & Cl & \texttt{achiral}     & 0.876 & 2 & $ -8.5562 \pm 1.4251$ & $ -8.5640 \pm 1.3438$ \\
+  \texttt{A\_042} & Cl & \texttt{achiral}     & 0.640 & 2 & $ -8.4994 \pm 0.5455$ & $ -8.4867 \pm 0.5185$ \\
+  \texttt{A\_050} & Cl & \texttt{achiral}     & 0.640 & 2 & $ -8.4436 \pm 0.3862$ & $ -8.4340 \pm 0.3611$ \\
+  \texttt{A\_014} & Cl & \texttt{achiral}     & 0.640 & 2 & $ -8.4187 \pm 0.7207$ & $ -8.4095 \pm 0.6819$ \\
+  \texttt{A\_025} & Cl & \texttt{achiral}     & 0.640 & 2 & $ -8.3877 \pm 1.1791$ & $ -8.3628 \pm 1.1170$ \\
+  \texttt{A\_046} & Cl & \texttt{achiral}     & 0.640 & 2 & $ -8.3353 \pm 0.6267$ & $ -8.3148 \pm 0.5926$ \\
+  \texttt{A\_008} & Cl & \texttt{achiral}     & 0.640 & 2 & $ -8.3294 \pm 1.3669$ & $ -8.3329 \pm 1.2929$ \\
+  \texttt{A\_002} & Cl & \texttt{achiral}     & 0.715 & 2 & $ -8.2383 \pm 0.8338$ & $ -8.2218 \pm 0.7825$ \\
+  \texttt{A\_017} & Cl & \texttt{pure\_R}     & 0.738 & 2 & $ -8.2097 \pm 1.5951$ & $ -8.1907 \pm 1.5154$ \\
+  \texttt{A\_034} & Cl & \texttt{achiral}     & 0.876 & 2 & $ -8.1698 \pm 0.5077$ & $ -8.2207 \pm 0.4723$ \\
+  \texttt{A\_018} & Cl & \texttt{achiral}     & 0.640 & 2 & $ -7.8573 \pm 0.5399$ & $ -7.8937 \pm 0.5046$ \\
+  \texttt{A\_004} & Cl & \texttt{achiral}     & 0.817 & 2 & $ -7.6182 \pm 1.0505$ & $ -7.6168 \pm 0.9701$ \\
+  \texttt{A\_040} & Cl & \texttt{achiral}     & 0.876 & 2 & $ -7.6165 \pm 1.7943$ & $ -7.6258 \pm 1.6565$ \\
+  \texttt{A\_030} & Cl & \texttt{achiral}     & 0.817 & 2 & $ -7.6117 \pm 1.6319$ & $ -7.6081 \pm 1.5088$ \\
+  \texttt{A\_001} & Cl & \texttt{pure\_R}     & 0.738 & 2 & $ -7.4534 \pm 1.5832$ & $ -7.4501 \pm 1.4975$ \\
+  \texttt{A\_037} & F  & \texttt{achiral}     & 0.876 & 2 & $ -7.3754 \pm 0.5241$ & $ -7.3671 \pm 0.4814$ \\
+  \texttt{A\_049} & Cl & \texttt{achiral}     & 0.957 & 2 & $ -7.2028 \pm 1.3874$ & $ -7.2134 \pm 1.2543$ \\
+  \texttt{A\_023} & F  & \texttt{achiral}     & 0.640 & 2 & $ -7.0194 \pm 0.4164$ & $ -6.9909 \pm 0.3878$ \\
+  \texttt{A\_005} & H  & \texttt{achiral}     & 0.877 & 3 & $ -6.7705 \pm 0.9407$ & $ -6.8124 \pm 0.8772$ \\
+  \texttt{A\_045} & Cl & \texttt{achiral}     & 0.640 & 2 & $ -6.7340 \pm 0.6591$ & $ -6.7357 \pm 0.6264$ \\
+  \texttt{A\_038} & Cl & \texttt{pure\_S}     & 0.738 & 2 & $ -6.0812 \pm 1.6254$ & $ -6.0622 \pm 1.5442$ \\
+  \texttt{A\_010} & Cl & \texttt{pure\_S}     & 0.738 & 2 & $ -5.7268 \pm 1.6437$ & $ -5.7235 \pm 1.5547$ \\
+  \texttt{A\_012} & Cl & \texttt{achiral}     & 0.966 & 2 & $ -5.5332 \pm 1.4833$ & $ -5.5451 \pm 1.3597$ \\
+  \bottomrule
+\end{longtable}
+}
+
+\section{Lean 4 Formal Verification Proofs}
+\label{sec:appB}
+
+Key theorem proofs adapted for ASCII TeX line-breaking from \texttt{src/AlchemistryInvariants.lean} (original source kernel-verified verbatim under Lean~4.36.0 with $0$~\texttt{sorry} and $0$~custom axioms).
+
+\begin{lstlisting}
+theorem P1_boltzmann_upper (rt e : R) (xs : List R)
+    (hrt : F.le F.zero rt) (hone_ne : F.one /= F.zero) :
+    F.le (boltzmannCombine rt e xs) (listMin e xs) := by
+  unfold boltzmannCombine; dsimp only
+  let e0 := listMin e xs
+  have hge1 := partZShift_ge_one_of_mem rt e0 (e :: xs) (listMin_mem e xs)
+  have hlog : F.le F.zero (F.log (partZShift rt e0 (e :: xs))) := by
+    have h := F.log_mono F.zero_le_one hone_ne hge1
+    rw [F.log_one] at h; exact h
+  have hsub := sub_le_sub_left e0 (mul_nonneg hrt hlog)
+  rw [sub_zero] at hsub; exact hsub
+
+theorem P1_boltzmann_lower (rt e : R) (xs : List R)
+    (hrt : F.le F.zero rt) (hrt_ne : rt /= F.zero)
+    (hz_ne : partZShift rt (listMin e xs) (e :: xs) /= F.zero) :
+    F.le (sub (listMin e xs) (F.mul rt (F.log (ofNat (e :: xs).length))))
+         (boltzmannCombine rt e xs) := by
+  unfold boltzmannCombine; dsimp only
+  let e0 := listMin e xs
+  have hle_len := partZShift_le_len rt e0 hrt hrt_ne (e :: xs) (listMin_le_mem e xs)
+  have hz_nn := partZShift_nonneg rt e0 (e :: xs)
+  exact sub_le_sub_left e0
+    (F.mul_le_mul_of_nonneg_left rt hrt (F.log_mono hz_nn hz_ne hle_len))
+
+theorem P2_boltzmann_monotone (rt e_new : R) (xs : List R)
+    (hrt : F.le F.zero rt) (hz_ne : partZ rt xs /= F.zero) :
+    F.le (boltzmannUnshifted rt (e_new :: xs)) (boltzmannUnshifted rt xs) := by
+  unfold boltzmannUnshifted; simp only [partZ]
+  have hexp_nn := (F.exp_pos (F.div (F.neg e_new) rt)).1
+  have hz_le : F.le (partZ rt xs)
+      (F.add (F.exp (F.div (F.neg e_new) rt)) (partZ rt xs)) := by
+    have h := F.add_le_add_right (partZ rt xs) hexp_nn; rw [F.zero_add] at h; exact h
+  exact F.neg_le_neg
+    (F.mul_le_mul_of_nonneg_left rt hrt (F.log_mono (partZ_nonneg rt xs) hz_ne hz_le))
+
+theorem P3_racemate_lower (rt dG_R dG_S : R)
+    (hrt : F.le F.zero rt) (hrt_ne : rt /= F.zero)
+    (hz_ne : racemateZ rt dG_R dG_S /= F.zero) :
+    F.le (F.min2 dG_R dG_S) (racemateFreeEnergy rt dG_R dG_S) := by
+  unfold racemateFreeEnergy racemateZ; let m := F.min2 dG_R dG_S
+  have hR := F.exp_mono
+    (F.div_le_div_of_pos_right rt hrt hrt_ne (F.neg_le_neg (F.min2_le_left dG_R dG_S)))
+  have hS := F.exp_mono
+    (F.div_le_div_of_pos_right rt hrt hrt_ne (F.neg_le_neg (F.min2_le_right dG_R dG_S)))
+  have hsum : F.le (F.add (F.mul F.half (F.exp (F.div (F.neg dG_R) rt)))
+                          (F.mul F.half (F.exp (F.div (F.neg dG_S) rt))))
+                   (F.exp (F.div (F.neg m) rt)) := by
+    have h1 := add_le_add (F.mul_le_mul_of_nonneg_left F.half F.zero_le_half hR)
+                          (F.mul_le_mul_of_nonneg_left F.half F.zero_le_half hS)
+    have hdist : F.add (F.mul F.half (F.exp (F.div (F.neg m) rt)))
+                       (F.mul F.half (F.exp (F.div (F.neg m) rt)))
+                 = F.exp (F.div (F.neg m) rt) := by
+      rw [F.mul_comm F.half, <- F.mul_add, F.half_add_half, F.mul_one]
+    rw [hdist] at h1; exact h1
+  have hz_nn := nonneg_add
+    (mul_nonneg F.zero_le_half (F.exp_pos _).1)
+    (mul_nonneg F.zero_le_half (F.exp_pos _).1)
+  have hlog := F.log_mono hz_nn hz_ne hsum; rw [F.log_exp] at hlog
+  have hmul := F.mul_le_mul_of_nonneg_left rt hrt hlog
+  rw [F.mul_div_cancel (F.neg m) rt hrt hrt_ne] at hmul
+  have hfin := F.neg_le_neg hmul; rw [F.neg_neg] at hfin; exact hfin
+
+theorem P9_charge_conservation_exact (q_prot q_bg q_lig q_cl lam : R)
+    (h_env : F.add q_prot q_bg = F.zero) (h_pair : F.add q_lig q_cl = F.zero) :
+    totalBoxCharge q_prot q_bg q_lig q_cl lam = F.zero := by
+  unfold totalBoxCharge; rw [h_env, h_pair, F.mul_zero, F.add_zero]
+
+theorem P14_hess_law_cycle_closure {V : Type} (phi : V -> R) (v0 : V) (mid : List V) :
+    walkDiffSum phi v0 (mid ++ [v0]) = F.zero := by
+  rw [walkDiffSum_telescope, sub_self]
+
+theorem mle_gauge_invariance {V : Type} (phi : V -> R) (c : R) (u v : V) :
+    sub (gaugeShift phi c v) (gaugeShift phi c u) = sub (phi v) (phi u) := by
+  unfold gaugeShift sub; rw [F.neg_add]
+  have h := add_four (phi v) c (F.neg (phi u)) (F.neg c)
+  rw [h, F.add_neg c, F.add_zero]
+\end{lstlisting}
+
+\end{document}

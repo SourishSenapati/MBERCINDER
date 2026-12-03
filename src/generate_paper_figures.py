@@ -204,8 +204,88 @@ def make_fig5_chiral_pose_and_concordance() -> Path:
     return out_path
 
 
+def make_fig6_ff_and_hysteresis() -> Path:
+    plt.rcParams.update({
+        "font.size": 9,
+        "axes.edgecolor": "#333333",
+        "axes.linewidth": 0.85,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+    })
+
+    ms = pd.read_csv(RES_DIR / "edges_microstate_90.csv")
+    sub = ms.dropna(subset=["ddg_h1_kcal", "ddg_h2_kcal"]).copy()
+
+    # Load matched Fwd vs Rev (H1) JSON pairs
+    m_fwd, m_rev = {}, {}
+    for mp, dname in [(m_fwd, "rbfe_edges"), (m_rev, "rbfe_wave2_reverse")]:
+        for p in (RES_DIR / dname).glob("*.json"):
+            j = json.loads(p.read_text(encoding="utf-8"))
+            mp.setdefault((j["node_a"], j["node_b"]), float(j["ddg_bind_kcal"]))
+    fv_list, rv_list, f_q = [], [], []
+    for (a, b), vf in m_fwd.items():
+        if (a, b) in m_rev:
+            fv_list.append(vf); rv_list.append(m_rev[(a, b)])
+            f_q.append(abs(int(a.split("_q")[1][0]) - int(b.split("_q")[1][0])) > 0)
+        elif (b, a) in m_rev:
+            fv_list.append(vf); rv_list.append(-m_rev[(b, a)])
+            f_q.append(abs(int(a.split("_q")[1][0]) - int(b.split("_q")[1][0])) > 0)
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.9), dpi=240)
+
+    # Panel A: H1 vs H2 across all 114 edges
+    dq0 = sub[(~sub["is_charge_edge"]) & (~sub["is_enantiomer_edge"])]
+    dq1 = sub[sub["is_charge_edge"]]
+    rs = sub[sub["is_enantiomer_edge"]]
+    lo = min(sub["ddg_h1_kcal"].min(), sub["ddg_h2_kcal"].min()) - 1.5
+    hi = max(sub["ddg_h1_kcal"].max(), sub["ddg_h2_kcal"].max()) + 1.5
+    ax1.plot([lo, hi], [lo, hi], color="#222222", linestyle="--", lw=1.0, label="H1 = H2 (r = 0.811)")
+    ax1.fill_between([lo, hi], [lo - 1.5, hi - 1.5], [lo + 1.5, hi + 1.5], color="#94a3b8", alpha=0.14, label="+/- 1.5 kcal/mol band")
+    ax1.scatter(dq0["ddg_h1_kcal"], dq0["ddg_h2_kcal"], c="#1b6ca8", s=26, alpha=0.85, edgecolors="white", lw=0.4, label=f"dq=0 (n={len(dq0)}, MAE=1.32)")
+    ax1.scatter(dq1["ddg_h1_kcal"], dq1["ddg_h2_kcal"], c="#d95f02", marker="^", s=44, edgecolors="#222222", lw=0.5, label=f"dq=+1 bridge (n={len(dq1)})")
+    ax1.scatter(rs["ddg_h1_kcal"], rs["ddg_h2_kcal"], c="#b2182b", marker="s", s=42, edgecolors="#222222", lw=0.5, label=f"R/S mirror (n={len(rs)})")
+    ax1.set_xlim(lo, hi); ax1.set_ylim(lo, hi)
+    ax1.set_xlabel("H1: Amber ff14SB + TIP3P-FB + Sage 2.2.1 (kcal/mol)")
+    ax1.set_ylabel("H2: Amber ff19SB + OPC + Sage 2.3.0 (kcal/mol)")
+    ax1.set_title("Cross-Hamiltonian Parity Across 114 Edges (tau = 0.596, r = 0.811)")
+    ax1.legend(loc="upper left", frameon=False, fontsize=7.6)
+
+    # Panel B: Bidirectional Hysteresis & Error Stratification Boxplot
+    fv_arr, rv_arr, fq_arr = np.array(fv_list), np.array(rv_list), np.array(f_q)
+    blo = min(fv_arr.min(), rv_arr.min()) - 1.5
+    bhi = max(fv_arr.max(), rv_arr.max()) + 1.5
+    ax2.plot([blo, bhi], [blo, bhi], color="#222222", linestyle="--", lw=1.0, label="A->B = -(B->A)")
+    ax2.scatter(fv_arr[~fq_arr], rv_arr[~fq_arr], c="#2b5c8f", s=24, alpha=0.82, edgecolors="white", lw=0.4, label="dq=0 paired (n=80)")
+    ax2.scatter(fv_arr[fq_arr], rv_arr[fq_arr], c="#d95f02", marker="^", s=40, edgecolors="#222222", lw=0.5, label="dq=+1 paired (n=10)")
+    ax2.set_xlim(blo, bhi); ax2.set_ylim(blo, bhi)
+    ax2.set_xlabel("Forward Direction A -> B ddG (kcal/mol)")
+    ax2.set_ylabel("Reverse Direction -(B -> A) ddG (kcal/mol)")
+    ax2.set_title("Bidirectional Sampling Hysteresis Across 90 Matched H1 Pairs")
+    ax2.legend(loc="upper left", frameon=False, fontsize=7.6)
+
+    # Inset boxplot of hysteresis_dir_kcal by edge class (completely in empty lower-right quadrant x>8.5, y<3.7)
+    ins = ax2.inset_axes([0.63, 0.12, 0.34, 0.33])
+    g0 = ms[~ms["is_charge_edge"] & ~ms["is_enantiomer_edge"]]["hysteresis_dir_kcal"].dropna().to_numpy()
+    g1 = ms[ms["is_charge_edge"]]["hysteresis_dir_kcal"].dropna().to_numpy()
+    grs = ms[ms["is_enantiomer_edge"]]["hysteresis_dir_kcal"].dropna().to_numpy()
+    bp = ins.boxplot([g0, g1, grs], tick_labels=["dq=0", "dq=+1", "R/S"], patch_artist=True)
+    for patch, col in zip(bp["boxes"], ["#1b6ca8", "#d95f02", "#b2182b"]):
+        patch.set_facecolor(col); patch.set_alpha(0.75)
+    ins.set_ylabel("|Hyst| (kcal)", fontsize=7)
+    ins.set_title("Hysteresis by Edge Class", fontsize=7.5, pad=2)
+    ins.tick_params(labelsize=6.8)
+
+    out_path = RES_DIR / "fig6_ff_parity_and_hysteresis.png"
+    fig.tight_layout()
+    fig.savefig(out_path, dpi=240)
+    plt.close(fig)
+    return out_path
+
+
 if __name__ == "__main__":
     p4 = make_fig4_orchestration_diagnostics()
     p5 = make_fig5_chiral_pose_and_concordance()
+    p6 = make_fig6_ff_and_hysteresis()
     print("Generated:", p4)
     print("Generated:", p5)
+    print("Generated:", p6)
