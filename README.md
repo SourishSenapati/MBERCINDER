@@ -32,10 +32,12 @@
 | **Pure RBFE vs. Hybrid QSAR $\tau$** | `0.9930` ($\rho = 0.9996$) |
 | **P1–P14 Invariants** | `0` failures |
 
-## Key Deliverables
+## Key Deliverables & Full Paper
 
+* **[PAPER.md](PAPER.md)** — Full end-to-end methodological paper with Lean 4 formal proofs (`34` theorems), campaign diagnostics (`470` runs), gated rejections (`AIMNet2`, low-overlap audit), and out-of-scaffold CV tables
+* `results/MBERCINDER_Method_Paper.pdf` — Typeset technical report with embedded figures and formal verification summary
+* `results/Alchemistry_2027_RBFE_Report.pdf` — Summary network & invariance report
 * `results/submission_rbfe_relative_cuda.csv` — Alchemical-based track (`54` compounds, `0` NaN)
 * `results/submission_rbfe_hybrid_qsar.csv` — Other / hybrid track
 * `results/edges_rbfe_network.csv` — `100` compound-level perturbation edges
-* `results/predicted_poses_54.zip` — `54` prepared, protonated complex PDBs
-* `results/Alchemistry_2027_Intermediate_Lean4_Report.pdf` — Technical report
+* `results/predicted_poses_54.zip` — `54` prepared, protonated complex PDBs (with `LIG` residue)
