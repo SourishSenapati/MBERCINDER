@@ -1,0 +1,326 @@
+[
+  {
+    "Molecule_Name": "A_001",
+    "dml_mlp_dg_kcal": -5.705,
+    "dml_mlp_std_kcal": 0.4587,
+    "max_chembl_tanimoto": 0.2584
+  },
+  {
+    "Molecule_Name": "A_002",
+    "dml_mlp_dg_kcal": -5.3487,
+    "dml_mlp_std_kcal": 0.5219,
+    "max_chembl_tanimoto": 0.2738
+  },
+  {
+    "Molecule_Name": "A_003",
+    "dml_mlp_dg_kcal": -6.5459,
+    "dml_mlp_std_kcal": 0.3219,
+    "max_chembl_tanimoto": 0.3056
+  },
+  {
+    "Molecule_Name": "A_004",
+    "dml_mlp_dg_kcal": -6.57,
+    "dml_mlp_std_kcal": 0.3734,
+    "max_chembl_tanimoto": 0.3038
+  },
+  {
+    "Molecule_Name": "A_005",
+    "dml_mlp_dg_kcal": -6.7651,
+    "dml_mlp_std_kcal": 0.48,
+    "max_chembl_tanimoto": 0.2857
+  },
+  {
+    "Molecule_Name": "A_006",
+    "dml_mlp_dg_kcal": -5.7861,
+    "dml_mlp_std_kcal": 0.7162,
+    "max_chembl_tanimoto": 0.2796
+  },
+  {
+    "Molecule_Name": "A_007",
+    "dml_mlp_dg_kcal": -6.1003,
+    "dml_mlp_std_kcal": 0.4662,
+    "max_chembl_tanimoto": 0.2644
+  },
+  {
+    "Molecule_Name": "A_008",
+    "dml_mlp_dg_kcal": -6.5075,
+    "dml_mlp_std_kcal": 0.3715,
+    "max_chembl_tanimoto": 0.2584
+  },
+  {
+    "Molecule_Name": "A_009",
+    "dml_mlp_dg_kcal": -6.1003,
+    "dml_mlp_std_kcal": 0.6223,
+    "max_chembl_tanimoto": 0.2826
+  },
+  {
+    "Molecule_Name": "A_010",
+    "dml_mlp_dg_kcal": -5.705,
+    "dml_mlp_std_kcal": 0.4587,
+    "max_chembl_tanimoto": 0.2584
+  },
+  {
+    "Molecule_Name": "A_011",
+    "dml_mlp_dg_kcal": -6.8402,
+    "dml_mlp_std_kcal": 0.4659,
+    "max_chembl_tanimoto": 0.3056
+  },
+  {
+    "Molecule_Name": "A_012",
+    "dml_mlp_dg_kcal": -6.453,
+    "dml_mlp_std_kcal": 0.3113,
+    "max_chembl_tanimoto": 0.3171
+  },
+  {
+    "Molecule_Name": "A_013",
+    "dml_mlp_dg_kcal": -6.716,
+    "dml_mlp_std_kcal": 0.4516,
+    "max_chembl_tanimoto": 0.3205
+  },
+  {
+    "Molecule_Name": "A_014",
+    "dml_mlp_dg_kcal": -5.768,
+    "dml_mlp_std_kcal": 0.5669,
+    "max_chembl_tanimoto": 0.2584
+  },
+  {
+    "Molecule_Name": "A_015",
+    "dml_mlp_dg_kcal": -5.8831,
+    "dml_mlp_std_kcal": 0.5261,
+    "max_chembl_tanimoto": 0.2391
+  },
+  {
+    "Molecule_Name": "A_016",
+    "dml_mlp_dg_kcal": -5.8687,
+    "dml_mlp_std_kcal": 0.4855,
+    "max_chembl_tanimoto": 0.3023
+  },
+  {
+    "Molecule_Name": "A_017",
+    "dml_mlp_dg_kcal": -5.0393,
+    "dml_mlp_std_kcal": 0.5175,
+    "max_chembl_tanimoto": 0.25
+  },
+  {
+    "Molecule_Name": "A_018",
+    "dml_mlp_dg_kcal": -5.6252,
+    "dml_mlp_std_kcal": 0.5185,
+    "max_chembl_tanimoto": 0.2826
+  },
+  {
+    "Molecule_Name": "A_019",
+    "dml_mlp_dg_kcal": -5.0507,
+    "dml_mlp_std_kcal": 0.6044,
+    "max_chembl_tanimoto": 0.2609
+  },
+  {
+    "Molecule_Name": "A_020",
+    "dml_mlp_dg_kcal": -5.8476,
+    "dml_mlp_std_kcal": 0.311,
+    "max_chembl_tanimoto": 0.3651
+  },
+  {
+    "Molecule_Name": "A_021",
+    "dml_mlp_dg_kcal": -5.9084,
+    "dml_mlp_std_kcal": 0.6686,
+    "max_chembl_tanimoto": 0.2637
+  },
+  {
+    "Molecule_Name": "A_022",
+    "dml_mlp_dg_kcal": -5.8789,
+    "dml_mlp_std_kcal": 0.49,
+    "max_chembl_tanimoto": 0.2987
+  },
+  {
+    "Molecule_Name": "A_023",
+    "dml_mlp_dg_kcal": -5.2112,
+    "dml_mlp_std_kcal": 0.3794,
+    "max_chembl_tanimoto": 0.2911
+  },
+  {
+    "Molecule_Name": "A_024",
+    "dml_mlp_dg_kcal": -6.6554,
+    "dml_mlp_std_kcal": 0.3278,
+    "max_chembl_tanimoto": 0.2958
+  },
+  {
+    "Molecule_Name": "A_025",
+    "dml_mlp_dg_kcal": -4.8244,
+    "dml_mlp_std_kcal": 0.6279,
+    "max_chembl_tanimoto": 0.2556
+  },
+  {
+    "Molecule_Name": "A_026",
+    "dml_mlp_dg_kcal": -5.5177,
+    "dml_mlp_std_kcal": 0.5576,
+    "max_chembl_tanimoto": 0.2759
+  },
+  {
+    "Molecule_Name": "A_027",
+    "dml_mlp_dg_kcal": -6.1594,
+    "dml_mlp_std_kcal": 0.473,
+    "max_chembl_tanimoto": 0.3086
+  },
+  {
+    "Molecule_Name": "A_028",
+    "dml_mlp_dg_kcal": -6.248,
+    "dml_mlp_std_kcal": 0.5858,
+    "max_chembl_tanimoto": 0.2727
+  },
+  {
+    "Molecule_Name": "A_029",
+    "dml_mlp_dg_kcal": -6.0916,
+    "dml_mlp_std_kcal": 0.415,
+    "max_chembl_tanimoto": 0.2921
+  },
+  {
+    "Molecule_Name": "A_030",
+    "dml_mlp_dg_kcal": -6.2754,
+    "dml_mlp_std_kcal": 0.4267,
+    "max_chembl_tanimoto": 0.3012
+  },
+  {
+    "Molecule_Name": "A_031",
+    "dml_mlp_dg_kcal": -6.5044,
+    "dml_mlp_std_kcal": 0.3567,
+    "max_chembl_tanimoto": 0.3125
+  },
+  {
+    "Molecule_Name": "A_032",
+    "dml_mlp_dg_kcal": -6.0295,
+    "dml_mlp_std_kcal": 0.589,
+    "max_chembl_tanimoto": 0.2727
+  },
+  {
+    "Molecule_Name": "A_033",
+    "dml_mlp_dg_kcal": -5.5697,
+    "dml_mlp_std_kcal": 0.4909,
+    "max_chembl_tanimoto": 0.2826
+  },
+  {
+    "Molecule_Name": "A_034",
+    "dml_mlp_dg_kcal": -6.2053,
+    "dml_mlp_std_kcal": 0.4578,
+    "max_chembl_tanimoto": 0.2921
+  },
+  {
+    "Molecule_Name": "A_035",
+    "dml_mlp_dg_kcal": -5.5154,
+    "dml_mlp_std_kcal": 0.4965,
+    "max_chembl_tanimoto": 0.2941
+  },
+  {
+    "Molecule_Name": "A_036",
+    "dml_mlp_dg_kcal": -6.231,
+    "dml_mlp_std_kcal": 0.5417,
+    "max_chembl_tanimoto": 0.2727
+  },
+  {
+    "Molecule_Name": "A_037",
+    "dml_mlp_dg_kcal": -5.9944,
+    "dml_mlp_std_kcal": 0.4317,
+    "max_chembl_tanimoto": 0.3165
+  },
+  {
+    "Molecule_Name": "A_038",
+    "dml_mlp_dg_kcal": -5.0393,
+    "dml_mlp_std_kcal": 0.5175,
+    "max_chembl_tanimoto": 0.25
+  },
+  {
+    "Molecule_Name": "A_039",
+    "dml_mlp_dg_kcal": -6.1839,
+    "dml_mlp_std_kcal": 0.4753,
+    "max_chembl_tanimoto": 0.2759
+  },
+  {
+    "Molecule_Name": "A_040",
+    "dml_mlp_dg_kcal": -6.54,
+    "dml_mlp_std_kcal": 0.2563,
+    "max_chembl_tanimoto": 0.3038
+  },
+  {
+    "Molecule_Name": "A_041",
+    "dml_mlp_dg_kcal": -5.619,
+    "dml_mlp_std_kcal": 0.5059,
+    "max_chembl_tanimoto": 0.381
+  },
+  {
+    "Molecule_Name": "A_042",
+    "dml_mlp_dg_kcal": -5.3788,
+    "dml_mlp_std_kcal": 0.4015,
+    "max_chembl_tanimoto": 0.25
+  },
+  {
+    "Molecule_Name": "A_043",
+    "dml_mlp_dg_kcal": -5.1512,
+    "dml_mlp_std_kcal": 0.544,
+    "max_chembl_tanimoto": 0.274
+  },
+  {
+    "Molecule_Name": "A_044",
+    "dml_mlp_dg_kcal": -5.7668,
+    "dml_mlp_std_kcal": 0.399,
+    "max_chembl_tanimoto": 0.2824
+  },
+  {
+    "Molecule_Name": "A_045",
+    "dml_mlp_dg_kcal": -5.8062,
+    "dml_mlp_std_kcal": 0.5686,
+    "max_chembl_tanimoto": 0.2353
+  },
+  {
+    "Molecule_Name": "A_046",
+    "dml_mlp_dg_kcal": -5.2454,
+    "dml_mlp_std_kcal": 0.523,
+    "max_chembl_tanimoto": 0.2597
+  },
+  {
+    "Molecule_Name": "A_047",
+    "dml_mlp_dg_kcal": -5.8897,
+    "dml_mlp_std_kcal": 0.5298,
+    "max_chembl_tanimoto": 0.2667
+  },
+  {
+    "Molecule_Name": "A_048",
+    "dml_mlp_dg_kcal": -6.0335,
+    "dml_mlp_std_kcal": 0.5059,
+    "max_chembl_tanimoto": 0.2976
+  },
+  {
+    "Molecule_Name": "A_049",
+    "dml_mlp_dg_kcal": -6.1528,
+    "dml_mlp_std_kcal": 0.4602,
+    "max_chembl_tanimoto": 0.3425
+  },
+  {
+    "Molecule_Name": "A_050",
+    "dml_mlp_dg_kcal": -5.8007,
+    "dml_mlp_std_kcal": 0.3534,
+    "max_chembl_tanimoto": 0.284
+  },
+  {
+    "Molecule_Name": "A_051",
+    "dml_mlp_dg_kcal": -7.027,
+    "dml_mlp_std_kcal": 0.3028,
+    "max_chembl_tanimoto": 0.2644
+  },
+  {
+    "Molecule_Name": "A_052",
+    "dml_mlp_dg_kcal": -5.726,
+    "dml_mlp_std_kcal": 0.4606,
+    "max_chembl_tanimoto": 0.2889
+  },
+  {
+    "Molecule_Name": "A_053",
+    "dml_mlp_dg_kcal": -5.5528,
+    "dml_mlp_std_kcal": 0.5033,
+    "max_chembl_tanimoto": 0.2941
+  },
+  {
+    "Molecule_Name": "A_054",
+    "dml_mlp_dg_kcal": -6.2882,
+    "dml_mlp_std_kcal": 0.3855,
+    "max_chembl_tanimoto": 0.3833
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "edge_id": "Q2EXT_011_A_052_to_A_029_rev",
+  "node_a": "A_029_achiral_q2_s11_s21_c0",
+  "node_b": "A_052_achiral_q2_s11_s21_c0",
+  "charge_a": 2,
+  "charge_b": 2,
+  "n_core_atoms": 52,
+  "n_unique_a": 2,
+  "n_unique_b": 5,
+  "ddg_bind_kcal": 1.1871,
+  "ddg_bind_se_kcal": 0.7871,
+  "dg_cplx_kcal": 9.1939,
+  "dg_cplx_se_kcal": 0.6009,
+  "dg_solv_kcal": 8.0068,
+  "dg_solv_se_kcal": 0.5083,
+  "min_overlap_cplx": 0.1611,
+  "min_overlap_solv": 0.1626,
+  "max_abs_box_charge_e": 1.0325724650317447e-14,
+  "seconds_total": 950.9
+}

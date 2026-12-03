@@ -1,0 +1,69 @@
+{
+  "n_curated_flavivirus_compounds": 708,
+  "n_denv2_biochemical_compounds": 405,
+  "zero_test_overlap_verified": true,
+  "test_to_chembl_tanimoto_median": 0.2826,
+  "test_to_chembl_tanimoto_max": 0.3833,
+  "scaffold_grouped_5fold_cv": {
+    "RidgeCV": {
+      "kendall_tau_oof": 0.2738,
+      "kendall_tau_fold_mean": 0.2743,
+      "kendall_tau_fold_std": 0.091,
+      "spearman_rho_oof": 0.3925,
+      "pearson_r2_oof": 0.3677,
+      "mae_kcal_oof": 0.7728
+    },
+    "ElasticNetCV": {
+      "kendall_tau_oof": 0.2706,
+      "kendall_tau_fold_mean": 0.2733,
+      "kendall_tau_fold_std": 0.0937,
+      "spearman_rho_oof": 0.3887,
+      "pearson_r2_oof": 0.3561,
+      "mae_kcal_oof": 0.7795
+    },
+    "RandomForest": {
+      "kendall_tau_oof": 0.3346,
+      "kendall_tau_fold_mean": 0.3294,
+      "kendall_tau_fold_std": 0.0547,
+      "spearman_rho_oof": 0.4756,
+      "pearson_r2_oof": 0.4526,
+      "mae_kcal_oof": 0.7019
+    },
+    "XGBoost": {
+      "kendall_tau_oof": 0.3433,
+      "kendall_tau_fold_mean": 0.3338,
+      "kendall_tau_fold_std": 0.0373,
+      "spearman_rho_oof": 0.4857,
+      "pearson_r2_oof": 0.5318,
+      "mae_kcal_oof": 0.6692
+    },
+    "LightGBM": {
+      "kendall_tau_oof": 0.373,
+      "kendall_tau_fold_mean": 0.3554,
+      "kendall_tau_fold_std": 0.0622,
+      "spearman_rho_oof": 0.5292,
+      "pearson_r2_oof": 0.5615,
+      "mae_kcal_oof": 0.6596
+    },
+    "CatBoost": {
+      "kendall_tau_oof": 0.3393,
+      "kendall_tau_fold_mean": 0.3454,
+      "kendall_tau_fold_std": 0.072,
+      "spearman_rho_oof": 0.4766,
+      "pearson_r2_oof": 0.5348,
+      "mae_kcal_oof": 0.6702
+    },
+    "DirectML_ResidualNet": {
+      "kendall_tau_oof": 0.3693,
+      "spearman_rho_oof": 0.5185,
+      "pearson_r2_oof": 0.5428,
+      "mae_kcal_oof": 0.6781
+    },
+    "Ensemble_Top3": {
+      "kendall_tau_oof": 0.3907,
+      "spearman_rho_oof": 0.5452,
+      "pearson_r2_oof": 0.6066,
+      "mae_kcal_oof": 0.6254
+    }
+  }
+}

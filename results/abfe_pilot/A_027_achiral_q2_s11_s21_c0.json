@@ -1,0 +1,29 @@
+{
+  "compound_id": "A_027",
+  "microstate_id": "A_027_achiral_q2_s11_s21_c0",
+  "net_charge": 2,
+  "orientation_idx": 0,
+  "dg_bind_kcal": -11.0474,
+  "dg_bind_se_kcal": 1.9443,
+  "dg_decouple_solv_kcal": 304.9135,
+  "dg_decouple_solv_se_kcal": 1.3636,
+  "dg_decouple_cplx_kcal": 321.245,
+  "dg_decouple_cplx_se_kcal": 1.386,
+  "dg_restr_in_std_kcal": 6.5505,
+  "dg_restr_on_cplx_kcal": 1.2664,
+  "min_overlap_solv": 0.0107,
+  "min_overlap_cplx": 0.0299,
+  "core_rmsd_post_eq_a": 0.778,
+  "n_atoms_complex": 19547,
+  "n_atoms_solvent": 6162,
+  "seconds_total": 661.9,
+  "relaxed_lig_pdb": "HETATM    1  O1  LIG L 201     -42.893  21.733   2.725  1.00  0.00           O  \nHETATM    2  C2  LIG L 201     -42.542  20.592   2.355  1.00  0.00           C  \nHETATM    3  N3  LIG L 201     -43.243  19.494   2.763  1.00  0.00           N  \nHETATM    4  C4  LIG L 201     -44.566  19.397   3.252  1.00  0.00           C  \nHETATM    5  C5  LIG L 201     -45.509  20.446   2.997  1.00  0.00           C  \nHETATM    6  C6  LIG L 201     -46.787  20.373   3.462  1.00  0.00           C  \nHETATM    7  C7  LIG L 201     -47.102  19.355   4.406  1.00  0.00           C  \nHETATM    8  C8  LIG L 201     -48.481  18.929   5.004  1.00  0.00           C  \nHETATM    9  N9  LIG L 201     -48.313  17.527   5.397  1.00  0.00           N1+\nHETATM   10  C10 LIG L 201     -46.854  17.456   5.730  1.00  0.00           C  \nHETATM   11  C11 LIG L 201     -46.208  18.291   4.624  1.00  0.00           C  \nHETATM   12  C12 LIG L 201     -44.915  18.271   4.054  1.00  0.00           C  \nHETATM   13  C13 LIG L 201     -41.225  20.379   1.740  1.00  0.00           C  \nHETATM   14  C14 LIG L 201     -40.985  19.178   0.991  1.00  0.00           C  \nHETATM   15  C15 LIG L 201     -39.752  18.877   0.447  1.00  0.00           C  \nHETATM   16 Cl16 LIG L 201     -39.464  17.371  -0.521  1.00  0.00          CL  \nHETATM   17  C17 LIG L 201     -38.754  19.824   0.572  1.00  0.00           C  \nHETATM   18  N18 LIG L 201     -37.449  19.837   0.033  1.00  0.00           N  \nHETATM   19  C19 LIG L 201     -36.864  21.000   0.332  1.00  0.00           C  \nHETATM   20  N20 LIG L 201     -35.567  21.465  -0.022  1.00  0.00           N  \nHETATM   21  C21 LIG L 201     -35.211  22.899   0.055  1.00  0.00           C  \nHETATM   22  C22 LIG L 201     -34.116  23.349  -0.913  1.00  0.00           C  \nHETATM   23  N23 LIG L 201     -34.907  24.210  -1.763  1.00  0.00           N1+\nHETATM   24  C24 LIG L 201     -36.053  23.788  -0.888  1.00  0.00           C  \nHETATM   25  N25 LIG L 201     -37.698  21.722   1.095  1.00  0.00           N  \nHETATM   26  C26 LIG L 201     -38.902  21.048   1.291  1.00  0.00           C  \nHETATM   27  C27 LIG L 201     -40.115  21.369   1.893  1.00  0.00           C  \nHETATM   28  H28 LIG L 201     -42.702  18.637   2.868  1.00  0.00           H  \nHETATM   29  H29 LIG L 201     -45.250  21.265   2.333  1.00  0.00           H  \nHETATM   30  H30 LIG L 201     -47.463  21.172   3.169  1.00  0.00           H  \nHETATM   31  H31 LIG L 201     -49.224  18.973   4.202  1.00  0.00           H  \nHETATM   32  H32 LIG L 201     -48.790  19.568   5.837  1.00  0.00           H  \nHETATM   33  H33 LIG L 201     -48.798  17.248   6.248  1.00  0.00           H  \nHETATM   34  H34 LIG L 201     -48.573  16.966   4.588  1.00  0.00           H  \nHETATM   35  H35 LIG L 201     -46.533  16.411   5.771  1.00  0.00           H  \nHETATM   36  H36 LIG L 201     -46.746  17.883   6.731  1.00  0.00           H  \nHETATM   37  H37 LIG L 201     -44.171  17.510   4.268  1.00  0.00           H  \nHETATM   38  H38 LIG L 201     -41.756  18.442   0.784  1.00  0.00           H  \nHETATM   39  H39 LIG L 201     -37.035  19.058  -0.477  1.00  0.00           H  \nHETATM   40  H40 LIG L 201     -34.960  20.830  -0.539  1.00  0.00           H  \nHETATM   41  H41 LIG L 201     -35.103  23.367   1.037  1.00  0.00           H  \nHETATM   42  H42 LIG L 201     -33.607  22.560  -1.474  1.00  0.00           H  \nHETATM   43  H43 LIG L 201     -33.229  23.851  -0.514  1.00  0.00           H  \nHETATM   44  H44 LIG L 201     -34.993  23.935  -2.740  1.00  0.00           H  \nHETATM   45  H45 LIG L 201     -34.626  25.186  -1.684  1.00  0.00           H  \nHETATM   46  H46 LIG L 201     -36.869  23.266  -1.396  1.00  0.00           H  \nHETATM   47  H47 LIG L 201     -36.432  24.634  -0.307  1.00  0.00           H  \nHETATM   48  H48 LIG L 201     -40.267  22.321   2.393  1.00  0.00           H  \nCONECT    1    2    2\nCONECT    2    3   13\nCONECT    3    4   28\nCONECT    4    5   12   12\nCONECT    5    6    6   29\nCONECT    6    7   30\nCONECT    7    8   11   11\nCONECT    8    9   31   32\nCONECT    9   10   33   34\nCONECT   10   11   35   36\nCONECT   11   12\nCONECT   12   37\nCONECT   13   14   14   27\nCONECT   14   15   38\nCONECT   15   16   17   17\nCONECT   17   18   26\nCONECT   18   19   39\nCONECT   19   20   25   25\nCONECT   20   21   40\nCONECT   21   22   24   41\nCONECT   22   23   42   43\nCONECT   23   24   44   45\nCONECT   24   46   47\nCONECT   25   26\nCONECT   26   27   27\nCONECT   27   48\nEND\n",
+  "invariants": {
+    "P9_P10_verified": true,
+    "P11_solv_ok": false,
+    "P11_cplx_ok": false,
+    "P12_boresch_ok": true
+  },
+  "dg_prot_penalty_kcal": 0.1646,
+  "dg_eff_kcal": -10.8828
+}

@@ -1,0 +1,31 @@
+# Virtual environments & caches
+.venv/
+.venv_accel/
+.venv_npu/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+catboost_info/
+tools/
+.lake/
+
+# Large intermediate trajectories, snapshots, logs, and checkpoints
+results/logs/
+results/checkpoints/
+results/nnp_snapshots/
+results/control/
+results/poses_pdb/
+results/wave1_submission/
+results/wave1b_induced_q2/
+results/wave2_bidirectional/
+results/wave3b_bridge_closed/
+results/wave3_grandmaster_consensus/
+results/*.onnx
+results/*.onnx.data
+*.log
+*.err
+*.out
+*.pid
+*.lock
+*.tmp*

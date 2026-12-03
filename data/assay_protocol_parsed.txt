@@ -1,0 +1,136 @@
+Grateful for Haim Barr and Noa Lahav  for sharing their protocol developed at Weizmann Institute of Science as part of ASAP Discovery Consortium
+name: Kateryna Horbatok
+name: Oleksandr Zhadovets
+name: Nick Lynch
+name: Gold power author!
+This protocol describes the enzymatic assay used to identify compounds that inhibit enzymatic activity of the dengue virus protease (DENV-2 NS2B-NS3 protease). Enzymatic assay is based on the conversion of substrate into product, which is used for quantification of enzyme activity. In case of using fluorogenic substrates, cleavage by the enzyme releases a fluorescent fragment, enabling the direct quantification of enzyme activity via fluorescence detection. This assay is run as single point and dose response.
+The content is solely the responsibility of the authors and does not necessarily represent the official views of the National Institutes of Health.
+title: ASAP Discovery
+Introduction:
+Summary of Assay Conditions:
+TABLE: [["Target name", "DENV-2 NS2B-NS3"], ["Project Aim", "To identify compounds that inhibit enzymatic activity of the dengue virus protease DENV-2 NS2B-NS3."], ["Assay Principle", "Under standard conditions the enzyme cleaves its substrate (Bz-Nle-Lys-Lys-Arg-AMC) with the release of a fluorogenic moiety 7-AMC, that was quenched before. In the presence of compounds that inhibit activity of the enzyme, substrate is not cleaved which results in a low fluorescent signal."], ["Assay readout", "Fluorescence (RFU)"]]
+TABLE: [["Description", "Reaction volume composition*, 10 \u00b5L (before 10 \u00b5L of stop-reaction reagent is added)"], ["Negative control (100% of inhibition)", "0.5% of DMSO, 5 \u00b5M of Substrate"], ["Positive control (0% of inhibition)", "0.5% of DMSO, 25 nM of DENV-2, 5 \u00b5M of Substrate"], ["Reference 1 control", "ASAP-0000570, 3-fold dilution, 25 \u2013 0.1 \u00b5M, 6 points (n = 2), 25 nM of DENV-2, 5 \u00b5M of Substrate"], ["Reference 2 control", "ASAP-0015081, 3-fold dilution, 25 \u2013 0.1 \u00b5M, 6 points (n = 2), 25 nM of DENV-2, 5 \u00b5M of Substrate"], ["Compounds", "Compounds in dose response format, 3-fold dilution, 100 \u2013 0.4 \u00b5M, 6 points (n = 2)\u200b, 25 nM of DENV-2, 5 \u00b5M of Substrate                                                                          Compounds in single point format, at 4 concentrations 200, 150, 100, 50 \u00b5M (n = 1)\u200b, 25 nM of DENV-2, 5 \u00b5M\n  of Substrate"]]
+Tools/Equipment required:
+Consumables:
+Reagents:
+Standard Reagent Formulations:
+Daily Reagent Formulations*:
+TABLE: [["\u2116", "Tool Name", "Tool Source"], ["1.       \n   ", "Manual single channel pipettes                 \nFinnpipette 1-10 \u00b5L                          Proline\u00ae Plus 10-100 \u00b5L\t          MLine\u00ae 20-200 \u00b5L\t                     \nIKA PETTE 100-1000 \u00b5L\t \t", "Thermo Scientific         Sartorius                     Sartorius\t                     \tIKA\t"], ["2.       \n   ", "Multichannel electronic pipettes (E1-ClipTip)                                         1-30 \u00b5L\t\t                                      2-125 \u00b5L\t\t", "ThermoFisher"], ["3.       \n   ", "Multidrop Combi", "ThermoFisher"], ["4.       \n   ", "DLAB Levo plus (for stripettes)", "DLAB"], ["5.       \n   ", "Biomek Span-8", "Beckman Coulter"], ["6.       \n   ", "Labcyte Echo 650", "Beckman Coulter"], ["7.       \n   ", "SpectraMax Paradigm", "Molecular Devices"], ["8.       \n   ", "ASSAB &nbsp;incubator", "Assab"], ["9.       \n   ", "accuSpin 3 centrifuge", "Fisher Scientific"]]
+TABLE: [["\u2116", "Disposable Name", "Disposable Source", "Catalogue Number"], ["1.       \n   ", "384-well, round bottom, small volume, non-binding, black plate", "Corning", "4514"], ["2.       \n   ", "Multichannel Pipette tips (F1-ClipTip)                                            30 \u00b5L                                                                                                125 \u00b5L\t \t \t", "Thermo Scientific", "94420103                       94420153"], ["3.       \n   ", "Stripettes                                                                                          \n 5 mL                                                                                               10 mL                                                                        \n 25 mL                                                                       \n 50 mL", "Thermo Scientific", "11829660                       11839660                   11517752                     11537752"], ["4.       \n   ", "15 mL Polypropylene falcon tubes", "Sente-Lab", "SL50352/SG"], ["5.       \n   ", "50 mL Polypropylene falcon tubes", "Sente-Lab", "SL65351/SG"], ["6.       \n   ", "Manual Pipette tips                                                                          30 \u00b5L                                                                                           200 \u00b5L                                                                                       1000 \u00b5L", "Matrix                                             Biosigma                                    Sente-Lab", "7611                                         597799                                  SL96153"], ["7.       \n   ", "Small tube metal tip dispensing cassette     SN 837823692", "Thermo Scientific", "24073295"], ["8.       \n   ", "Silverseal Sealer, Aluminium", "Greiner", "676090"], ["9.       \n   ", "SealPlate film", "Excel Scientific", "Z369659-100EA"], ["10.      ", "Axygen\u00ae Ultra-Clear, Pressure-Sensitive Sealing Film for Real-Time PCR", "Corning", "UC-500"]]
+TABLE: [["\u2116", "Prepared Reagent Name", "Component Name", "Prepared Reagent Volume", "Component Quantity", "Storage"], ["1.       \n   ", "1 M Tris-HCl                          (adjusted to pH 8.5)", "Tris hydrochloride                   \n  MQ H2O", "10 mL", "10 g                                                 10 mL", "4\u00b0C"], ["2.       \n   ", "10 mM Substrate", "Bz-Nle-Lys-Lys-Arg-AMC                                         DMSO", "40x15 \u00b5L", "5 mg                                               600 \u00b5L", "-20\u00b0C"], ["3.       \n   ", "1 M Trisodium citrate dihydrate pH 4.0", "Trisodium citrate dihydrate                                HCl                                            MQ H2O", "20 mL", "5.88 g                                               3 mL                                                    17 mL", "RT"], ["4.       \n   ", "1% Tween 20", "100% Tween 20                           MQ H2O", "2 L", "20 mL                                                     1.98 L", "RT"], ["5.       \n   ", "10% Triton", "100% Triton                                  MQ H2O", "10 ml", "1 ml                                                    9 ml", "RT"]]
+TABLE: [["\u2116", "Prepared Reagent Name", "Components", "Component Quantity", "Final Concentration in solution", "Prepared Reagent Volume"], ["1.       \n   ", "Assay Buffer", "1 M Tris-HCl pH 8.5                                     100% Glycerol                      10% Triton                           MQ H2O", "800 \u00b5L                                         4 mL                                           40 \u00b5L                                        35.16 mL", "20 mM                                                                  10%                                                                            0.01%                                                                      -", "40 mL"], ["2.       \n   ", "21.7 \u00b5M DENV-2                                 ", "217 \u00b5M DENV-2                      Assay Buffer", "3 \u00b5L                                             27 \u00b5L", "21.7 \u00b5M                                                              (Intermediate stock)", "30 \u00b5L"], ["3.       \n   ", "50 nM DENV-2                                        (2x solution)", "21.7 \u00b5M DENV-2                    Assay Buffer", "29 \u00b5L                                           12.557 mL", "50 nM                                                                 -", "12.586 mL"], ["4.       \n   ", "10 \u00b5M Substrate                                  (2x solution)", "10 mM Substrate                    Assay Buffer", "13.5 \u00b5L                                      13.486 mL", "10 \u00b5M                                                                  -", "13.5 mL"], ["5.       \n   ", "500 mM Stop-reaction reagent (2x\n  solution)", "1 M Trisodium\n  citrate dihydrate solution                                MQ H2O", "11 mL                                        11 mL", "500 mM                                                             -", "22 mL"], [" ", "*All calculations shown here are for a 4-plate HTS run. This consists of 4 assay plates with a dummy plate at the beginning of the dispense and dead volume of dispensing equipment.", "", "", "", ""]]
+TABLE: [["\u2116", "Reagent Name", "Stock Concentration", "Reagent Source", "Catalogue No.", "Storage Conditions"], ["1.        ", "DENV-2 NS2B-NS3 (DENV-2)", "217 \u00b5M", "Client Supplied", "-", "-80\u00b0C"], ["2.        ", "Bz-Nle-Lys-Lys-Arg-AMC (Substrate)", "-", "Cayman Chemicals", "27710", "-20\u00b0C"], ["3.        ", "ASAP-0000570 (Reference 1)", "20 mM", "Client Supplied", "-", "-80\u00b0C"], ["4.        ", "ASAP-0015081 (Reference 2)", "20 mM", "Client Supplied", "-", "-80\u00b0C"], ["5.        ", "Tris hydrochloride (Tris-HCl)", "-", "Bio Basic", "TB0103", "RT"], ["6.        ", "Glycerol", "100%", "ALLHIM", "2905450000", "RT"], ["7.        ", "Triton&nbsp;", "100%", "Sigma-Aldrich", "93443-100ML", "RT"], ["8.        ", "Dimethyl sulfoxide (DMSO)", "100%", "Honeywell", "34869-2.5L", "RT"], ["9.        ", "Trisodium citrate dihydrate (Stop-reaction reagent)", "-", "Klebrig", "1361407143", "RT"], ["10.     ", "Tween 20", "100%", "PanReac AppliChem", "142312.2", "RT"]]
+name: 384-well Low Volume Black Round Bottom Polystyrene NBS Microplate, 10 per Bag, without Lid, Nonsteri
+name: Corning
+name:  Small tube metal tip dispensing cassette
+name: Thermo Fisher Scientific
+name: SILVERSEAL SEALER, ALUMINIUM
+name: greiner bio-one
+name: Tris hydrochloride
+name: Bio Basic Inc.
+name: Triton X-100 Solution
+name: Merck MilliporeSigma (Sigma-Aldrich)
+name: Axygen® 70 µm Ultra Clear Pressure Sensitive Sealing Film for Real Time PCR, Nonsterile
+name: Bz-Nle-KRR-AMC (hydrochloride)
+name: Cayman Chemical Company
+name: Dimethyl sulfoxide
+name: Honeywell Fluka
+name: Tween ® 20
+name: Panreac AppliChem
+name: ClipTip™ Filtered 384-Format Pipette Tips
+Plate loading for dose response format.
+Prepare DMSO, tested compounds (a total of 24 compounds per plate) and reference compounds by Biomek Span-8 and printed onto assay-ready plates (assay plate — Corning #4514) using the Labcyte Echo 650.
+Reference controls are formatted in row B in the following order:
+Reference compound 1 – B1-B12 – 50 nL of ASAP-0000570 in dose response format, 3-fold dilution,   –  , 6 points (n = 2).
+Reference compound 2 – B13-B24 – 50 nL of ASAP-0015081 in dose response format, 3-fold dilution,   –  , 6 points (n = 2).
+DMSO is formatted in rows A, O and P – 50 nL in each well.
+Compounds are formatted in rows C-N – 50 nL in each well in dose response format, 3-fold dilution,   –  , 6 points (n = 2).
+Plate loading for single point format.
+Prepare DMSO, tested compounds (a total of 72 compounds per plate) and reference controls by Biomek Span-8 and printed onto assay-ready plates (assay plate — Corning #4514) using the Labcyte Echo 650.
+Further assay procedures are identical for both screening formats: dose-response and single point, and summarized in "Assay performance" section.
+After liquid handling dispensing and before the start of assay procedures plates must be centrifuged at  .
+title: Centrifugation
+Seal the plates with Silverseal Sealer, Aluminium (no heating is applied) and store at  . On the day of the assay, remove the assay plates from the   freezer and left to warm up to  .
+title: Temperature
+Format the compounds in rows C-N in the following order:
+Compounds 1-24 – C1-F24 – 50 nL in each well at 4 concentrations 40, 30, 20, 10 mM (n = 1).
+Compounds 25-48 – G1-J24 – 50 nL in each well at 4 concentrations 40, 30, 20, 10 mM (n = 1).
+Compounds 49-72 – K1-N24 – 50 nL in each well at 4 concentrations 40, 30, 20, 10 mM (n = 1).
+Multidrop Combi settings:
+Plate: 384 standard (15 mm)
+Cassette type: Small tube dispensing cassette
+Dispense volume:   /
+Predispense volume:
+Dispense speed: medium
+Dispense direction: by rows
+Multidrop Combi dispense #2.
+Fill the tubes with assay buffer, preincubate for   then empty the tubes.
+Fill the tubes with Substrate 2x solution, prime ~ , preincubate the Substrate in the tubes for  . Then empty the tubes and mix the solution in the falcon gently.
+Fill the tubes with the working solution another time, prime ~ . Then dispense   to half of the dummy plate, followed by the assay plates (fig 4.).
+Seal the plates with SealPlate film and centrifuge at   and then left to incubate for   at    in the incubator in the dark, while Multidrop Combi is flushed through with 1% Tween 20 and MQ H2O before the next dispense.
+title: Incubation
+title: Mix
+Multidrop Combi dispense #3.
+Fill the tubes with Stop-reaction reagent 2x solution, prime ~ , preincubate the solution in the tubes for  . Then empty the tubes and mix gently the solution in the falcon.
+Fill the tubes with the working solution another time, prime ~ . Then dispense   to half of the dummy plate, followed by the assay plates (fig 5.).
+Seal the plates with Axygen films and centrifuge at  , while Multidrop Combi is flushed through with 1% Tween 20 and MQ H2O before shutdown.
+Read the plates using SpectraMax Paradigm.
+Reader settings:
+Mode: FL
+Ex./Em.: 360/460
+Integration Time: 70 ms
+Read Order: by columns
+Read Temperature:
+Export the raw data in .xls files as RFU signals (in plate format).
+Report the compound response as % inhibition based on 0% and 100% inhibition controls:
+Compound response (% inhibition by median) = (median of high control (0% of inhibition) - data point median)/(median of high control (0% of inhibition) – median of negative control (100% of inhibition)) * 100.
+Parameters for QC:
+Robust Signal to Background (RS/B) = median of high control (0% of inhibition) / median of low control (100% inhibition).
+Plate Robust Z’-factor (RZ’) = 1 – (3*(RSD of high control (0% of inhibition) + RSD of low control (100% inhibition))/(median of high control (0% of inhibition) – median of low control (100% inhibition)).
+Robust Coefficient of Variation (RCV) = RSD of data / median of data*100%.
+The data is analyzed using specifically designed scripts in Python.
+Multidrop Combi dispense #1.
+Fill the tubes with assay buffer, preincubate for  , then empty the tubes.
+Fill tubes A-G with DENV-2 2x solution and tube H with assay buffer, prime ~ , preincubate the solutions in the tubes for  . Then empty the tubes and mix the solution in the falcon gently.
+Fill the tubes with the working solution another time, prime ~ . Then dispense   to half of the dummy plate, followed by the assay plates (fig 3.).
+Seal the plates with SealPlate film and centrifuge at   and then left to incubate for   at   in the incubator, while Multidrop Combi is flushed through with 1% Tween 20 and MQ H2O before the next dispense.
+The assays performed here used the following protein.
+title:  Assay plate preparation
+title:  Protein expression and purification
+title:  Assay performance
+title:  Data analysis
+title: Assay for screening of compounds that inhibit enzymatic activity of DENV-2 NS2B-NS3 protease
+title: German
+title: Spanish
+title: French
+title: Japanese
+title: Chinese - Simp/Trad
+name: Mass Percent
+name: % volume
+name: Mass / % volume
+name: Parts per Million (PPM)
+name: Parts per Billion (PPB)
+name: Parts per Trillion (PPT)
+name: Mole Fraction
+name: Mole Percent
+name: Molarity (M)
+name: Genome copies per ml
+name: Molarity dilutions
+name: millimolar (mM)
+name: micromolar (µM)
+name: nanomolar (nM)
+name: picomolar (pM)
+name: Room temperature
+name: rpm
+name: x g
+name: On ice
+name: mg/mL
+name: µg/µL
+name: % (v/v)
+name: Undetermined
+name: g/m³
+name: g/kg
+name: rcf
+name: Bar
+Always wear appropriate PPE for this protocol
+Refer to Material Safety Data Sheets for additional safety and handling information.

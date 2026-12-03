@@ -1,0 +1,1299 @@
+<!doctype html>
+<html lang="en" translate="no">
+  <head>
+    <!-- Disable browser/Google Translate. The app ships its own JA/EN i18n, so
+         browser translation is redundant AND breaks it: Google Translate wraps
+         text in <font> tags, which makes the live DOM diverge from React's tree
+         and crashes any re-render with "NotFoundError: insertBefore ... not a
+         child of this node" (e.g. clicking Launch on the KEK Japanese pages).
+         Users switch language with the in-app 日本語/English toggle instead. -->
+    <meta name="google" content="notranslate" />
+    <script>
+      const hostname = window.location.hostname;
+      const measurementId =
+        hostname === 'scigantic.com' || hostname === 'www.scigantic.com'
+          ? 'G-05G67VN67H'
+          : hostname === 'staging.scigantic.com'
+            ? 'G-VEDGXYZ4KS'
+            : null;
+
+      if (measurementId) {
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+        document.head.appendChild(script);
+
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){window.dataLayer.push(arguments);}
+        window.gtag = window.gtag || gtag;
+        gtag('js', new Date());
+        gtag('config', measurementId);
+      }
+    </script>
+
+    <script>
+      // Warm the API connection. The API is a SEPARATE origin from this CDN, so
+      // the first data fetch (archive metadata + the /sample notebook) otherwise
+      // pays a cold DNS+TCP+TLS handshake before the request even starts. Resolve
+      // the right host here (mirrors getApiUrl() in src/utils/api.ts) and inject
+      // a preconnect during head parse. crossorigin=anonymous so the warmed
+      // socket is actually reused by the CORS fetch().
+      (function () {
+        var h = window.location.hostname;
+        var api =
+          h === 'scigantic.com' || h === 'www.scigantic.com'
+            ? 'https://api.scigantic.com'
+            : h === 'staging.scigantic.com'
+              ? 'https://staging-api.scigantic.com'
+              : null;
+        if (api) {
+          var pre = document.createElement('link');
+          pre.rel = 'preconnect';
+          pre.href = api;
+          pre.crossOrigin = '';
+          document.head.appendChild(pre);
+          var dns = document.createElement('link');
+          dns.rel = 'dns-prefetch';
+          dns.href = api;
+          document.head.appendChild(dns);
+        }
+      })();
+    </script>
+
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary Meta Tags -->
+    <title>Alchemistry 2027 Challenge: 54 compounds, no answer key — Scigantic</title>
+    <meta name="description" content="Predict how tightly each one binds a dengue virus enzyme, with nothing to train on but a single crystal structure. You are scored against measurements nobody has published yet." />
+    <meta name="keywords" content="scientific data, data discovery, data collaboration, research data, JupyterHub, AI notebooks, cloud storage, AWS S3, Google Cloud, Azure, open science, data sharing, reproducible research, genomics, neuroscience, climate data" />
+    <meta name="author" content="Scigantic" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://scigantic.com/sample/chem-alchemistry-2027" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://scigantic.com/sample/chem-alchemistry-2027" />
+    <meta property="og:title" content="Alchemistry 2027 Challenge: 54 compounds, no answer key — Scigantic" />
+    <meta property="og:description" content="Predict how tightly each one binds a dengue virus enzyme, with nothing to train on but a single crystal structure. You are scored against measurements nobody has published yet." />
+    <meta property="og:image" content="https://scigantic.com/og/sample/chem-alchemistry-2027.jpg?v=8" />
+    <meta property="og:image:secure_url" content="https://scigantic.com/og/sample/chem-alchemistry-2027.jpg?v=8" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="627" />
+    <meta property="og:image:alt" content="A constellation of 54 dots, one per compound in the challenge, joined by the shortest set of links between chemically similar pairs: teal for the 41 compounds that carry a single positive charge, gold for the 13 that carry two, gold lines for the three links that cross between the two groups, and a white ring on the one compound whose crystal structure ships with the challenge" />
+    <meta property="og:site_name" content="Scigantic" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Alchemistry 2027 Challenge: 54 compounds, no answer key — Scigantic" />
+    <meta name="twitter:description" content="Predict how tightly each one binds a dengue virus enzyme, with nothing to train on but a single crystal structure. You are scored against measurements nobody has published yet." />
+    <meta name="twitter:image" content="https://scigantic.com/og/sample/chem-alchemistry-2027.jpg?v=8" />
+
+    <!-- Additional SEO -->
+    <meta name="theme-color" content="#2563eb" />
+    <meta name="application-name" content="Scigantic" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Scigantic" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Scigantic",
+      "url": "https://scigantic.com",
+      "logo": "https://scigantic.com/favicon.svg",
+      "description": "Scigantic is a catalog of public scientific datasets. Each dataset opens in a hosted Jupyter notebook with its files already mounted, so nothing is downloaded.",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "support@scigantic.com",
+        "contactType": "customer support",
+        "url": "https://scigantic.com/contact"
+      },
+      "sameAs": [
+        "https://github.com/Scigantic",
+        "https://huggingface.co/scigantic",
+        "https://www.linkedin.com/company/scigantic"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Scigantic",
+      "url": "https://scigantic.com",
+      "description": "Scientific data discovery and collaboration platform",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://scigantic.com/explore?search={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Scigantic",
+      "url": "https://scigantic.com",
+      "applicationCategory": "ScienceApplication",
+      "operatingSystem": "Web",
+      "description": "Share, explore, and analyze scientific data archives with interactive JupyterHub notebooks.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Free tier with unlimited public archives"
+      },
+      "featureList": [
+        "Cloud storage integration (AWS S3, GCS, Azure)",
+        "Interactive JupyterHub notebooks",
+        "Semantic and lexical search",
+        "Role-based access control",
+        "FUSE mount data access",
+        "Organization collaboration",
+        "Docker image validation",
+        "Citation generation (APA, BibTeX, Chicago)"
+      ]
+    }
+    </script>
+    <script type="module" crossorigin src="/assets/index-CJExHveJ.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BFH6lNlg.css">
+      <script>document.documentElement.classList.add("js-on")</script><style>.js-on main.prerender{visibility:hidden}</style>
+  </head>
+  <body>
+    <div id="root"><main class="prerender" style="max-width:760px;margin:2rem auto;padding:0 16px;font-family:system-ui,sans-serif;line-height:1.5">
+<h1>Alchemistry 2027 Challenge: 54 compounds, no answer key</h1>
+<p>Drug discovery sample notebook on Scigantic.</p>
+<p>Predict how tightly each one binds a dengue virus enzyme, with nothing to train on but a single crystal structure. You are scored against measurements nobody has published yet.</p>
+<p>Figure: A constellation of 54 dots, one per compound in the challenge, joined by the shortest set of links between chemically similar pairs: teal for the 41 compounds that carry a single positive charge, gold for the 13 that carry two, gold lines for the three links that cross between the two groups, and a white ring on the one compound whose crystal structure ships with the challenge</p>
+<h2>The notebook</h2>
+<p>26 code cells, shown with the output each one printed.</p>
+<p>Start here. Click the grey cell below and press Shift+Enter. It reads the challenge file off the mounted archive and draws the first few compounds, so about three seconds from now you will be looking at the actual molecules.</p>
+<p>Change SHOW and run it again to see a different slice of the 54.</p>
+<pre><code># Start here: click this cell, press Shift+Enter.
+SHOW = 8                      # how many compounds to draw
+
+from pathlib import Path
+import pandas as pd
+from rdkit import Chem, RDLogger
+from rdkit.Chem import Draw
+RDLogger.DisableLog(&quot;rdApp.*&quot;)
+
+archive = Path.home() / &quot;archive&quot;
+test = pd.read_csv(archive / &quot;alchemistry-2027-challenge_TEST_BLINDED.csv&quot;)
+SMI = [c for c in test.columns if &quot;SMILES&quot; in c.upper()][0]
+
+print(f&quot;{len(test)} compounds to predict: {test.Molecule_Name.iloc[0]} through &quot;
+      f&quot;{test.Molecule_Name.iloc[-1]}&quot;)
+print(f&quot;columns in the file: {list(test.columns)}&quot;)
+print(&quot;there is no potency column, in this file or anywhere else in the archive.&quot;)
+print(&quot;that absence IS the challenge.&quot;)
+
+Draw.MolsToGridImage([Chem.MolFromSmiles(s) for s in test[SMI][:SHOW]],
+                     molsPerRow=4, subImgSize=(200, 170),
+                     legends=list(test.Molecule_Name[:SHOW]))</code></pre>
+<h3>Alchemistry 2027 Challenge: 54 compounds, no answer key</h3>
+<p>Someone has already measured how tightly each of those 54 compounds sticks to an enzyme that dengue virus needs in order to copy itself. Those measurements are not public, and will not be until the challenge closes. Your job is to predict them.</p>
+<p>What you submit is one number per compound: a binding free energy in kcal/mol, plus an uncertainty. More negative means it binds more tightly. A number near -6 is a weak hit; near -12 is a very good drug candidate. Section 1 turns that hand-waving into a measured distribution you can aim at.</p>
+<p>Why this one is unusual. Almost every benchmark in machine learning hands you a training set: examples with the answers attached, so you can fit something. This challenge hands you 54 molecules, one crystal structure, and nothing else. The organizers chose this target partly *because* there is no significant trainable public data on it. So the usual move, fit a model to known actives, is not available to anyone, which is what makes it a fair test of physics- based prediction.</p>
+<p>The practical details. Opened 1 November 2026. Interim deadline 15 January 2027, interim leaderboard 25 January, closes 25 March 2027, results presented at the Alchemistry 2027 conference in May at Merck's South San Francisco labs. One submission per 48 hours. Ranking is by Kendall's tau, a rank correlation: getting the *order* right matters more than getting the absolute numbers right. Section 7 shows why that choice is almost forced.</p>
+<p>What is mounted here. The challenge data at ~/archive, plus five more datasets chosen because each answers a question the challenge itself cannot. You do not have to download anything; they stream from S3 as you read them.</p>
+<table><tbody><tr><td>mount</td><td>what it answers</td></tr><tr><td>~/archive</td><td>the 54 compounds and the one crystal structure</td></tr><tr><td>ChEMBL 37</td><td>what a real binding number looks like, and whether these are already published</td></tr><tr><td>OpenBind Zika</td><td>does a pocket model from a sibling virus transfer</td></tr><tr><td>OpenBind EV-A71</td><td>is a pocket this small normal</td></tr><tr><td>Roche PDE10A</td><td>how much signal a series like this actually contains</td></tr><tr><td>PubChem</td><td>has anyone deposited these structures anywhere, ever</td></tr></tbody></table>
+<p>Run the next cell to confirm what is actually attached.</p>
+<pre><code># Where a companion lands depends on how it was mounted. A public S3 companion attached at
+# spawn is a CSI volume at /mnt/archives/&lt;bucket&gt;; a GCS, HTTP or live-added mount is a
+# subdirectory of /mnt/additional-mounts, which is symlinked to ~/additional-datasets.
+# Search all three rather than hardcoding one.
+CANDIDATE_ROOTS = [Path(&quot;/mnt/archives&quot;), Path.home() / &quot;additional-datasets&quot;,
+                   Path(&quot;/mnt/additional-mounts&quot;)]
+
+def find_mount(bucket):
+    for root in CANDIDATE_ROOTS:
+        p = root / bucket
+        if p.is_dir():
+            return p
+    return None
+
+COMPANIONS = {
+    &quot;chembl&quot;: &quot;scigantic-chembl&quot;,
+    &quot;zika&quot;:   &quot;scigantic-openbind-challenge-1&quot;,
+    &quot;eva71&quot;:  &quot;scigantic-openbind&quot;,
+    &quot;pde10a&quot;: &quot;scigantic-pde10a-benchmark&quot;,
+    &quot;pubchem&quot;: &quot;scigantic-pubchem&quot;,
+}
+MOUNTS = {k: find_mount(v) for k, v in COMPANIONS.items()}
+for k, v in MOUNTS.items():
+    print(f&quot;{k:8s} {COMPANIONS[k]:32s} {v if v else 'NOT MOUNTED (its cells will skip)'}&quot;)</code></pre>
+<p>Output:</p>
+<pre>chembl   scigantic-chembl                 /mnt/additional-mounts/scigantic-chembl
+zika     scigantic-openbind-challenge-1   /mnt/additional-mounts/scigantic-openbind-challenge-1
+eva71    scigantic-openbind               /mnt/additional-mounts/scigantic-openbind
+pde10a   scigantic-pde10a-benchmark       /mnt/additional-mounts/scigantic-pde10a-benchmark
+pubchem  scigantic-pubchem                /mnt/additional-mounts/scigantic-pubchem</pre>
+<pre><code># Figures in this notebook are JPEG at 72 dpi on purpose: a starter notebook is capped at
+# 512 KB in total and any single PNG output over 128 KB is refused outright by the uploader.
+import io
+import matplotlib.pyplot as plt
+import matplotlib_inline.backend_inline as inline_backend
+from IPython.display import Image, display
+from PIL import Image as PILImage
+
+inline_backend.set_matplotlib_formats(&quot;jpeg&quot;)
+plt.rcParams.update({&quot;figure.dpi&quot;: 72, &quot;font.size&quot;: 9, &quot;axes.grid&quot;: True,
+                     &quot;grid.alpha&quot;: 0.25, &quot;axes.spines.top&quot;: False,
+                     &quot;axes.spines.right&quot;: False})
+
+TEAL, GOLD, INK = &quot;#2a8f8f&quot;, &quot;#d19a2a&quot;, &quot;#2b3a42&quot;
+
+def show_mols(mols, legends, cols=4, size=(200, 170), quality=78, **kw):
+    # Emit as JPEG, so the uploader's 128 KB PNG cap cannot bite.
+    #
+    # MolsToGridImage returns a DIFFERENT type depending on context: a PIL image in a
+    # plain script, but an IPython.display.Image once a kernel is attached. Checking
+    # this in a script is a false positive; handle all three shapes.
+    img = Draw.MolsToGridImage(list(mols), molsPerRow=cols, subImgSize=size,
+                               legends=list(legends), useSVG=False, **kw)
+    if hasattr(img, &quot;convert&quot;):
+        pil = img
+    else:
+        pil = PILImage.open(io.BytesIO(getattr(img, &quot;data&quot;, img)))
+    buf = io.BytesIO()
+    pil.convert(&quot;RGB&quot;).save(buf, format=&quot;JPEG&quot;, quality=quality, optimize=True)
+    display(Image(data=buf.getvalue(), format=&quot;jpeg&quot;))
+
+print(&quot;figure helpers ready&quot;)</code></pre>
+<p>Output:</p>
+<pre>figure helpers ready</pre>
+<h4>1. The size of the answer</h4>
+<p>If you have never predicted a binding free energy before, this is the first real question, and it has a concrete answer: look at what has actually been measured on this family of enzymes.</p>
+<p>ChEMBL is the curated record of published bioactivity, 24.5 million measurements in release 37. It is mounted here. The flavivirus proteases in it are the dengue-2 polyprotein, Zika NS3, West Nile NS3 and the dengue-3 protease. The file derived/activities_enriched.parquet is sorted by target, so pulling all four is a filtered read of a few hundred milliseconds rather than a scan of 4.7 million rows.</p>
+<p>Potency is published as pIC50, pKi or pKd. One line converts any of them to a free energy:</p>
+<p>$$\Delta G \approx -1.364 \times \mathrm{pChEMBL} \quad \text{kcal/mol at 298 K}$$</p>
+<pre><code>import numpy as np
+import pyarrow.dataset as ds
+
+FLAVI = {
+    &quot;CHEMBL5980&quot;:    &quot;dengue-2 polyprotein&quot;,
+    &quot;CHEMBL4523954&quot;: &quot;Zika NS3&quot;,
+    &quot;CHEMBL5705861&quot;: &quot;West Nile NS3&quot;,
+    &quot;CHEMBL5705863&quot;: &quot;dengue-3 NS3 protease&quot;,
+}
+
+ch = MOUNTS[&quot;chembl&quot;]
+if ch is None:
+    print(&quot;ChEMBL not mounted; skipping.&quot;)
+else:
+    acts = ds.dataset(ch / &quot;chembl_37/derived/activities_enriched.parquet&quot;, format=&quot;parquet&quot;)
+    flavi = acts.to_table(
+        filter=ds.field(&quot;target_chembl_id&quot;).isin(list(FLAVI)),
+        columns=[&quot;target_chembl_id&quot;, &quot;standard_type&quot;, &quot;pchembl_value&quot;, &quot;assay_type&quot;,
+                 &quot;standard_inchi_key&quot;, &quot;doc_year&quot;, &quot;confidence_score&quot;],
+    ).to_pandas()
+    flavi[&quot;label&quot;] = flavi.target_chembl_id.map(FLAVI)
+    flavi[&quot;dG&quot;] = -1.364 * flavi.pchembl_value          # kcal/mol at 298 K
+
+    print(f&quot;{len(flavi)} measured activities on four flavivirus proteases\n&quot;)
+    summary = (flavi.groupby(&quot;label&quot;)
+               .agg(n=(&quot;dG&quot;, &quot;size&quot;), compounds=(&quot;standard_inchi_key&quot;, &quot;nunique&quot;),
+                    tightest=(&quot;dG&quot;, &quot;min&quot;), median=(&quot;dG&quot;, &quot;median&quot;), weakest=(&quot;dG&quot;, &quot;max&quot;))
+               .round(1).sort_values(&quot;n&quot;, ascending=False))
+    print(summary.to_string())
+
+    denv = flavi[flavi.label == &quot;dengue-2 polyprotein&quot;]
+    lo, hi = denv.dG.quantile(0.10), denv.dG.quantile(0.90)
+    print(f&quot;\nanything ever measured on this enzyme family spans &quot;
+          f&quot;{flavi.dG.min():.1f} to {flavi.dG.max():.1f} kcal/mol.&quot;)
+    print(f&quot;a prediction outside roughly -4 to -16 is a unit error, not a result.&quot;)
+    n_floor = int((denv.pchembl_value &lt;= 4.0).sum())
+    print(f&quot;\nBut the published dengue-2 literature is WEAK.&quot;)
+    print(f&quot;  80% of it sits between {lo:.1f} and {hi:.1f}, with a median of {denv.dG.median():.1f}.&quot;)
+    print(f&quot;  {n_floor} of {len(denv)} rows are pinned at the assay floor of {-1.364*4:.1f},&quot;)
+    print(f&quot;  which means 'not active at the highest concentration we tried'. Censored,&quot;)
+    print(f&quot;  not measured. Never fit to those.&quot;)
+    print(f&quot;\nThe 54 challenge compounds are an optimised series, so expect them at the&quot;)
+    print(f&quot;tight end: nearer the {denv.dG.min():.1f} that is the best dengue-2 number anyone has&quot;)
+    print(f&quot;published than the {denv.dG.median():.1f} median of the literature.&quot;)</code></pre>
+<p>Output:</p>
+<pre>3989 measured activities on four flavivirus proteases
+
+                          n  compounds  tightest  median  weakest
+label                                                            
+Zika NS3               1790       1346     -12.0    -7.4     -5.5
+dengue-2 polyprotein   1790        973     -14.0    -6.5     -5.5
+West Nile NS3           316        292      -9.8    -7.0     -5.5
+dengue-3 NS3 protease    93         82      -8.3    -6.7     -5.5
+
+anything ever measured on this enzyme family spans -14.0 to -5.5 kcal/mol.
+a prediction outside roughly -4 to -16 is a unit error, not a result.
+
+But the published dengue-2 literature is WEAK.
+  80% of it sits between -8.0 and -5.7, with a median of -6.5.
+  11 of 1790 rows are pinned at the assay floor of -5.5,
+...</pre>
+<pre><code>if MOUNTS[&quot;chembl&quot;] is not None:
+    fig, ax = plt.subplots(figsize=(7.2, 3.0))
+    bins = np.arange(-15.5, -4.9, 0.5)
+    ax.hist(denv.dG, bins=bins, color=TEAL, alpha=0.85, label=&quot;dengue-2 polyprotein&quot;)
+    others = flavi[flavi.label != &quot;dengue-2 polyprotein&quot;]
+    ax.hist(others.dG, bins=bins, histtype=&quot;step&quot;, linewidth=1.6, color=GOLD,
+            label=&quot;Zika / West Nile / dengue-3&quot;)
+    ax.axvspan(lo, hi, color=INK, alpha=0.07, zorder=0)
+    ax.axvline(denv.dG.median(), color=INK, linestyle=&quot;--&quot;, linewidth=1.2)
+    ax.axvline(-1.364 * 4, color=GOLD, linestyle=&quot;:&quot;, linewidth=1.5)
+    box = dict(boxstyle=&quot;round,pad=0.22&quot;, fc=&quot;white&quot;, ec=&quot;none&quot;, alpha=0.88)
+    ax.annotate(f&quot;median {denv.dG.median():.1f}&quot;, (denv.dG.median(), ax.get_ylim()[1] * 0.96),
+                xytext=(-5, 0), textcoords=&quot;offset points&quot;, ha=&quot;right&quot;, va=&quot;top&quot;,
+                fontsize=8, color=INK, bbox=box)
+    ax.annotate(&quot;assay floor:\n'not active'&quot;, (-1.364 * 4, ax.get_ylim()[1] * 0.60),
+                xytext=(-5, 0), textcoords=&quot;offset points&quot;, ha=&quot;right&quot;, va=&quot;top&quot;,
+                fontsize=8, color=GOLD, bbox=box)
+    ax.set_xlabel(&quot;measured binding free energy (kcal/mol), tighter to the left&quot;)
+    ax.set_ylabel(&quot;published measurements&quot;)
+    ax.set_title(&quot;Every flavivirus protease measurement in ChEMBL 37&quot;,
+                 fontsize=10, loc=&quot;left&quot;)
+    ax.legend(frameon=False, fontsize=8, loc=&quot;upper left&quot;)
+    fig.tight_layout()
+    plt.show()</code></pre>
+<p>Read that plot carefully, because the obvious reading of it is wrong.</p>
+<p>The shaded band is where 80% of the *published* dengue-2 numbers sit, and it is weak: roughly -5.7 to -8.0. That is not your target zone. It is a statement about the literature, which on this enzyme is mostly early-stage compounds and outright inactives. The spike hard against the right-hand edge is not a measurement at all, it is the detection limit of the assay, compounds recorded as &quot;not active up to the highest concentration we tried&quot;. Treat that edge as censored data, never as a value.</p>
+<p>What the plot is genuinely good for is the outer bounds. Nothing in the entire flavivirus protease literature is tighter than -14 or weaker than -5.5, so a prediction of -25 or of +3 is a unit error or a sign error, and you now have the evidence to say so. The 54 challenge compounds are a lead-optimisation series, which means they belong at the tight tail of this distribution rather than in the middle of it.</p>
+<p>Two honest caveats before you lean on this. These rows are every published dengue-2 polyprotein measurement, which mixes protease-inhibition assays with cell-based antiviral readouts, so read it as a plausibility range rather than as a training set. And public potency on this enzyme is known to be contaminated by colloidal aggregation and to shift with construct and buffer, which is exactly why the organizers generated fresh measurements instead of reusing the literature.</p>
+<h4>2. Prior measurements</h4>
+<p>Worth two seconds of checking before you spend a week of compute. ChEMBL covers 1.68 million distinct compounds with at least one measured activity against any target. If a challenge compound were already published, this is where it would show up.</p>
+<pre><code># Defined here and not inside the mount check: section 9 needs `keys` even if
+# ChEMBL happens to be unmounted.
+mols = {r.Molecule_Name: Chem.MolFromSmiles(r[SMI]) for _, r in test.iterrows()}
+assert all(m is not None for m in mols.values()), &quot;a CXSMILES failed to parse&quot;
+names = sorted(mols)
+keys = {n: Chem.MolToInchiKey(m) for n, m in mols.items()}
+
+if MOUNTS[&quot;chembl&quot;] is None:
+    print(&quot;ChEMBL not mounted; skipping the lookup.&quot;)
+else:
+    known = set(acts.to_table(columns=[&quot;standard_inchi_key&quot;]).column(0).to_pylist())
+    hits = {n: k for n, k in keys.items() if k in known}
+
+    print(f&quot;ChEMBL 37 covers {len(known):,} distinct compounds with a measured activity.&quot;)
+    print(f&quot;challenge compounds found there: {len(hits)} of {len(keys)}&quot;)
+    print()
+    # A control, so that &quot;zero hits&quot; means &quot;absent&quot; and not &quot;my lookup is broken&quot;.
+    aspirin = Chem.MolToInchiKey(Chem.MolFromSmiles(&quot;CC(=O)Oc1ccccc1C(=O)O&quot;))
+    print(f&quot;control, aspirin ({aspirin}): {'FOUND' if aspirin in known else 'MISSING'}&quot;)
+    print(&quot;The control is the whole point of this cell. Without it, a typo in the&quot;)
+    print(&quot;column name also prints zero hits and looks like a result.&quot;)</code></pre>
+<p>Output:</p>
+<pre>ChEMBL 37 covers 1,684,012 distinct compounds with a measured activity.
+challenge compounds found there: 0 of 54
+
+control, aspirin (BSYNRYMUTXBXSQ-UHFFFAOYSA-N): FOUND
+The control is the whole point of this cell. Without it, a typo in the
+column name also prints zero hits and looks like a result.</pre>
+<p>Zero of 54, with the control passing. These compounds have no published activity against anything, let alone against this protease. The challenge really is blind, and no amount of literature mining will shortcut it.</p>
+<p>That also means something more useful: nobody has a trained model with an unfair advantage here. Section 9 is the slow, exhaustive version of this check against PubChem's full 125-million-compound registry, if you want the stronger statement.</p>
+<h4>3. One shared core</h4>
+<p>Relative free energy methods do not compute binding from scratch. They compute the *difference* between two similar molecules, which is a far easier sum, and then chain those differences into a network. That only works if the compounds really are small edits of each other.</p>
+<p>Here is the test, and the picture.</p>
+<pre><code>from rdkit.Chem import Descriptors, rdMolDescriptors, rdFMCS
+from rdkit.Chem.Scaffolds import MurckoScaffold
+
+heavy = pd.Series({n: m.GetNumHeavyAtoms() for n, m in mols.items()})
+
+# The maximum common substructure across ALL 54, rings kept whole.
+mcs = rdFMCS.FindMCS(list(mols.values()), timeout=180, ringMatchesRingOnly=True,
+                     completeRingsOnly=True,
+                     atomCompare=rdFMCS.AtomCompare.CompareElements,
+                     bondCompare=rdFMCS.BondCompare.CompareOrder)
+core = Chem.MolFromSmarts(mcs.smartsString)
+
+print(f&quot;largest substructure common to all 54: {mcs.numAtoms} heavy atoms, {mcs.numBonds} bonds&quot;)
+print(f&quot;carried by {sum(m.HasSubstructMatch(core) for m in mols.values())} of {len(mols)} compounds&quot;)
+print(f&quot;that is {mcs.numAtoms / heavy.median():.0%} of a typical molecule here &quot;
+      f&quot;({heavy.median():.0f} heavy atoms)&quot;)
+print()
+props = pd.DataFrame({
+    &quot;MW&quot;:    {n: Descriptors.MolWt(m) for n, m in mols.items()},
+    &quot;cLogP&quot;: {n: Descriptors.MolLogP(m) for n, m in mols.items()},
+    &quot;TPSA&quot;:  {n: Descriptors.TPSA(m) for n, m in mols.items()},
+    &quot;HBD&quot;:   {n: rdMolDescriptors.CalcNumHBD(m) for n, m in mols.items()},
+    &quot;RotB&quot;:  {n: rdMolDescriptors.CalcNumRotatableBonds(m) for n, m in mols.items()},
+    &quot;heavy&quot;: heavy,
+})
+print(props.describe().loc[[&quot;min&quot;, &quot;50%&quot;, &quot;max&quot;]].round(1).to_string())
+print()
+print(&quot;Lead-like and tightly clustered: this is one lead-optimisation series, not a screening&quot;)
+print(&quot;library. Relative methods are the right tool.&quot;)</code></pre>
+<p>Output:</p>
+<pre>largest substructure common to all 54: 19 heavy atoms, 21 bonds
+carried by 54 of 54 compounds
+that is 66% of a typical molecule here (29 heavy atoms)
+
+        MW  cLogP   TPSA  HBD  RotB  heavy
+min  321.4    1.8   73.1  3.0   3.0   24.0
+50%  411.7    3.7   81.8  3.0   5.0   29.0
+max  478.9    5.0  119.2  5.0   8.0   33.0
+
+Lead-like and tightly clustered: this is one lead-optimisation series, not a screening
+library. Relative methods are the right tool.</pre>
+<pre><code># Draw eight of them with the shared core picked out, so &quot;congeneric&quot; stops being a word
+# and becomes something you can see.
+pick = [names[i] for i in (0, 6, 12, 20, 26, 33, 41, 52)]
+show_mols([mols[n] for n in pick], pick, cols=4, size=(205, 180),
+          highlightAtomLists=[list(mols[n].GetSubstructMatch(core)) for n in pick])</code></pre>
+<pre><code>murcko = pd.Series({n: MurckoScaffold.MurckoScaffoldSmiles(mol=m) for n, m in mols.items()})
+vc = murcko.value_counts()
+print(f&quot;Bemis-Murcko scaffolds over the same 54: {len(vc)} distinct, &quot;
+      f&quot;largest cluster {vc.iloc[0]}, {(vc == 1).sum()} singletons&quot;)
+print()
+print(f&quot;Both of these are true at once:&quot;)
+print(f&quot;  one {mcs.numAtoms}-atom core is in every compound   -&gt; relative methods apply&quot;)
+print(f&quot;  Bemis-Murcko splits them into {len(vc)} groups       -&gt; scaffold code shatters it&quot;)</code></pre>
+<p>Output:</p>
+<pre>Bemis-Murcko scaffolds over the same 54: 15 distinct, largest cluster 23, 9 singletons
+
+Both of these are true at once:
+  one 19-atom core is in every compound   -&gt; relative methods apply
+  Bemis-Murcko splits them into 15 groups       -&gt; scaffold code shatters it</pre>
+<p>That second number is a trap worth knowing about. MurckoScaffoldSmiles promotes every different saturated amine ring and every different anilide ring into a scaffold of its own, so anything that groups, splits, deduplicates or clusters this series by Murcko scaffold will report 15 unrelated groups and quietly destroy the thing that made the series tractable. Use the MCS core as the definition of the series.</p>
+<h4>4. The reference complex</h4>
+<p>You get a single crystal structure: the protease with one of the 54 compounds actually bound. That is a real gift, because it means nobody has to guess the binding mode. But the file has been stripped, and what is missing matters.</p>
+<pre><code>import collections
+
+PDB = archive / &quot;alchemistry-2027-challenge_reference_complex.pdb&quot;
+raw_pdb = PDB.read_text().splitlines()
+kinds = collections.Counter(l[:6].strip() for l in raw_pdb)
+
+print(&quot;record types in the file:&quot;, dict(kinds))
+print()
+print(&quot;waters   :&quot;, sum(1 for l in raw_pdb if l[17:20].strip() == &quot;HOH&quot;))
+print(&quot;hydrogens:&quot;, sum(1 for l in raw_pdb
+                        if l.startswith((&quot;ATOM&quot;, &quot;HETATM&quot;)) and l[76:78].strip() == &quot;H&quot;))
+print(&quot;metadata :&quot;, sum(kinds.get(r, 0) for r in
+                        (&quot;HEADER&quot;, &quot;TITLE&quot;, &quot;REMARK&quot;, &quot;SEQRES&quot;, &quot;EXPDTA&quot;, &quot;DBREF&quot;)), &quot;records&quot;)
+print()
+print([l for l in raw_pdb if l.startswith(&quot;CRYST1&quot;)][0])
+print()
+print(&quot;No resolution, no R-free, no deposition code, no waters, no hydrogens. ANISOU records&quot;)
+print(&quot;survive, so this came out of an anisotropic refinement, but the file will not tell you&quot;)
+print(&quot;the resolution that implies. You protonate and solvate it yourself.&quot;)</code></pre>
+<p>Output:</p>
+<pre>record types in the file: {'CRYST1': 1, 'ATOM': 1435, 'ANISOU': 1462, 'TER': 2, 'HETATM': 28, 'CONECT': 27, 'END': 1}
+
+waters   : 0
+hydrogens: 0
+metadata : 0 records
+
+CRYST1   93.317   93.317   61.281  90.00  90.00 120.00 P 63          1
+
+No resolution, no R-free, no deposition code, no waters, no hydrogens. ANISOU records
+survive, so this came out of an anisotropic refinement, but the file will not tell you
+the resolution that implies. You protonate and solvate it yourself.</pre>
+<pre><code># Chain inventory, and the gap most preparation tools will not mention.
+res = {}
+for l in raw_pdb:
+    if l.startswith((&quot;ATOM&quot;, &quot;HETATM&quot;)):
+        res[(l[21], int(l[22:26]))] = l[17:20].strip()
+
+for ch_id in sorted({c for c, _ in res}):
+    nums = sorted(n for c, n in res if c == ch_id)
+    aa = [n for n in nums if res[(ch_id, n)] not in (&quot;LIG&quot;, &quot;ZN&quot;, &quot;HOH&quot;)]
+    hets = collections.Counter(res[(ch_id, n)] for n in nums
+                               if res[(ch_id, n)] in (&quot;LIG&quot;, &quot;ZN&quot;, &quot;HOH&quot;))
+    label = {&quot;A&quot;: &quot;NS2B cofactor&quot;, &quot;B&quot;: &quot;NS3 protease&quot;, &quot;C&quot;: &quot;metal&quot;}.get(ch_id, &quot;&quot;)
+    print(f&quot;chain {ch_id} ({label}): {len(nums)} residues, numbered {min(nums)}-{max(nums)}&quot;
+          + (f&quot;, hetero {dict(hets)}&quot; if hets else &quot;&quot;))
+    if aa:
+        gaps = [(a, b) for a, b in zip(aa, aa[1:]) if b - a &gt; 1]
+        print(f&quot;   amino acids {aa[0]}-{aa[-1]}, GAPS: {gaps if gaps else 'none'}&quot;)
+print()
+for want, num in ((&quot;HIS&quot;, 51), (&quot;ASP&quot;, 75), (&quot;SER&quot;, 135)):
+    print(f&quot;   catalytic {want}{num}: present as {res.get(('B', num))}&quot;)</code></pre>
+<p>Output:</p>
+<pre>chain A (NS2B cofactor): 38 residues, numbered 50-87
+   amino acids 50-87, GAPS: none
+chain B (NS3 protease): 152 residues, numbered 17-201, hetero {'LIG': 1}
+   amino acids 17-172, GAPS: [(27, 33)]
+chain C (metal): 1 residues, numbered 101-101, hetero {'ZN': 1}
+
+   catalytic HIS51: present as HIS
+   catalytic ASP75: present as ASP
+   catalytic SER135: present as SER</pre>
+<pre><code>import math
+
+atoms = []
+for l in raw_pdb:
+    if l.startswith((&quot;ATOM&quot;, &quot;HETATM&quot;)):
+        try:
+            xyz = (float(l[30:38]), float(l[38:46]), float(l[46:54]))
+        except ValueError:
+            continue
+        # Columns 77-78 are the element. Take it from there, not from the atom NAME:
+        # chlorine is named &quot;CL&quot; and a name-based read counts it as carbon.
+        element = l[76:78].strip().capitalize() or l[12:16].strip()[0]
+        atoms.append((l[21], int(l[22:26]), l[17:20].strip(), l[12:16].strip(), xyz, element))
+
+lig = [a for a in atoms if a[2] == &quot;LIG&quot;]
+print(f&quot;the bound ligand: {len(lig)} heavy atoms, composition &quot;
+      f&quot;{dict(collections.Counter(a[5] for a in lig))}&quot;)
+
+near = {}
+for p in atoms:
+    if p[2] == &quot;LIG&quot;:
+        continue
+    d = min(math.dist(p[4], q[4]) for q in lig)
+    if d &lt;= 4.5:
+        k = (p[0], p[1], p[2])
+        near[k] = min(near.get(k, 99), d)
+
+print(f&quot;\nresidues within 4.5 A of it: {len(near)}&quot;)
+for (ch_id, num, nm), d in sorted(near.items(), key=lambda kv: kv[1]):
+    tag = &quot;   &lt;-- on the NS2B COFACTOR chain&quot; if ch_id == &quot;A&quot; else &quot;&quot;
+    print(f&quot;   {nm}{num:&lt;4} chain {ch_id}   {d:.2f} A{tag}&quot;)
+by_chain = collections.Counter(ch for ch, _, _ in near)
+print(f&quot;\nby chain: {dict(by_chain)}&quot;)
+print(f&quot;-&gt; {by_chain.get('A', 0)} of {len(near)} pocket residues are NOT on the protease chain.&quot;)
+
+zn = [a for a in atoms if a[2] == &quot;ZN&quot;]
+if zn:
+    print(f&quot;\nthe zinc is {min(math.dist(zn[0][4], q[4]) for q in lig):.1f} A from the ligand: a&quot;)
+    print(&quot;surface site at the construct N-terminus, not a catalytic metal. Dengue-2 protease&quot;)
+    print(&quot;has no structural zinc, and no flavivirus protease entry in the PDB contains one.&quot;)
+    print(&quot;It is crystallisation additive. Safe to drop for a pocket-local calculation.&quot;)</code></pre>
+<p>Output:</p>
+<pre>the bound ligand: 27 heavy atoms, composition {'N': 6, 'C': 19, 'O': 1, 'Cl': 1}
+
+residues within 4.5 A of it: 15
+   PHE130  chain B   2.41 A
+   GLY159  chain B   2.83 A
+   ASP129  chain B   2.83 A
+   GLY151  chain B   3.07 A
+   ASP81   chain A   3.19 A   &lt;-- on the NS2B COFACTOR chain
+   TYR150  chain B   3.19 A
+   ASN152  chain B   3.32 A
+   HIS51   chain B   3.38 A
+   GLY82   chain A   3.39 A   &lt;-- on the NS2B COFACTOR chain
+   SER135  chain B   3.42 A
+   TYR161  chain B   3.51 A
+   PRO132  chain B   3.57 A
+...</pre>
+<pre><code># A picture of the thing. Project onto the protein's own two longest axes with a plain
+# SVD, no extra dependencies. ONE DOT PER RESIDUE, taken from the CA atoms, rather than
+# one per atom: at atom resolution the two chains merge into a single cloud and the
+# picture stops saying anything.
+ca = [a for a in atoms if a[3] == &quot;CA&quot; and a[2] not in (&quot;LIG&quot;, &quot;ZN&quot;, &quot;HOH&quot;)]
+prot = np.array([a[4] for a in ca])
+ch_of = np.array([a[0] for a in ca])
+centre = prot.mean(axis=0)
+_, _, axes_ = np.linalg.svd(prot - centre, full_matrices=False)
+
+def proj(pts):
+    return (np.atleast_2d(pts) - centre) @ axes_[:2].T
+
+fig, ax = plt.subplots(figsize=(6.6, 4.3))
+for chain, colour, label in ((&quot;B&quot;, TEAL, &quot;NS3 protease&quot;), (&quot;A&quot;, GOLD, &quot;NS2B cofactor&quot;)):
+    p = proj(prot[ch_of == chain])
+    ax.plot(p[:, 0], p[:, 1], &quot;-&quot;, color=colour, linewidth=0.7, alpha=0.40, zorder=1)
+    ax.scatter(p[:, 0], p[:, 1], s=14, c=colour, linewidths=0, zorder=2,
+               label=f&quot;{label}, {int((ch_of == chain).sum())} residues&quot;)
+
+pocket_ca = np.array([a[4] for a in ca if (a[0], a[1], a[2]) in near])
+if len(pocket_ca):
+    pp = proj(pocket_ca)
+    ax.scatter(pp[:, 0], pp[:, 1], s=78, facecolors=&quot;none&quot;, edgecolors=INK,
+               linewidths=1.1, zorder=3, label=f&quot;pocket, {len(near)} residues&quot;)
+lp = proj(np.array([a[4] for a in lig]))
+ax.scatter(lp[:, 0], lp[:, 1], s=26, c=&quot;#b03a3a&quot;, linewidths=0, zorder=5,
+           label=f&quot;the bound compound, {len(lig)} atoms&quot;)
+if zn:
+    zp = proj(np.array(zn[0][4]))
+    ax.scatter(zp[:, 0], zp[:, 1], s=85, marker=&quot;X&quot;, c=&quot;#6b7a82&quot;, zorder=5,
+               label=&quot;zinc, a crystallisation additive&quot;)
+
+ax.set_aspect(&quot;equal&quot;)
+ax.set_xlabel(&quot;angstroms along the longest axis of the protein&quot;)
+ax.set_ylabel(&quot;angstroms&quot;)
+ax.set_title(f&quot;One compound of {len(lig)} atoms, a {len(near)}-residue pocket, &quot;
+             f&quot;and a zinc nowhere near it&quot;, fontsize=10, loc=&quot;left&quot;)
+# Outside the axes: every in-axes corner has data in it.
+ax.legend(frameon=False, fontsize=8, loc=&quot;upper center&quot;, bbox_to_anchor=(0.5, -0.18),
+          ncol=2, markerscale=1.3, handletextpad=0.4, columnspacing=1.4)
+fig.tight_layout()
+plt.show()</code></pre>
+<p>That picture carries the two facts that cost people the most time.</p>
+<p>The compound sits on the seam between two different chains. Three of the pocket residues are on chain A, which is the NS2B cofactor, not the protease itself. Build a system out of NS3 alone, or truncate NS2B to save atoms, and you have deleted part of your own binding site. This is the active, closed, cofactor-bound form and it has to stay that way.</p>
+<p>NS3 residues 28 to 32 are simply absent, one disordered loop. Left alone that is a chain break with two charged, unnatural ends in the middle of your protein. It sits well away from the ligand, so capping both sides is normally enough, but an uncapped break is not.</p>
+<p>The zinc is a red herring, 26 angstroms away and a leftover from the crystallisation buffer.</p>
+<h4>5. The bound compound</h4>
+<p>The dataset card says a series member is bound but does not say which. It is worth knowing, because that compound is your anchor: it is the only one whose pose you are not guessing. Two independent routes should agree.</p>
+<pre><code># Route 1: heavy-atom composition. Exactly one of the 54 can match.
+target_formula = collections.Counter(a[5] for a in lig)
+comp_hits = [n for n, m in mols.items()
+             if collections.Counter(a.GetSymbol() for a in m.GetAtoms()) == target_formula]
+print(f&quot;ligand composition {dict(target_formula)}&quot;)
+print(f&quot;compounds with exactly that heavy-atom composition: {comp_hits}&quot;)
+
+# Route 2: connectivity. Rebuild the ligand from its coordinates alone and compare
+# heavy-atom skeletons, ignoring bond orders, which a stripped PDB never records.
+# sanitize=False matters: the raw block has no bond orders to perceive.
+from rdkit.Chem import rdmolfiles
+
+lig_block = &quot;\n&quot;.join(l for l in raw_pdb
+                      if l.startswith(&quot;HETATM&quot;) and l[17:20].strip() == &quot;LIG&quot;)
+lig_mol = rdmolfiles.MolFromPDBBlock(lig_block, sanitize=False, proximityBonding=True)
+
+def skeleton(m):
+    rw = Chem.RWMol(m)
+    for b in rw.GetBonds():
+        b.SetBondType(Chem.BondType.SINGLE)
+        b.SetIsAromatic(False)
+    for a in rw.GetAtoms():
+        a.SetIsAromatic(False)
+        a.SetNoImplicit(True)
+        a.SetNumExplicitHs(0)
+        a.SetFormalCharge(0)
+    out = rw.GetMol()
+    Chem.SanitizeMol(out, Chem.SanitizeFlags.SANITIZE_SYMMRINGS, catchErrors=True)
+    return Chem.MolToSmiles(out)
+
+lig_skel = skeleton(lig_mol)
+skel_hits = [n for n, m in mols.items() if skeleton(Chem.RemoveHs(m)) == lig_skel]
+print(f&quot;compounds whose heavy-atom skeleton matches:  {skel_hits}&quot;)
+print()
+ANCHOR = comp_hits[0] if comp_hits else None
+assert skel_hits == comp_hits, &quot;the two routes disagree, which should be impossible&quot;
+print(f&quot;two independent routes, one answer: {ANCHOR} is the compound in the crystal structure.&quot;)
+show_mols([mols[ANCHOR]], [f&quot;{ANCHOR}: the only pose you are given&quot;], cols=1, size=(330, 250))</code></pre>
+<p>Output:</p>
+<pre>ligand composition {'N': 6, 'C': 19, 'O': 1, 'Cl': 1}
+compounds with exactly that heavy-atom composition: ['A_027']
+compounds whose heavy-atom skeleton matches:  ['A_027']
+
+two independent routes, one answer: A_027 is the compound in the crystal structure.</pre>
+<pre><code># You have one experimental pose and 53 compounds that need one. How far is the reach?
+from rdkit import DataStructs
+from rdkit.Chem import rdFingerprintGenerator
+
+gen = rdFingerprintGenerator.GetMorganGenerator(radius=2, fpSize=2048)
+fps = {n: gen.GetFingerprint(m) for n, m in mols.items()}
+sim = pd.Series({n: DataStructs.TanimotoSimilarity(fps[ANCHOR], fps[n])
+                 for n in names if n != ANCHOR}).sort_values(ascending=False)
+print(f&quot;similarity of the other 53 to {ANCHOR}: median {sim.median():.2f}, &quot;
+      f&quot;best {sim.max():.2f} ({sim.index[0]}), worst {sim.min():.2f} ({sim.index[-1]})&quot;)
+print(f&quot;within 0.6 of the anchor: {(sim &gt;= 0.6).sum()} compounds&quot;)
+print()
+print(&quot;So every compound is reachable from the one known pose, but not in one hop.&quot;)
+print(&quot;That is exactly what a perturbation network is for. Section 6 builds one.&quot;)</code></pre>
+<p>Output:</p>
+<pre>similarity of the other 53 to A_027: median 0.56, best 0.86 (A_053), worst 0.46 (A_023)
+within 0.6 of the anchor: 18 compounds
+
+So every compound is reachable from the one known pose, but not in one hop.
+That is exactly what a perturbation network is for. Section 6 builds one.</pre>
+<h4>6. Two traps</h4>
+<p>Everything up to here is reading. These two are the ones that produce a plausible-looking answer that is wrong, which is worse than an error.</p>
+<h5>Trap one: three racemates</h5>
+<p>A trailing |&amp;1:20| in CXSMILES is an AND1 enhanced-stereo group: the centre is drawn as a specific hand, but the physical sample is a mixture of both. Three compounds here carry that flag. If you model one enantiomer and the measurement was made on the mixture, you are predicting a different quantity than the one being scored.</p>
+<p>The trap is specifically that nothing warns you.</p>
+<pre><code>raw = {r.Molecule_Name: r[SMI] for _, r in test.iterrows()}
+flagged = sorted(n for n, s in raw.items() if &quot;|&quot; in s and &quot;&amp;&quot; in s)
+print(&quot;compounds whose raw CXSMILES carries an AND enhanced-stereo flag:&quot;, flagged)
+print()
+print(f&quot;{'compound':10s} {'FindMolChiralCenters says':28s} {'GetStereoGroups() says':24s}&quot;)
+for n in flagged:
+    m = mols[n]
+    centres = Chem.FindMolChiralCenters(m, includeUnassigned=True, useLegacyImplementation=False)
+    groups = [(str(g.GetGroupType()).split(&quot;.&quot;)[-1], [a.GetIdx() for a in g.GetAtoms()])
+              for g in m.GetStereoGroups()]
+    print(f&quot;{n:10s} {str(centres):28s} {str(groups):24s}&quot;)
+print()
+one = flagged[0]
+m = mols[one]
+print(f&quot;round-tripping {one}:&quot;)
+print(f&quot;  MolToCXSmiles keeps the flag : ...{Chem.MolToCXSmiles(m)[-12:]!r}&quot;)
+print(f&quot;  plain MolToSmiles drops it   : {'|' not in Chem.MolToSmiles(m)}&quot;)
+single = Chem.MolFromSmiles(raw[one].split()[0])
+print(f&quot;  and the string it returns is byte-identical to the single enantiomer's: &quot;
+      f&quot;{Chem.MolToSmiles(m) == Chem.MolToSmiles(single)}&quot;)</code></pre>
+<p>Output:</p>
+<pre>compounds whose raw CXSMILES carries an AND enhanced-stereo flag: ['A_022', 'A_041', 'A_053']
+
+compound   FindMolChiralCenters says    GetStereoGroups() says  
+A_022      [(16, 'S')]                  [('STEREO_AND', [16])]  
+A_041      [(17, 'S')]                  [('STEREO_AND', [17])]  
+A_053      [(20, 'S')]                  [('STEREO_AND', [20])]  
+
+round-tripping A_022:
+  MolToCXSmiles keeps the flag : ...'cc1C |&amp;1:16|'
+  plain MolToSmiles drops it   : True
+  and the string it returns is byte-identical to the single enantiomer's: True</pre>
+<p>Read the last line again. RDKit does not throw the information away: it is there in GetStereoGroups() as a STEREO_AND group, and MolToCXSmiles round-trips it faithfully. But FindMolChiralCenters reports a confident assignment with no hint that it is a mixture, and the moment anything in your pipeline passes through plain MolToSmiles, the flag is gone and the string is indistinguishable from the pure enantiomer.</p>
+<p>Almost every file format in a modelling workflow goes through plain SMILES somewhere. Decide what you are going to do about these three before you build anything, not after.</p>
+<h5>Trap two: two charge states</h5>
+<pre><code># A sulfonamide N is not a base (pKa near 0), so it is excluded here along with
+# amides. Without that exclusion A_025 and A_043 count as di-basic and land in
+# the +2 set, which is wrong.
+BASIC = Chem.MolFromSmarts(
+    &quot;[NX3;H2,H1,H0;!$(N[#6]=[O,N,S]);!$(N[#16,#15]=O);!$(N[a]);!$(N=*);!$([N+])]&quot;)
+ACID = Chem.MolFromSmarts(&quot;[CX3](=O)[OX2H1]&quot;)
+# Beta-fluorination pulls an amine's pKa down by roughly 1.7 units per fluorine,
+# so these nitrogens sit near or below the assay pH and are largely neutral.
+# Flagged, not subtracted: the real number needs a pKa model.
+WEAKENED = Chem.MolFromSmarts(
+    &quot;[NX3;!$(N[#6]=[O,N,S]);!$(N[#16,#15]=O);!$(N[a]);!$(N=*)]~[CX4]~[CX4]F&quot;)
+
+n_basic = {n: len(m.GetSubstructMatches(BASIC)) for n, m in mols.items()}
+n_acid = {n: len(m.GetSubstructMatches(ACID)) for n, m in mols.items()}
+
+print(&quot;formal charge as drawn in the file:&quot;,
+      pd.Series({n: Chem.GetFormalCharge(m) for n, m in mols.items()}).value_counts().to_dict())
+print(&quot;carboxylic acids                  :&quot;, pd.Series(n_acid).value_counts().to_dict())
+print(&quot;basic amines                      :&quot;, pd.Series(n_basic).value_counts().to_dict())
+print()
+charge = {n: 1 + (n_basic[n] &gt; 1) for n in names}       # +1, or +2 when di-basic
+cls = pd.Series(charge)
+print(f&quot;basic-amine count (a pH-blind rule, not a pKa model): {(cls == 1).sum()} compounds &quot;
+      f&quot;at +1, {(cls == 2).sum()} at +2&quot;)
+print(&quot;the +2 set:&quot;, &quot;, &quot;.join(sorted(cls[cls == 2].index)))
+print()
+print(f&quot;Every compound is drawn neutral, so a pipeline that trusts the file sees one charge&quot;)
+print(f&quot;state. Counted this way they are all cations, and {(cls == 2).sum()} of them carry two.&quot;)
+print(f&quot;The anchor {ANCHOR} is in the {charge[ANCHOR]}-charge minority, which is worth knowing.&quot;)
+print()
+weak = sorted(n for n in cls[cls == 2].index if mols[n].HasSubstructMatch(WEAKENED))
+print(f&quot;of those {(cls == 2).sum()}, {len(weak)} carry a beta-fluorinated amine, whose pKa is&quot;)
+print(f&quot;pulled down by roughly 1.7 units per fluorine: {', '.join(weak)}.&quot;)
+print(&quot;Near or below the assay pH those nitrogens are largely neutral, so treat them as +1&quot;)
+print(&quot;unless a pKa model says otherwise. That is the whole point: this is a count, not a pKa.&quot;)
+print()
+print(&quot;Nothing above uses a pH. The DENV-2 assay protocol the challenge links (protocols.io&quot;)
+print(&quot;kqdg32m87v25) uses 20 mM Tris-HCl pH 8.5, 10% glycerol, 0.01% Triton, no added salt.&quot;)
+print(&quot;At 8.5 an amine of pKa near 9 is only about three-quarters protonated and a weaker one&quot;)
+print(&quot;is mostly neutral, so +1 or +2 is a question per compound; settle it with a pKa tool.&quot;)</code></pre>
+<p>Output:</p>
+<pre>formal charge as drawn in the file: {0: 54}
+carboxylic acids                  : {0: 54}
+basic amines                      : {1: 43, 2: 11}
+
+basic-amine count (a pH-blind rule, not a pKa model): 43 compounds at +1, 11 at +2
+the +2 set: A_005, A_011, A_018, A_027, A_029, A_033, A_034, A_035, A_048, A_052, A_053
+
+Every compound is drawn neutral, so a pipeline that trusts the file sees one charge
+state. Counted this way they are all cations, and 11 of them carry two.
+The anchor A_027 is in the 2-charge minority, which is worth knowing.
+
+of those 11, 6 carry a beta-fluorinated amine, whose pKa is
+pulled down by roughly 1.7 units per fluorine: A_005, A_018, A_029, A_033, A_034, A_052.
+Near or below the assay pH those nitrogens are largely neutral, so treat them as +1
+unless a pKa model says otherwise. That is the whole point: this is a count, not a pKa.
+...</pre>
+<pre><code># The cheapest connected perturbation network: a minimum spanning tree over 1 - Tanimoto.
+# Then count how many of its edges cross the charge boundary, because those are the expensive
+# ones: a charge-changing perturbation needs extra machinery or it is simply wrong.
+import itertools, heapq
+
+N = len(names)
+idx = {n: i for i, n in enumerate(names)}
+dist = np.zeros((N, N))
+for a, b in itertools.combinations(names, 2):
+    d = 1 - DataStructs.TanimotoSimilarity(fps[a], fps[b])
+    dist[idx[a], idx[b]] = dist[idx[b], idx[a]] = d
+
+seen = [False] * N
+seen[0] = True
+pq = [(dist[0, j], 0, j) for j in range(1, N)]
+heapq.heapify(pq)
+edges = []
+while len(edges) &lt; N - 1:
+    d, i, j = heapq.heappop(pq)
+    if seen[j]:
+        continue
+    seen[j] = True
+    edges.append((d, names[i], names[j]))
+    for k in range(N):
+        if not seen[k]:
+            heapq.heappush(pq, (dist[j, k], j, k))
+
+ed = pd.Series([e[0] for e in edges])
+dh = pd.Series([abs(heavy[e[1]] - heavy[e[2]]) for e in edges])
+print(f&quot;cheapest connected network over the 54: {len(edges)} perturbations&quot;)
+print(f&quot;  edge distance (1 - Tanimoto): median {ed.median():.3f}, worst {ed.max():.3f}&quot;)
+print(f&quot;  heavy atoms changed per edge: median {dh.median():.0f}, max {dh.max():.0f}&quot;)
+crossing = [e for e in edges if charge[e[1]] != charge[e[2]]]
+print(f&quot;\nedges crossing the +1/+2 boundary: {len(crossing)} of {len(edges)}&quot;)
+for d, a, b in crossing:
+    print(f&quot;   {a} (+{charge[a]}) -- {b} (+{charge[b]})    distance {d:.3f}&quot;)</code></pre>
+<p>Output:</p>
+<pre>cheapest connected network over the 54: 53 perturbations
+  edge distance (1 - Tanimoto): median 0.182, worst 0.316
+  heavy atoms changed per edge: median 1, max 5
+
+edges crossing the +1/+2 boundary: 2 of 53
+   A_022 (+1) -- A_053 (+2)    distance 0.234
+   A_011 (+2) -- A_013 (+1)    distance 0.164</pre>
+<pre><code># Draw it. Classical MDS on the same distance matrix gives a deterministic layout, so this
+# figure does not wander between runs the way a force-directed one would.
+sq = dist ** 2
+J = np.eye(N) - np.ones((N, N)) / N
+w, V = np.linalg.eigh(-0.5 * J @ sq @ J)
+order = np.argsort(w)[::-1][:2]
+xy = V[:, order] * np.sqrt(np.maximum(w[order], 0))
+
+fig, ax = plt.subplots(figsize=(6.2, 4.6))
+for d, a, b in edges:
+    cross = charge[a] != charge[b]
+    ax.plot(*zip(xy[idx[a]], xy[idx[b]]), color=GOLD if cross else &quot;#b9c6cc&quot;,
+            linewidth=2.0 if cross else 0.8, zorder=2 if cross else 1,
+            alpha=1.0 if cross else 0.9)
+for n in names:
+    ax.scatter(*xy[idx[n]], s=58, c=GOLD if charge[n] == 2 else TEAL,
+               edgecolors=&quot;white&quot;, linewidths=0.8, zorder=3)
+ax.scatter(*xy[idx[ANCHOR]], s=185, facecolors=&quot;none&quot;, edgecolors=INK, linewidths=1.8, zorder=4)
+ax.annotate(f&quot;{ANCHOR}\n(has a crystal structure)&quot;, xy[idx[ANCHOR]], xytext=(12, 10),
+            textcoords=&quot;offset points&quot;, fontsize=8, color=INK)
+ax.set_xticks([]); ax.set_yticks([]); ax.grid(False)
+for s in ax.spines.values():
+    s.set_visible(False)
+ax.set_title(f&quot;{len(edges)} perturbations covering all 54 compounds\n&quot;
+             f&quot;gold = the {(cls == 2).sum()} doubly-charged compounds and the &quot;
+             f&quot;{len(crossing)} edges that cross into them&quot;, fontsize=10, loc=&quot;left&quot;)
+fig.tight_layout()
+plt.show()</code></pre>
+<p>Three edges in gold. That is the whole decision: either you give those three the extra machinery a charge-changing perturbation needs, or you cut the network into two charge classes and anchor each one separately. Both are defensible. Running them as ordinary perturbations and not noticing is not, and it is the easiest mistake on this dataset to make.</p>
+<p>The perturbations themselves are small, a median of one heavy atom per edge, so this is a well-behaved network apart from that seam.</p>
+<h4>7. The error budget</h4>
+<p>Two mounted datasets give you the honest answer, and it is the reason the challenge is scored the way it is.</p>
+<p>The Roche PDE10A set is 1,162 inhibitors from a single real lead-optimisation programme, with a measured potency for every one. It is the same kind of object as the Alchemistry set, with the answers still attached. The EV-A71 set is 925 crystallographic complexes, so it tells you whether a 15-residue pocket is unusual.</p>
+<pre><code>pde = MOUNTS[&quot;pde10a&quot;]
+ev = MOUNTS[&quot;eva71&quot;]
+
+if pde is None or ev is None:
+    print(&quot;PDE10A or EV-A71 not mounted; skipping.&quot;)
+else:
+    roche = pd.read_csv(pde / &quot;pde10a_inhibitors_activity_splits.csv&quot;)
+    rdG = -1.364 * roche.pic50
+    print(f&quot;Roche PDE10A: {len(roche)} inhibitors, one programme, one assay&quot;)
+    print(f&quot;  full range           : {rdG.max() - rdG.min():.1f} kcal/mol&quot;)
+    print(f&quot;  10th to 90th pct     : {rdG.quantile(0.90) - rdG.quantile(0.10):.1f} kcal/mol&quot;)
+    print(f&quot;  interquartile range  : {rdG.quantile(0.75) - rdG.quantile(0.25):.1f} kcal/mol&quot;)
+    print(f&quot;  standard deviation   : {rdG.std():.1f} kcal/mol&quot;)
+    print()
+    base = ev / &quot;ev-a71-2a&quot; / &quot;v2-20260828&quot; / &quot;parquet&quot;
+    events = pd.read_parquet(base / &quot;events.parquet&quot;)
+    contacts = pd.read_parquet(base / &quot;contacts.parquet&quot;)
+    pocket_sizes = contacts[contacts.min_dist_a &lt;= 4.5].groupby(&quot;complex_name&quot;).size()
+    pct = (pocket_sizes &lt;= len(near)).mean()
+    print(f&quot;EV-A71 2A protease: {len(events)} complexes, &quot;
+          f&quot;{int(events.has_affinity.sum())} with a measured affinity&quot;)
+    print(f&quot;  residues within 4.5 A of the ligand: median {pocket_sizes.median():.0f}, &quot;
+          f&quot;10th-90th {pocket_sizes.quantile(.1):.0f}-{pocket_sizes.quantile(.9):.0f}&quot;)
+    print(f&quot;  our dengue-2 reference complex     : {len(near)}  -&gt; the {pct:.0%} percentile&quot;)
+    print(f&quot;  so a pocket this size is ordinary, not a sign the structure is wrong.&quot;)</code></pre>
+<p>Output:</p>
+<pre>Roche PDE10A: 1162 inhibitors, one programme, one assay
+  full range           : 7.3 kcal/mol
+  10th to 90th pct     : 4.3 kcal/mol
+  interquartile range  : 2.4 kcal/mol
+  standard deviation   : 1.6 kcal/mol
+
+EV-A71 2A protease: 925 complexes, 649 with a measured affinity
+  residues within 4.5 A of the ligand: median 17, 10th-90th 11-19
+  our dengue-2 reference complex     : 15  -&gt; the 18% percentile
+  so a pocket this size is ordinary, not a sign the structure is wrong.</pre>
+<pre><code>if pde is not None and ev is not None:
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.6, 2.9))
+
+    a1.hist(rdG, bins=28, color=TEAL, alpha=0.9)
+    q1, q3 = rdG.quantile(0.25), rdG.quantile(0.75)
+    a1.axvspan(q3, q1, color=GOLD, alpha=0.3, zorder=0)
+    a1.set_title(f&quot;1,162 real inhibitors, one programme\nhalf of them inside &quot;
+                 f&quot;{abs(q3 - q1):.1f} kcal/mol&quot;, fontsize=9, loc=&quot;left&quot;)
+    a1.set_xlabel(&quot;measured $\\Delta G$ (kcal/mol)&quot;)
+    a1.set_ylabel(&quot;compounds&quot;)
+
+    a2.hist(pocket_sizes, bins=range(int(pocket_sizes.min()), int(pocket_sizes.max()) + 2),
+            color=TEAL, alpha=0.9)
+    a2.axvline(len(near), color=GOLD, linewidth=2.2)
+    a2.annotate(f&quot;ours: {len(near)}&quot;, (len(near), a2.get_ylim()[1] * 0.78),
+                xytext=(7, 0), textcoords=&quot;offset points&quot;, fontsize=8, color=GOLD,
+                bbox=dict(boxstyle=&quot;round,pad=0.25&quot;, fc=&quot;white&quot;, ec=&quot;none&quot;, alpha=0.9))
+    a2.set_title(f&quot;925 crystallographic pockets\nours is the {pct:.0%} percentile&quot;,
+                 fontsize=9, loc=&quot;left&quot;)
+    a2.set_xlabel(&quot;residues within 4.5 A of the ligand&quot;)
+    fig.tight_layout()
+    plt.show()</code></pre>
+<p>The gold band on the left is the error budget, and it is the single most useful number on this page. Half of the compounds in a mature, real-world congeneric series sit inside a window of about one and a half kcal/mol. A good alchemical free energy calculation has an uncertainty of roughly the same size.</p>
+<p>So the signal you are trying to resolve and the noise of the method that resolves it are comparable. That is not a reason to give up; it is the reason the leaderboard ranks on Kendall's tau, a rank correlation, instead of on absolute error. Getting the ordering right is achievable. Getting every absolute number right is not, for anyone.</p>
+<h4>8. Transfer from Zika</h4>
+<p>The companion Zika archive holds two experimental structures of the *same enzyme* in a related flavivirus, with their headers and waters intact. The organizers of this challenge point at the Zika challenge by name and call the two targets close relatives. Worth checking how close.</p>
+<pre><code>AA3 = {&quot;ALA&quot;: &quot;A&quot;, &quot;ARG&quot;: &quot;R&quot;, &quot;ASN&quot;: &quot;N&quot;, &quot;ASP&quot;: &quot;D&quot;, &quot;CYS&quot;: &quot;C&quot;, &quot;GLN&quot;: &quot;Q&quot;, &quot;GLU&quot;: &quot;E&quot;,
+       &quot;GLY&quot;: &quot;G&quot;, &quot;HIS&quot;: &quot;H&quot;, &quot;ILE&quot;: &quot;I&quot;, &quot;LEU&quot;: &quot;L&quot;, &quot;LYS&quot;: &quot;K&quot;, &quot;MET&quot;: &quot;M&quot;, &quot;PHE&quot;: &quot;F&quot;,
+       &quot;PRO&quot;: &quot;P&quot;, &quot;SER&quot;: &quot;S&quot;, &quot;THR&quot;: &quot;T&quot;, &quot;TRP&quot;: &quot;W&quot;, &quot;TYR&quot;: &quot;Y&quot;, &quot;VAL&quot;: &quot;V&quot;}
+
+def ca_seq(path_or_lines):
+    src = (path_or_lines if isinstance(path_or_lines, list)
+           else Path(path_or_lines).read_text().splitlines())
+    out = {}
+    for l in src:
+        if l.startswith(&quot;ATOM&quot;) and l[12:16].strip() == &quot;CA&quot; and l[17:20].strip() in AA3:
+            out.setdefault(l[21], {})[int(l[22:26])] = AA3[l[17:20].strip()]
+    return out
+
+denv_seq = ca_seq(raw_pdb)
+zk = MOUNTS[&quot;zika&quot;]
+if zk is None:
+    print(&quot;Zika companion not mounted; skipping.&quot;)
+else:
+    zika = {p.stem.upper(): ca_seq(p) for p in sorted((zk / &quot;reference-structures&quot;).glob(&quot;*.pdb&quot;))}
+    for lbl in zika:
+        n_wat = sum(1 for l in (zk / &quot;reference-structures&quot; / f&quot;{lbl.lower()}.pdb&quot;)
+                    .read_text().splitlines() if l[17:20].strip() == &quot;HOH&quot;)
+        print(f&quot;   {lbl}: {n_wat} water atoms kept&quot;)
+    print(f&quot;   our dengue-2 reference: 0 water atoms. Only visible side by side.&quot;)
+    print()
+    rows = []
+    for ch_id, num in sorted([(c, n) for c, n, _ in near], key=lambda x: (x[0], x[1])):
+        d_aa = denv_seq.get(ch_id, {}).get(num, &quot;-&quot;)
+        z_aa = [zika[k].get(ch_id, {}).get(num, &quot;-&quot;) for k in zika]
+        rows.append({&quot;chain&quot;: ch_id, &quot;res&quot;: num, &quot;DENV2&quot;: d_aa,
+                     **dict(zip(zika, z_aa)),
+                     &quot;same&quot;: &quot;yes&quot; if all(a == d_aa for a in z_aa) and d_aa != &quot;-&quot; else &quot;NO&quot;})
+    tbl = pd.DataFrame(rows)
+    print(&quot;pocket residues, dengue-2 against Zika:&quot;)
+    print(tbl.to_string(index=False))
+    print()
+    for ch_id, label in ((&quot;B&quot;, &quot;NS3 protease&quot;), (&quot;A&quot;, &quot;NS2B cofactor&quot;)):
+        sub = tbl[tbl.chain == ch_id]
+        if len(sub):
+            print(f&quot;   {label}: {(sub['same'] == 'yes').sum()} of {len(sub)} pocket residues identical&quot;)
+    for k in zika:
+        for ch_id in (&quot;A&quot;, &quot;B&quot;):
+            shared = set(denv_seq.get(ch_id, {})) &amp; set(zika[k].get(ch_id, {}))
+            if shared:
+                ident = sum(1 for r in shared if denv_seq[ch_id][r] == zika[k][ch_id][r])
+                print(f&quot;   whole chain {ch_id} vs {k}: {ident}/{len(shared)} = &quot;
+                      f&quot;{100 * ident / len(shared):.0f}% identical&quot;)</code></pre>
+<p>Output:</p>
+<pre>   29HN: 119 water atoms kept
+   8PN6: 106 water atoms kept
+   our dengue-2 reference: 0 water atoms. Only visible side by side.
+
+pocket residues, dengue-2 against Zika:
+chain  res DENV2 29HN 8PN6 same
+    A   81     D    S    S   NO
+    A   82     G    G    G  yes
+    A   83     S    D    D   NO
+    B   51     H    H    H  yes
+    B   75     D    D    D  yes
+    B  129     D    D    D  yes
+    B  130     F    Y    Y   NO
+    B  131     S    P    P   NO
+    B  132     P    A    A   NO
+...</pre>
+<p>This resolves more cleanly than the whole-chain numbers suggest. Overall identity is only about 56% on the protease chain and 42% on the cofactor, which sounds like a different protein. But 9 of the 12 protease pocket residues are identical, and the three that differ are substitutions whose contacts to the ligand come through the backbone, which every amino acid shares.</p>
+<p>So the geometry transfers and the affinities do not. Use the Zika structures for pocket shape, water placement and sanity-checking a pose. Do not use Zika potency as a training signal for dengue-2.</p>
+<h4>9. Novelty against PubChem (the slow cell)</h4>
+<p>Section 2 proved no challenge compound has a published *activity*. The stronger question is whether the structures exist in the public record at all, which means checking PubChem: 124.9 million compounds, the registry rather than a bioactivity set.</p>
+<p>This is the slow cell in the notebook, about two minutes. The file is sorted by compound id, not by InChIKey, and every row group spans the whole alphabet, so there is no way to skip ahead: the whole key column has to stream, 1.26 GB of a 24 GB file. Skip it if you are in a hurry, it changes nothing downstream.</p>
+<pre><code>import pyarrow.parquet as pq
+
+pc_mount = MOUNTS[&quot;pubchem&quot;]
+if pc_mount is None:
+    print(&quot;PubChem not mounted; skipping.&quot;)
+else:
+    f = pq.ParquetFile(pc_mount / &quot;parquet&quot; / &quot;inchi_keys.parquet&quot;)
+    want = set(keys.values())
+    control = Chem.MolToInchiKey(Chem.MolFromSmiles(&quot;CC(=O)Oc1ccccc1C(=O)O&quot;))
+    want.add(control)
+
+    found, scanned = {}, 0
+    for g in range(f.metadata.num_row_groups):
+        col = f.read_row_group(g, columns=[&quot;inchikey&quot;]).column(0).to_pylist()
+        scanned += len(col)
+        for k in want.intersection(col):
+            found.setdefault(k, g)
+        if g % 250 == 0:
+            print(f&quot;   {scanned:,} of {f.metadata.num_rows:,} keys read...&quot;, flush=True)
+
+    by_key = {v: k for k, v in keys.items()}
+    print(f&quot;\nscanned {scanned:,} PubChem InChIKeys&quot;)
+    print(f&quot;control, aspirin: {'FOUND' if control in found else 'MISSING'}&quot;)
+    hits = sorted(by_key[k] for k in found if k in by_key)
+    print(f&quot;challenge compounds present in PubChem: {len(hits)} of {len(keys)}  {hits}&quot;)
+    print()
+    print(&quot;With the control found, zero hits means these 54 structures have never been&quot;)
+    print(&quot;deposited in the largest public chemical registry. Not published, not patented&quot;)
+    print(&quot;under a deposited structure, not in a vendor catalogue. Genuinely new matter.&quot;)</code></pre>
+<p>Output:</p>
+<pre>   124,128 of 124,863,647 keys read...
+   31,073,090 of 124,863,647 keys read...
+   62,034,828 of 124,863,647 keys read...
+   93,005,911 of 124,863,647 keys read...
+   123,828,198 of 124,863,647 keys read...
+
+scanned 124,863,647 PubChem InChIKeys
+control, aspirin: FOUND
+challenge compounds present in PubChem: 0 of 54  []
+
+With the control found, zero hits means these 54 structures have never been
+deposited in the largest public chemical registry. Not published, not patented
+under a deposited structure, not in a vendor catalogue. Genuinely new matter.</pre>
+<h4>10. Leaderboard noise</h4>
+<p>One detail from the challenge's own configuration that is not in the dataset card: the live board scores 27 of the 54 compounds, not all of them. The rest are held back for the final evaluation. It is also worth knowing that absolute-error metrics are reported as not applicable for relative and edge-based methods, so for most entrants Kendall's tau is the only number that moves.</p>
+<p>Scoring half the set makes the public tau noisy, and it helps to keep two questions apart. The 54 measured values are fixed, and so are your predictions once submitted; the only thing the live board adds is the choice of which 27 get scored. So: how far can one entry's live tau sit from its tau over all 54, and how often does that put two entries in the wrong order?</p>
+<pre><code>rng = np.random.default_rng(20270325)
+N, K, TRIALS = 54, 27, 2000
+
+def kendall(t, p):
+    i, j = np.triu_indices(len(t), 1)
+    return float(np.mean(np.sign(t[i] - t[j]) * np.sign(p[i] - p[j])))
+
+def entry(truth, mix):
+    # a method whose predictions track the truth to a chosen degree
+    return mix * truth + np.sqrt(max(1 - mix ** 2, 0)) * rng.normal(size=truth.size)
+
+def worse(pred, extra):
+    # a second entry built from the first plus its own extra error: two real entries on
+    # this series share most of their mistakes, which is what keeps their gap steady
+    return pred + extra * rng.normal(size=pred.size)
+
+halves = [rng.choice(N, K, replace=False) for _ in range(TRIALS)]
+truth = rng.normal(size=N)          # ONE fixed set of 54 measurements, as in the challenge
+
+print(f&quot;one entry, predictions fixed, scored on {TRIALS:,} different random 27s:&quot;)
+print(f&quot;  {'tau over all 54':&gt;16s} {'live board, mean':&gt;17s} {'sd':&gt;6s}&quot;)
+for mix in (0.95, 0.85, 0.7, 0.5):
+    pred = entry(truth, mix)
+    live = np.array([kendall(truth[h], pred[h]) for h in halves])
+    print(f&quot;  {kendall(truth, pred):&gt;16.2f} {live.mean():&gt;17.2f} {live.std():&gt;6.3f}&quot;)
+
+print()
+print(&quot;two entries scored on the SAME 27:&quot;)
+print(f&quot;  {'gap over all 54':&gt;16s} {'sd of live gap':&gt;15s} {'live board has them backwards':&gt;31s}&quot;)
+a = entry(truth, 0.85)
+for extra in (0.15, 0.3, 0.5, 0.8):
+    b = worse(a, extra)
+    full_gap = kendall(truth, a) - kendall(truth, b)
+    gap = np.array([kendall(truth[h], a[h]) - kendall(truth[h], b[h]) for h in halves])
+    print(f&quot;  {abs(full_gap):&gt;16.2f} {gap.std():&gt;15.3f} &quot;
+          f&quot;{(np.sign(gap) == -np.sign(full_gap)).mean():&gt;30.0%}&quot;)
+print()
+print(&quot;The live tau is an unbiased estimate of the tau over all 54; it is noisy, not skewed.&quot;)
+print(&quot;To compare two entries, read their gap against the sd of the GAP, not against either&quot;)
+print(&quot;entry's own sd. A gap well under that sd is not a ranking; one several times it is.&quot;)</code></pre>
+<p>Output:</p>
+<pre>one entry, predictions fixed, scored on 2,000 different random 27s:
+   tau over all 54  live board, mean     sd
+              0.83              0.83  0.033
+              0.68              0.67  0.047
+              0.59              0.60  0.073
+              0.26              0.26  0.104
+
+two entries scored on the SAME 27:
+   gap over all 54  sd of live gap   live board has them backwards
+              0.02           0.023                            13%
+              0.04           0.046                            19%
+              0.01           0.066                            41%
+              0.13           0.076                             4%
+
+The live tau is an unbiased estimate of the tau over all 54; it is noisy, not skewed.
+...</pre>
+<h4>11. The submission file</h4>
+<p>The format is strict and two of its rules cost people a resubmission, which matters when you only get one attempt per 48 hours.</p>
+<p>The grader matches column names exactly, and it wants four of them, not two. Both identifier columns from the blinded file have to come back untouched:</p>
+<table><tbody><tr><td>column</td><td></td></tr><tr><td>Molecule_Name</td><td>all 54 ids, as spelled in the blinded file</td></tr><tr><td>CXSMILES (CDD Compatible)</td><td>the structure column, returned unchanged</td></tr><tr><td>denv2_ns2b_ns3_potency_predicted</td><td>your number, kcal/mol, more negative is tighter</td></tr><tr><td>denv2_ns2b_ns3_potency_predicted_uncertainty</td><td>required, not optional, same units</td></tr></tbody></table>
+<p>.parquet is preferred and .csv is accepted. Every value must be a finite float: a single NaN or inf rejects the whole file. Relative and edge-based methods (FEP, TI, NEQ) must also attach a perturbation file with Molecule_Name_A, Molecule_Name_B, denv2_ns2b_ns3_potency_predicted_ddg and denv2_ns2b_ns3_potency_predicted_ddg_uncertainty, and are rejected without it. Absolute methods are not asked for one.</p>
+<p>One trap worth stating: do not build the file by merging your predictions onto the blinded frame with overlapping column names. A _conf_low on one side and a _conf_high on the other silently become _x and _y suffixed columns, and the grader then cannot find what it needs. The cell below starts from the blinded file instead, so the ids and their order cannot drift, and it checks its own output against the real column list.</p>
+<pre><code># Start from the blinded file so BOTH identifier columns go back exactly as they came.
+sub = test.copy()
+
+# A DELIBERATELY TRIVIAL placeholder, not a method: a ligand-efficiency rule of thumb at
+# -0.3 kcal/mol per heavy atom. It exists so the file is real and the validator has
+# something to check. Replace it with your own result before submitting anything.
+sub[&quot;denv2_ns2b_ns3_potency_predicted&quot;] = [-0.3 * heavy[n] for n in sub.Molecule_Name]
+sub[&quot;denv2_ns2b_ns3_potency_predicted_uncertainty&quot;] = 1.5
+
+REQUIRED = [&quot;Molecule_Name&quot;, &quot;CXSMILES (CDD Compatible)&quot;,
+            &quot;denv2_ns2b_ns3_potency_predicted&quot;,
+            &quot;denv2_ns2b_ns3_potency_predicted_uncertainty&quot;]
+
+def validate(df, blinded):
+    errs = []
+    if list(df.columns) != REQUIRED:
+        errs.append(f&quot;columns must be exactly {REQUIRED}, got {list(df.columns)}&quot;)
+    if len(df) != len(blinded):
+        errs.append(f&quot;must have exactly {len(blinded)} rows, got {len(df)}&quot;)
+    if df.Molecule_Name.duplicated().any():
+        errs.append(&quot;duplicate Molecule_Name&quot;)
+    if set(df.Molecule_Name) != set(blinded.Molecule_Name):
+        errs.append(&quot;Molecule_Name set does not match the blinded test set&quot;)
+    for c in REQUIRED[2:]:
+        if c in df and not np.isfinite(df[c]).all():
+            errs.append(f&quot;{c} contains NaN or inf, which rejects the whole file&quot;)
+    bad = [c for c in df.columns if c.endswith((&quot;_conf_low&quot;, &quot;_conf_high&quot;, &quot;_x&quot;, &quot;_y&quot;))]
+    if bad:
+        errs.append(f&quot;columns {bad} look like a merge collision; rename or drop them&quot;)
+    return errs
+
+problems = validate(sub[REQUIRED], test)
+print(&quot;validation:&quot;, &quot;PASS&quot; if not problems else &quot;FAIL&quot;)
+for p in problems:
+    print(&quot;   &quot;, p)
+
+OUT = Path.home() / &quot;alchemistry_2027_submission.parquet&quot;
+sub[REQUIRED].to_parquet(OUT, index=False)        # parquet preferred, csv accepted
+print(f&quot;\nwrote {OUT} ({OUT.stat().st_size:,} bytes)&quot;)
+print(sub[REQUIRED].head(3).to_string(index=False))
+print()
+print(&quot;Submit on the Space's Submit tab. One submission per 48 hours per track;&quot;)
+print(&quot;only your latest valid one counts. The live board scores 27 of the 54;&quot;)
+print(&quot;the interim and final boards score all 54.&quot;)</code></pre>
+<p>Output:</p>
+<pre>validation: PASS
+
+wrote /home/jovyan/alchemistry_2027_submission.parquet (5,013 bytes)
+Molecule_Name                                             CXSMILES (CDD Compatible)  denv2_ns2b_ns3_potency_predicted  denv2_ns2b_ns3_potency_predicted_uncertainty
+        A_001 CN1CC[C@@H](NC2=NC3=CC(C(=O)NC4=CC=C(C(C)(C)C)C(F)=C4)=CC(Cl)=C3N2)C1                              -9.3                                           1.5
+        A_002                CCN1CC(NC2=NC3=CC(C(=O)NC4=CC=C(F)C=C4)=CC(Cl)=C3N2)C1                              -8.1                                           1.5
+        A_003                       CC(C)NC1=NC2=CC(C(=O)NC3=CC=C4CNCC4=C3)=CC=C2N1                              -7.5                                           1.5
+
+Submit on the Space's Submit tab. One submission per 48 hours per track;
+only your latest valid one counts. The live board scores 27 of the 54;
+the interim and final boards score all 54.</pre>
+<h4>12. What a real alchemical campaign actually cost, and where its error came from</h4>
+<p>Everything above this point can be done before spending anything. This section is the other side: the numbers from one real relative-binding campaign on this exact target, run in two waves and submitted to the Regression track three times between 2026-11-04 and 2026-11-11. They are included because none of them are in the literature for this system, several of them contradicted the plan they replaced, and one was a post-processing bug that cost 0.08 Kendall tau on the live board before anyone noticed it.</p>
+<p>The protocol. OpenFE 1.13.0 RelativeHybridTopologyProtocol, 11 lambda windows, Hamiltonian replica exchange, 1 ns equilibration and 1 ns production per window, one repeat, both legs per edge, on one NVIDIA A10G per leg. 90 edges over 64 nodes in the final network, built as 54 edges in a first wave and 36 more in a second.</p>
+<p>What it cost. 1.51 GPU-hours per edge, both legs, which was $2.12 at on-demand rates. Four independent estimates of the hybrid-topology slowdown over plain MD had been made before running anything, spanning 2.73x to 8.64x. The measured factor was 1.31, so every one of them was wrong in the same direction and the campaign plan was roughly 2.7x too expensive. If you are sizing one of these, measure one edge before trusting any multiplier, including this one. The whole campaign came to 140.9 billed GPU-hours over 190 jobs, 134.0 of them production across both waves and 6.9 spent on the control experiment described below.</p>
+<p>Where the error came from. The per-edge MBAR error had a median of 1.31 kcal/mol, which is about the size of the signal itself on a congeneric series, so the first instinct is to buy more sampling. That would have been the wrong purchase. The error is not uniform, it is bimodal, and it tracks the nearest-neighbour lambda overlap almost monotonically.</p>
+<pre><code># 90 edges from the submitted network: (perturbation difficulty, MBAR error, min lambda overlap)
+# Difficulty is a composite of heavy-atom change, dummy atom count and ring edits, computed
+# before any simulation ran. Overlap is the smallest adjacent-window MBAR overlap on either leg.
+MEASURED = [(0.0, 1.05, 0.1463), (1.3, 0.14, 0.0975), (1.3, 0.47, 0.0905),
+    (1.3, 0.63, 0.0912), (1.3, 0.65, 0.1018), (1.3, 0.65, 0.1099), (1.3, 0.78, 0.1023),
+    (1.3, 0.88, 0.0906), (1.3, 1.3, 0.1358), (1.3, 1.87, 0.0687), (1.7, 0.33, 0.1362),
+    (2.1, 0.83, 0.2274), (2.1, 0.88, 0.2266), (2.5, 0.18, 0.1247), (2.5, 0.46, 0.1138),
+    (2.5, 0.65, 0.0907), (2.5, 0.69, 0.0955), (2.5, 0.7, 0.0987), (2.5, 0.73, 0.0824),
+    (2.5, 0.77, 0.072), (3.3, 1.18, 0.113), (3.3, 1.45, 0.0836), (3.3, 1.63, 0.085),
+    (3.3, 1.64, 0.082), (3.3, 1.65, 0.081), (3.3, 1.69, 0.0816), (3.3, 1.97, 0.049),
+    (3.8, 1.19, 0.0464), (4.5, 0.55, 0.1097), (4.7, 0.95, 0.1689), (4.7, 1.19, 0.1114),
+    (5.0, 0.96, 0.0429), (5.4, 0.93, 0.1108), (5.4, 2.0, 0.0655), (5.4, 2.52, 0.027),
+    (5.5, 1.0, 0.2001), (5.8, 1.19, 0.0718), (5.8, 1.29, 0.0978), (5.8, 1.41, 0.0661),
+    (5.9, 0.81, 0.0876), (5.9, 0.86, 0.0703), (5.9, 1.5, 0.0413), (5.9, 1.67, 0.0294),
+    (6.3, 1.27, 0.0762), (6.7, 1.5, 0.0201), (7.0, 1.59, 0.0521), (7.1, 1.13, 0.0399),
+    (7.3, 0.89, 0.0982), (7.3, 1.26, 0.0759), (7.3, 1.28, 0.0938), (7.3, 1.4, 0.0675),
+    (8.0, 1.05, 0.1274), (8.0, 1.13, 0.077), (8.0, 1.87, 0.038), (8.2, 1.06, 0.1236),
+    (8.2, 1.38, 0.1573), (8.5, 1.25, 0.0511), (8.5, 2.19, 0.0517), (8.9, 0.83, 0.0936),
+    (9.0, 2.08, 0.0334), (9.1, 1.21, 0.0588), (9.1, 3.33, 0.0213), (9.3, 0.82, 0.0901),
+    (9.3, 1.4, 0.0588), (9.3, 2.08, 0.0314), (10.0, 1.54, 0.0686), (10.5, 1.64, 0.0332),
+    (11.2, 2.24, 0.0455), (11.7, 1.55, 0.0052), (12.0, 0.72, 0.1253), (12.0, 0.81, 0.1017),
+    (12.4, 2.35, 0.0253), (14.3, 1.51, 0.0436), (14.3, 1.61, 0.1056), (14.3, 1.7, 0.0284),
+    (14.3, 1.95, 0.0234), (14.9, 1.6, 0.0401), (14.9, 1.94, 0.0491), (14.9, 2.07, 0.0326),
+    (14.9, 2.24, 0.046), (15.1, 1.32, 0.0836), (15.1, 1.81, 0.0386), (15.9, 2.05, 0.0385),
+    (15.9, 2.12, 0.0394), (15.9, 2.17, 0.0255), (16.1, 3.0, 0.0185), (16.6, 2.17, 0.0068),
+    (16.7, 1.66, 0.0426), (17.1, 2.3, 0.057), (20.1, 2.89, 0.0107)]
+
+OVERLAP_FLOOR = 0.05        # below this, published benchmarks degrade sharply
+
+def kendall(x, y):
+    c = d = 0
+    for i in range(len(x)):
+        for j in range(i + 1, len(x)):
+            a, b = x[i] - x[j], y[i] - y[j]
+            if a == 0 or b == 0:
+                continue
+            if (a &gt; 0) == (b &gt; 0):
+                c += 1
+            else:
+                d += 1
+    return (c - d) / (c + d)
+
+diff = [m[0] for m in MEASURED]
+err = [m[1] for m in MEASURED]
+ov = [m[2] for m in MEASURED]
+
+print(f&quot;n = {len(MEASURED)} edges, MBAR error median {np.median(err):.2f} kcal/mol&quot;)
+print()
+print(f&quot;  tau(lambda overlap, error)      {kendall(ov, err):+.3f}   worse overlap, bigger error&quot;)
+print(f&quot;  tau(difficulty,     error)      {kendall(diff, err):+.3f}   predictable BEFORE running&quot;)
+print(f&quot;  tau(difficulty,     overlap)    {kendall(diff, ov):+.3f}&quot;)
+print()
+
+ok = [e for e, o in zip(err, ov) if o &gt;= OVERLAP_FLOOR]
+bad = [e for e, o in zip(err, ov) if o &lt; OVERLAP_FLOOR]
+print(f&quot;  overlap &gt;= {OVERLAP_FLOOR}:  n={len(ok):2d}   median error {np.median(ok):.2f} kcal/mol&quot;)
+print(f&quot;  overlap &lt;  {OVERLAP_FLOOR}:  n={len(bad):2d}   median error {np.median(bad):.2f} kcal/mol&quot;)
+print(f&quot;  ratio {np.median(bad) / np.median(ok):.2f}x&quot;)
+print()
+print(&quot;So 31 of 90 edges carry nearly all of the error, and a descriptor computed before&quot;)
+print(&quot;any simulation ran predicts which ones at tau +0.48. Spending uniformly on more&quot;)
+print(&quot;sampling pays mostly for edges that were already converged.&quot;)
+print()
+print(&quot;That +0.48 was +0.63 over the first 54 edges alone. The second wave was selected for&quot;)
+print(&quot;estimator variance rather than for difficulty, which deliberately buys harder edges,&quot;)
+print(&quot;so the descriptor predicts less well on the set it helped choose.&quot;)</code></pre>
+<p>Output:</p>
+<pre>n = 90 edges, MBAR error median 1.31 kcal/mol
+
+  tau(lambda overlap, error)      -0.543   worse overlap, bigger error
+  tau(difficulty,     error)      +0.477   predictable BEFORE running
+  tau(difficulty,     overlap)    -0.445
+
+  overlap &gt;= 0.05:  n=59   median error 1.05 kcal/mol
+  overlap &lt;  0.05:  n=31   median error 1.95 kcal/mol
+  ratio 1.86x
+
+So 31 of 90 edges carry nearly all of the error, and a descriptor computed before
+any simulation ran predicts which ones at tau +0.48. Spending uniformly on more
+sampling pays mostly for edges that were already converged.
+
+That +0.48 was +0.63 over the first 54 edges alone. The second wave was selected for
+...</pre>
+<p>Two consequences worth taking from this, both of which cost nothing to apply.</p>
+<p>Buy production length, not repeats, when equilibration is charged per repeat. Three repeats pay the 1 ns equilibration three times and amortise it over nothing. At matched precision, 90 edges at 1 ns with 3 repeats and 90 edges at 3 ns with 1 repeat land within 0.003 Kendall tau of each other, and the second costs 33% less. Repeats do buy the run-to-run spread that MBAR cannot report, but a cycle-rich network buys that too, and buys accuracy at the same time.</p>
+<p>Build the network for estimator variance, not for edge quality. The reflex is a minimum spanning tree over a LOMAP or difficulty score, which optimises per-edge convergence. The score depends on something else: the variance of each compound's network estimate, which is the centered diagonal of the pseudo-inverse of the weighted graph Laplacian. On a tree that equals the hop count, so a cheap-looking tree can put 8 hops between two scored compounds and let error accumulate instead of averaging. Re-selecting the same number of edges for variance instead of difficulty moved the predicted tau on this network from 0.39 to 0.47 for no extra compute.</p>
+<p>The greedy selection is exact and cheap, because adding an edge updates the covariance by a rank-one formula rather than needing a fresh inverse:</p>
+<p>v = C(e_i - e_j), R_ij = v_i - v_j, gain = w * sum_scored(v_k^2) / (1 + w * R_ij)</p>
+<p>And one caution against over-applying the first result. Picking purely for variance selects long, chemically hard edges, which is exactly the population that fails the overlap floor. On this network an uncapped selection reached a nominal tau of 0.567 with only 44% of its new edges expected to pass the floor, against 0.513 at 73% when difficulty was capped. Since poor overlap can bias an edge rather than merely add noise, and a least-squares fit absorbs bias as if it were noise, the capped network is the more honest buy even though it reads worse on paper.</p>
+<p>What the submitted entry looked like. 90 edges over 64 nodes, 3 disconnected components holding 54, 8 and 2 nodes, 29 independent cycles, per-compound uncertainty dominated by a 1.0 kcal/mol force-field term rather than by anything statistical. Accepted with a cosmetic warning about the disconnection and no penalty. Its honest weaknesses: 88 of the 90 edges have a single repeat, so there is no inter-replicate spread on them, and the offset between charge blocks is set rather than measured because no charge-neutral perturbation can cross it.</p>
+<p>The most expensive mistake in this campaign was in four lines of post-processing, not in any simulation. Compounds that exist as several states, protonation variants, tautomers, rotamers, or the two enantiomers of a racemate, are run as separate nodes and combined afterwards in the partition function rather than by averaging dG. That is the right thing to do and it is what the reference implementations do. What none of them check is whether the states being combined sit in the same connected component.</p>
+<p>Often they do not. Three compounds here had one state on the main component and one on an island, and the offset between two components is not measured by anything: it is a gauge, set by equalising component means. A Boltzmann sum is dominated by the tighter state, so combining across that boundary lets an arbitrary constant choose the answer, and because the sum takes the minimum the error is one-directional. It can only ever pull a compound tighter.</p>
+<p>The first wave never hit this, because every multi-state compound happened to have all of its states inside one component. The second wave added edges, split the graph differently, and three compounds moved between 2.7 and 4.2 kcal/mol in the same direction for no physical reason. The live board went 0.44 to 0.36. Adding the guard, which keeps the state measured against the largest component instead of combining, took it to 0.49, above where it started.</p>
+<p>Two things to take from that. The guard itself is cheap:</p>
+<p>if len({component_of[n] for n in nodes}) &gt; 1: # keep the node on the component holding the most nodes; do not combine return dg[argmax_component_size], sd[argmax_component_size]</p>
+<p>The second is harder to apply and matters more. This error was invisible to every diagnostic in this notebook. Overlap was fine, cycle closure was fine, the MBAR bars were fine, and the submission validator passed it. It showed up only as a 0.08 drop on a board nobody outside the organisers can reproduce, which is exactly the size that is easy to dismiss as noise. If a step in your pipeline combines a measured quantity with a gauge, no convergence diagnostic will ever tell you, because nothing failed to converge.</p>
+<h4>What you have now</h4>
+<p>You now have, without downloading anything:</p>
+<ul><li>a measured window for what a plausible answer looks like, from 3,989 published flavivirus</li></ul>
+<p>protease measurements</p>
+<ul><li>proof that none of the 54 has a published activity, and the option of proving none has ever</li></ul>
+<p>been deposited at all</p>
+<ul><li>the series definition that relative methods need, and the knowledge that Murcko scaffolds</li></ul>
+<p>will shatter it</p>
+<ul><li>the identity of the one compound whose pose you are given, confirmed two independent ways</li><li>the two traps: three racemates that survive only in GetStereoGroups(), and three</li></ul>
+<p>charge-changing edges in the cheapest network</p>
+<ul><li>an error budget from a real programme with the answers attached, and a reason to trust the</li></ul>
+<p>rank-correlation metric</p>
+<ul><li>a submission file that validates</li><li>the measured cost and error profile of one real alchemical campaign on this target, including</li></ul>
+<p>the two purchases that turned out to be worth making and the one that did not</p>
+<p>What is genuinely hard here is not the setup. It is that the signal and the method noise are the same size, the target has no alchemical prior art in the literature, and three of your perturbations change the net charge. Almost everything on this page is the part that can be done before any compute is spent.</p>
+<p>If you are about to spend compute, section 12 is the part worth re-reading. The three findings that mattered most there were all corrections to a plan that looked reasonable on paper: the cost multiplier was 2.7x smaller than four independent estimates said, the error was concentrated in 31 of 90 edges that a pre-simulation descriptor could identify, and extra repeats were strictly worse value than longer production. Measure one edge first.</p>
+<h2>Run it yourself</h2>
+<p>This sample opens as a hosted JupyterLab notebook with its datasets already mounted, so nothing has to be downloaded first. The notebook arrives with its outputs already rendered, and an AI assistant in the notebook can explain each step or change the analysis. <a href="https://scigantic.com/sample/chem-alchemistry-2027">Open the sample</a> or <a href="https://scigantic.com/explore">browse the full catalog</a>.</p>
+</main></div>
+  </body>
+</html>

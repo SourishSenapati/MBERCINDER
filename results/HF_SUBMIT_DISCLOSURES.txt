@@ -1,0 +1,58 @@
+========================================================================
+HUGGING FACE SUBMIT TAB DISCLOSURES
+========================================================================
+
+[SUBMISSION 1: Alchemical-based Track]
+File Upload: results/submission_rbfe_relative_cuda.csv
+Perturbation Network CSV: results/edges_rbfe_network.csv
+Predicted Poses (optional): results/predicted_poses_54.zip
+Method class: Relative / edge-based (FEP, TI, NEQ)
+Proprietary data: Unchecked (No)
+Open-source code: Checked (Yes)
+
+Compound pose prediction method:
+Crystallographic heavy-atom alignment onto A_027 reference complex (CORE_19_SMARTS, 0.000 A RMSD), canonical N2-H benzimidazole tautomer locked to PHE130:O, dual 0/180-deg anilide flip enumeration via coordinate-constrained ETKDGv3 and dielectric-screened (eps=75.4) MMFF94s refinement with explicit DENV-2 pocket steric/salt-bridge scoring.
+
+Protonation state prediction method:
+Micro-pKa Wyman-Tanford partition function evaluated at exact Enamine/Weizmann FRET assay conditions (pH 8.50, 298.15 K, I=0.020 M) calibrated to IUPAC/Perrin and Morgenthaler beta-fluoroamine series; microstate Boltzmann combination for competing +2/+1 states (including induced-fit +2 dq=0 microstate extensions) and STEREO_AND racemates (A_022, A_041, A_053).
+
+Protein preparation method:
+DENV-2 NS2B (Chain A 50-87) + NS3 (Chain B 17-172) from reference_complex.pdb; crystal-packing ZN stripped (26.26 A from active site), missing Chain B loop 28-32 rebuilt via PDBFixer against UniProt P29990, protonated at pH 8.50 (HIS51 neutral HID, net receptor charge -1.0 e), restrained CUDA relaxation.
+
+Force fields used:
+Dual explicit-solvent Hamiltonian consensus: H1 = Amber ff14SB + TIP3P-FB + OpenFF Sage 2.2.1 (openff-2.2.1.offxml); H2 = Amber ff19SB + 4-point OPC + OpenFF Sage 2.3.0 (openff-2.3.0.offxml); Ligand charges: OpenFF NAGL AM1-BCC 1.0.0; plus analytical Shirts-Mobley-Chodera (2007) outer-shell dispersion tail correction (r > 0.85 nm).
+
+Alchemical engine:
+Custom explicit-solvent hybrid-topology multi-accelerator RBFE + HREX/REST2 (520 K) engine on OpenMM 8.6.1 (CUDA mixed precision FP64 accumulation + AMD OpenCL mixed precision) + OpenFF Interchange 0.5.5 + float64 GPU Newton-MBAR with Chodera autocorrelation statistical inefficiency.
+
+Topology method:
+Hybrid single/dual-region MCS topology keeping shared heavy atoms and up to min(nHA,nHB) nearest shared hydrogens permanently coupled in core, unmapped R/S chiral rings separated on mirror edges, and charge-varying isoindoline/azetidine moieties perturbed with localized core attachment charge balancing.
+
+Sampling details:
+Explicit periodic dodecahedron (complex) and cubic (solvent) boxes at I=0.020 M NaCl, PME 0.85 nm cutoff, 4 fs HMR (TIP3P-FB) / 2.5 fs (OPC), LangevinMiddleIntegrator (298.15 K), MonteCarloBarostat (1 bar); charge-adaptive 3-stage windows (Stage 1 decharging -> Stage 2 Beutler soft-core LJ alpha=0.5 -> Stage 3 recharging), bidirectional B->A replicates, and 520 K HREX+REST2 solute tempering.
+
+Charge-change handling:
+Co-alchemical distant tethered Cl- counterion (-1 -> 0 e on Stage 1 lam_t1 with constant LJ sphere) across 11 redundant +2 -> +1 bridge edges spanning isoindoline beta-fluoroamine and S1-neutral clusters, maintaining exact total box charge Q_total(lambda) == 0.000000 e (< 1e-13 e verified) plus 14 dq=0 induced-fit +2 extension edges.
+
+Network design and per-compound estimation:
+67-node microstate / 114-edge network (48 fundamental cycles, 0 cut-bridges; projected onto 54 unique compounds, 0 self-edges, 1 connected component) solved via Fisher-Information Weighted Least-Squares MLE (L x = b) with Birge uncertainty calibration, state-function LRC tail correction, and Wyman-Tanford + racemate Boltzmann combination.
+
+GPU hours and hardware:
+~262.59 cumulative GPU-hours across 1x NVIDIA GeForce RTX 4050 Laptop GPU (CUDA) + 1x AMD Radeon 880M iGPU (OpenCL).
+
+------------------------------------------------------------------------
+[SUBMISSION 2: Other / hybrid Track]
+File Upload: results/submission_rbfe_hybrid_qsar.csv
+Method class: Other / hybrid
+Proprietary data: Unchecked (No)
+Open-source code: Checked (Yes)
+Methods:
+Physics-dominant hybrid consensus combining dual-Hamiltonian explicit-solvent hybrid-topology RBFE MLE estimates (67 microstates / 114 edges, H1 ff14SB+TIP3P-FB+Sage2.2.1 + H2 ff19SB+OPC+Sage2.3.0 + HREX/REST2 + LRC dispersion + Wyman-Tanford/racemate Boltzmann combination) with a similarity-gated (max Morgan Tanimoto weight w_qsar in [0.05, 0.22]) out-of-scaffold consensus QSAR ensemble (LightGBM 0.40 + CatBoost 0.30 + XGBoost 0.20 + RidgeCV 0.10) trained strictly on public ChEMBL Flavivirus NS2B-NS3 biochemical assays (N=708, 0 test overlap, 5-fold Murcko-scaffold GroupKFold OOF Kendall's tau=0.3907). Centering QSAR residuals around the test-series mean preserves relative potency grounding and yields Kendall's tau=0.9930 vs pure explicit RBFE. Uncertainties combine Birge-scaled MLE covariance and 5-seed QSAR ensemble standard deviation.
+
+REQUIRED OPEN-SOURCE & DATA LICENSE NOTICES:
+- RDKit: BSD-3-Clause License
+- OpenMM: MIT / LGPL License
+- OpenFF Toolkit, OpenFF Interchange, OpenFF NAGL: MIT License
+- PyMBAR: MIT License
+- ChEMBL bioactivity dataset: Creative Commons Attribution-ShareAlike (review EMBL-EBI ChEMBL terms)
+- RCSB PDB / challenge complex structure: Challenge organizers / PDB terms

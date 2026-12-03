@@ -1,0 +1,67 @@
+{
+  "page_meta": {
+    "limit": 25,
+    "next": null,
+    "offset": 0,
+    "previous": null,
+    "total_count": 5
+  },
+  "targets": [
+    {
+      "cross_references": [],
+      "organism": "Dengue virus",
+      "pref_name": "Dengue virus",
+      "score": 16.0,
+      "species_group_flag": false,
+      "target_chembl_id": "CHEMBL613757",
+      "target_components": [],
+      "target_type": "ORGANISM",
+      "tax_id": 12637
+    },
+    {
+      "cross_references": [],
+      "organism": "dengue virus type 4",
+      "pref_name": "dengue virus type 4",
+      "score": 12.0,
+      "species_group_flag": false,
+      "target_chembl_id": "CHEMBL613728",
+      "target_components": [],
+      "target_type": "ORGANISM",
+      "tax_id": 11070
+    },
+    {
+      "cross_references": [],
+      "organism": "dengue virus type 1",
+      "pref_name": "dengue virus type 1",
+      "score": 12.0,
+      "species_group_flag": false,
+      "target_chembl_id": "CHEMBL613360",
+      "target_components": [],
+      "target_type": "ORGANISM",
+      "tax_id": 11053
+    },
+    {
+      "cross_references": [],
+      "organism": "dengue virus type 2",
+      "pref_name": "dengue virus type 2",
+      "score": 12.0,
+      "species_group_flag": false,
+      "target_chembl_id": "CHEMBL613966",
+      "target_components": [],
+      "target_type": "ORGANISM",
+      "tax_id": 11060
+    },
+    {
+      "cross_references": [],
+      "organism": "dengue virus type 3",
+      "pref_name": "dengue virus type 3",
+      "score": 12.0,
+      "species_group_flag": false,
+      "target_chembl_id": "CHEMBL612717",
+      "target_components": [],
+      "target_type": "ORGANISM",
+      "tax_id": 11069
+    }
+  ],
+  "_license_notice": "Data from the ChEMBL Database. Please review the licensing terms at https://www.ebi.ac.uk/chembl/"
+}

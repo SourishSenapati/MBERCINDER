@@ -1,0 +1,20 @@
+{
+  "edge_id": "BRG_005_A_015_to_A_044_ff2_rev",
+  "node_a": "A_044_achiral_q1_s11_s20_c0",
+  "node_b": "A_015_achiral_q1_s11_s20_c0",
+  "charge_a": 1,
+  "charge_b": 1,
+  "n_core_atoms": 43,
+  "n_unique_a": 1,
+  "n_unique_b": 5,
+  "ddg_bind_kcal": 1.4101,
+  "ddg_bind_se_kcal": 0.4752,
+  "dg_cplx_kcal": -23.6012,
+  "dg_cplx_se_kcal": 0.2966,
+  "dg_solv_kcal": -25.0113,
+  "dg_solv_se_kcal": 0.3712,
+  "min_overlap_cplx": 0.1597,
+  "min_overlap_solv": 0.1604,
+  "max_abs_box_charge_e": 1.0082863363680694e-14,
+  "seconds_total": 2632.2
+}

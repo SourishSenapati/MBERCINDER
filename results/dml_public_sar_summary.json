@@ -1,0 +1,14 @@
+{
+  "n_public_compounds": 708,
+  "execution_provider": "DmlExecutionProvider",
+  "dml_device_id": 1,
+  "available_providers": [
+    "DmlExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "onnx_model": "d:\\CompeteEnginner\\Alchemistry_2027\\results\\delta_ml_public.onnx",
+  "batch_54_infer_ms": 115.546,
+  "scaffold_5fold_cv_tau": 0.3693,
+  "scaffold_5fold_cv_rho": 0.5184,
+  "scaffold_5fold_cv_mae_kcal": 0.6781
+}

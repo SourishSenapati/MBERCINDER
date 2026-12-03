@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Alchemistry 2027 Blind Challenge — Tutorial - Alchemistry</title>
+    <meta name="description" content="Annual conference on Free Energy Methods in Drug Discovery">
+    <link rel="shortcut icon" type="image/png" href="assets/favicon.png">
+
+<link rel="stylesheet" href="/alchemistry/assets/css/custom.css?v=1795541167">
+<meta property="og:site_name" content="Alchemistry">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alchemistry 2027 Blind Challenge — Tutorial">
+<meta property="og:description" content="Annual conference on Free Energy Methods in Drug Discovery">
+<meta property="og:url" content="https://omsf.io/alchemistry/blind_challenges/2027/tutorial/">
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body class="colorful-layout">
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="container">
+            <a href="/alchemistry/" class="nav-brand">
+
+                <span>Alchemistry: Free Energy Workshop</span>
+            </a>
+            <ul class="nav-links">
+                
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Home</a>
+                    <div class="dropdown-menu">
+                        
+                        <a href="/alchemistry/" class="dropdown-item">Welcome</a>
+                        
+                        <a href="/alchemistry/overview/" class="dropdown-item">Conference Overview</a>
+                        
+                        <a href="/alchemistry/news/" class="dropdown-item">Latest News</a>
+                        
+                    </div>
+                </li>
+                
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Program</a>
+                    <div class="dropdown-menu">
+                        
+                        <a href="/alchemistry/program/schedule/" class="dropdown-item">Schedule</a>
+                        
+                        <a href="/alchemistry/program/keynotes/" class="dropdown-item">Keynotes</a>
+                        
+                        <a href="/alchemistry/program/invited-speakers/" class="dropdown-item">Invited Speakers</a>
+                        
+                        <a href="/alchemistry/program/posters/" class="dropdown-item">Posters</a>
+                        
+                        <a href="/alchemistry/program/blind-challenge/" class="dropdown-item">Blind Challenge</a>
+                        
+                    </div>
+                </li>
+                
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">About</a>
+                    <div class="dropdown-menu">
+                        
+                        <a href="/alchemistry/about/committee/" class="dropdown-item">Committee</a>
+                        
+                        <a href="/alchemistry/about/venue/" class="dropdown-item">Venue</a>
+                        
+                        <a href="/alchemistry/about/sponsorship/" class="dropdown-item">Sponsorship</a>
+                        
+                    </div>
+                </li>
+                
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Previous Workshops</a>
+                    <div class="dropdown-menu">
+                        
+                        <a href="/alchemistry/archive/2026/" class="dropdown-item">2026 Barcelona</a>
+                        
+                        <a href="/alchemistry/archive/2025/" class="dropdown-item">2025 Boston</a>
+                        
+                        <a href="/alchemistry/archive/2024/" class="dropdown-item">2024 Leiden</a>
+                        
+                        <a href="/alchemistry/archive/2023/" class="dropdown-item">2023 Boston</a>
+                        
+                        <a href="/alchemistry/archive/2022/" class="dropdown-item">2022 Virtual</a>
+                        
+                        <a href="/alchemistry/archive/2020/" class="dropdown-item">2020 Virtual</a>
+                        
+                        <a href="/alchemistry/archive/2019/" class="dropdown-item">2019 Göttingen</a>
+                        
+                        <a href="/alchemistry/archive/2018/" class="dropdown-item">2018 Boston</a>
+                        
+                        <a href="/alchemistry/archive/2016/" class="dropdown-item">2016 Boston</a>
+                        
+                        <a href="/alchemistry/archive/2014/" class="dropdown-item">2014 Boston</a>
+                        
+                        <a href="/alchemistry/archive/2012/" class="dropdown-item">2012 Cambridge</a>
+                        
+                        <a href="/alchemistry/archive/2010/" class="dropdown-item">2010 Cambridge</a>
+                        
+                    </div>
+                </li>
+                
+            </ul>
+            <button class="mobile-menu-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Main Content Wrapper -->
+    <main class="main-content container">
+    
+    <h1 class="section-title">Alchemistry 2027 Blind Challenge — Tutorial</h1>
+    
+
+    <h1 id="challenge-tutorial">Challenge Tutorial</h1>
+
+<p>A single notebook that walks the whole submission path end to end: downloading the test
+set, looking at what you have been given, generating example predictions, writing
+them in the required format, validating the file locally, and submitting it.</p>
+
+<div class="button-container">
+  <a href="/alchemistry/blind_challenges/2027/tutorial/alchemistry_2027_tutorial.ipynb" class="btn btn-primary" download="">
+    <i class="fas fa-download" aria-hidden="true"></i> Download the tutorial notebook</a>
+</div>
+
+<p>It runs locally in a few minutes and needs only <code class="language-plaintext highlighter-rouge">pandas</code>, <code class="language-plaintext highlighter-rouge">numpy</code>, <code class="language-plaintext highlighter-rouge">matplotlib</code>,
+<code class="language-plaintext highlighter-rouge">rdkit</code>, <code class="language-plaintext highlighter-rouge">huggingface_hub</code> and <code class="language-plaintext highlighter-rouge">ipywidgets</code>:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>pip <span class="nb">install </span>pandas numpy matplotlib rdkit huggingface_hub pyarrow ipywidgets
+</code></pre></div></div>
+
+<p><strong>It does not run a free energy calculation.</strong></p>
+
+<h2 id="what-it-covers">What it covers</h2>
+
+<ol>
+  <li><strong>Getting the data</strong> — the 54 blinded compounds and the reference crystal
+structure, pulled straight from the challenge dataset on Hugging Face.</li>
+  <li><strong>Exploring the test set</strong> — property distributions, the scaffold group.</li>
+  <li><strong>The reference structure</strong> — the NS2B–NS3 construct.</li>
+  <li><strong>Example predictions</strong> — a deliberately crude molecular-weight baseline.</li>
+  <li><strong>Building the submission</strong> — the exact column names, the units, and the
+uncertainty column.</li>
+  <li><strong>The edge file</strong> — the ΔΔG schema for relative methods.</li>
+  <li><strong>Submitting</strong> — the Submit tab on the challenge web UI.</li>
+</ol>
+
+<h2 id="submission-format-in-brief">Submission format, in brief</h2>
+
+<p>Predictions are submitted as a single <code class="language-plaintext highlighter-rouge">.parquet</code> (preferred) or <code class="language-plaintext highlighter-rouge">.csv</code> file with one
+row per test-set compound. Alongside each prediction you also report an <strong>uncertainty
+estimate</strong> for it, in the same units as the prediction itself (kcal/mol). The exact
+column names and a worked example are shown on the <strong>Submit</strong> tab of the challenge
+Space.</p>
+
+<p>Relative, edge-based methods must additionally submit the perturbation network they
+ran, as one row per edge with its ΔΔG and uncertainty; the Space rejects a relative
+submission that arrives without one. Note that error metrics are reported as
+N/A for relative submissions.</p>
+
+<h2 id="getting-help">Getting help</h2>
+
+<p>Questions about the science, the data, or submission mechanics are welcome on
+<a href="https://discord.gg/fC3XGwEJW">our Discord</a> or by email to
+<a href="/cdn-cgi/l/email-protection#741518171c11191d0700060d341b1907125a1d1b"><span class="__cf_email__" data-cfemail="b7d6dbd4dfd2dadec4c3c5cef7d8dac4d199ded8">[email&#160;protected]</span></a>.</p>
+
+<h2 id="timeline">Timeline</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Milestone</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>October 2026</td>
+      <td>Challenge announced</td>
+    </tr>
+    <tr>
+      <td>1 November 2026</td>
+      <td>Test set released; submissions open</td>
+    </tr>
+    <tr>
+      <td>15 January 2027</td>
+      <td>Deadline for the interim leaderboard</td>
+    </tr>
+    <tr>
+      <td>25 January 2027</td>
+      <td>Interim leaderboard released</td>
+    </tr>
+    <tr>
+      <td>25 March 2027</td>
+      <td>Submissions close</td>
+    </tr>
+    <tr>
+      <td>From 1 April 2027</td>
+      <td>Final leaderboard; results and talks at Alchemistry 2027</td>
+    </tr>
+  </tbody>
+</table>
+
+</main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <img src="/alchemistry/assets/images/fe_workshop_logo_white.png"
+                        alt="Free Energy Workshop logo" class="footer-logo">
+                    <div class="footer-text">
+                        <h3>Alchemistry: Free Energy Workshop</h3>
+                        <p>May 3-5, 2027 | San Francisco, CA · Merck Research Laboratories</p>
+                    </div>
+                </div>
+                <div class="footer-social">
+                    <a href="https://www.youtube.com/@the-Free-Energy-Workshop" target="_blank" class="social-icon"
+                        title="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://www.linkedin.com/company/free-energy-workshop/" target="_blank" class="social-icon"
+                        title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://bsky.app/profile/feworkshop.bsky.social" target="_blank" class="social-icon"
+                        title="Bluesky"><i class="fab fa-bluesky"></i></a>
+                    <a href="/cdn-cgi/l/email-protection#b3d2dfd0dbd6dedac0c7c1caf3dcdec0d59ddadc" class="social-icon" title="Email"><i
+                            class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Alchemistry. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Simple mobile menu toggle
+        document.querySelector('.mobile-menu-toggle').addEventListener('click', function () {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+    </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"274abd4bbcd84fd489f9bfe0a9248169","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+
+</html>

@@ -1,0 +1,20 @@
+{
+  "edge_id": "RBFE_090_A_053_to_A_053",
+  "node_a": "A_053_R_q2_s11_s21_c0",
+  "node_b": "A_053_S_q2_s11_s21_c0",
+  "charge_a": 2,
+  "charge_b": 2,
+  "n_core_atoms": 37,
+  "n_unique_a": 14,
+  "n_unique_b": 14,
+  "ddg_bind_kcal": 2.9407,
+  "ddg_bind_se_kcal": 0.3689,
+  "dg_cplx_kcal": 2.9407,
+  "dg_cplx_se_kcal": 0.3689,
+  "dg_solv_kcal": 0.0,
+  "dg_solv_se_kcal": 0.0,
+  "min_overlap_cplx": 0.118,
+  "min_overlap_solv": 1.0,
+  "max_abs_box_charge_e": 1.0249396817374468e-14,
+  "seconds_total": 2655.5
+}

@@ -1,0 +1,62 @@
+{
+  "alignments": [
+    {
+      "pdb": "rcsb_3U1I.pdb",
+      "aligned_ns3_chain": "D",
+      "n_core_ca": 106,
+      "core_ca_rmsd_a": 0.605,
+      "total_crystal_waters": 112
+    },
+    {
+      "pdb": "rcsb_5YOD.pdb",
+      "aligned_ns3_chain": "B",
+      "n_core_ca": 83,
+      "core_ca_rmsd_a": 0.519,
+      "total_crystal_waters": 290
+    },
+    {
+      "pdb": "rcsb_5ZMS.pdb",
+      "aligned_ns3_chain": "H",
+      "n_core_ca": 84,
+      "core_ca_rmsd_a": 0.562,
+      "total_crystal_waters": 420
+    }
+  ],
+  "pocket_water_cutoff_a": 6.0,
+  "total_crystal_waters_within_cutoff": 19,
+  "total_unique_water_clusters": 17,
+  "n_conserved_sites_2plus_crystals": 2,
+  "md_pocket_clusters_audited": 67,
+  "conserved_sites": [
+    {
+      "centroid_a": [
+        -41.516,
+        19.245,
+        4.524
+      ],
+      "n_crystal_hits": 2,
+      "n_structures_conserved": 2,
+      "structures": [
+        "rcsb_5YOD.pdb",
+        "rcsb_5ZMS.pdb"
+      ],
+      "min_dist_to_a027_a": 2.667,
+      "md_snapshot_clusters_within_2p2A": 51
+    },
+    {
+      "centroid_a": [
+        -43.28,
+        18.872,
+        7.9
+      ],
+      "n_crystal_hits": 2,
+      "n_structures_conserved": 2,
+      "structures": [
+        "rcsb_3U1I.pdb",
+        "rcsb_5ZMS.pdb"
+      ],
+      "min_dist_to_a027_a": 4.003,
+      "md_snapshot_clusters_within_2p2A": 46
+    }
+  ]
+}
