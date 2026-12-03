@@ -39,11 +39,13 @@ $$\Delta\Delta G_{\text{bind}}(A \to B) = \Delta G_{\text{bind}}(B) - \Delta G_{
 
 Each leg splits the generalized hybrid Hamiltonian $H(\lambda)$ parameterized by $\lambda = (\lambda_{\text{elec},A}, \lambda_{\text{steric}}, \lambda_{\text{elec},B}) \in [0, 1]^3$ across three consecutive stages (`Stage 1` decharging unique atoms $A$ $\to$ `Stage 2` Beutler soft-core Lennard-Jones transformation $\to$ `Stage 3` recharging unique atoms $B$). Under Beutler soft-core regularization (`Beutler et al., 1994`) with $\alpha_{\text{LJ}} = 0.5$:
 
-$$U_{\text{sc}}(r_{ij}; \lambda_s) = 4 \varepsilon_{ij} \lambda_s^p \left[ \left( \alpha_{\text{LJ}}(1 - \lambda_s)^m + \left(\frac{r_{ij}}{\sigma_{ij}}\right)^6 \right)^{-2} - \left( \alpha_{\text{LJ}}(1 - \lambda_s)^m + \left(\frac{r_{ij}}{\sigma_{ij}}\right)^6 \right)^{-1} \right] \tag{2}$$
+$$U_{\text{sc}}(r_{ij}; \lambda_s) = 4 \varepsilon_{ij} \lambda_s^p \left( D_{ij}(\lambda_s)^{-2} - D_{ij}(\lambda_s)^{-1} \right), \qquad D_{ij}(\lambda_s) = \alpha_{\text{LJ}}(1 - \lambda_s)^m + \left(\frac{r_{ij}}{\sigma_{ij}}\right)^6 \tag{2}$$
 
 Dimensionless free energies $\{f_k\}_{k=1}^K$ across all $K$ intermediate windows are solved in IEEE double precision (`float64`) via the Multistate Bennett Acceptance Ratio (`MBAR`) self-consistent equations (`Shirts & Chodera, 2008`) over uncorrelated samples subsampled by the Chodera statistical inefficiency $g_t = 1 + 2\tau_{\text{int}}$ (`Chodera, 2016`):
 
-$$f_i = -\ln \sum_{n=1}^{N_{\text{tot}}} \frac{\exp\big[-u_i(\mathbf{x}_n)\big]}{\sum_{k=1}^{K} N_k \exp\big[f_k - u_k(\mathbf{x}_n)\big]}, \qquad \Delta G = k_B T (f_K - f_1) \tag{3}$$
+$$f_i = -\ln \sum_{n=1}^{N_{\text{tot}}} \frac{\exp[-u_i(\mathbf{x}_n)]}{\sum_{k=1}^{K} N_k \exp[f_k - u_k(\mathbf{x}_n)]} \tag{3a}$$
+
+$$\Delta G = k_B T (f_K - f_1) \tag{3b}$$
 
 Phase-space adequacy is monitored via the adjacent-window MBAR overlap matrix $O_{k, k+1} = \sum_{n=1}^{N_{\text{tot}}} N_k W_{nk} W_{n,k+1}$ (`P11`), targeting $O_{k, k+1} \ge 0.05$.
 
@@ -51,13 +53,13 @@ Phase-space adequacy is monitored via the adjacent-window MBAR overlap matrix $O
 
 When a transformation changes net ligand charge ($q_A = +2\text{ e} \to q_B = +1\text{ e}$), uncompensated annihilation creates a non-neutral periodic box coupled to an artificial homogeneous neutralizing background plasma (`Rocklin et al., 2013`). Following the co-alchemical counterion scheme, a single restrained chloride counterion ($\text{Cl}^-_{\text{alch}}$) placed $\ge 2.0\text{ nm}$ from the active site undergoes exact inverse linear charge scaling synchronized with the ligand decharging schedule $\lambda_1$:
 
-$$Q_{\text{box}}(\lambda_1) = (q_{\text{prot}} + q_{\text{bg,ions}}) + (1 - \lambda_1)(q_A + q_{\text{Cl}^-}) + \lambda_1 q_B = 0 \quad \forall \lambda_1 \in [0, 1] \tag{4}$$
+$$Q_{\text{box}}(\lambda_1) = (q_{\text{prot}} + q_{\text{bg,ions}}) + (1 - \lambda_1)(q_A + q_{\text{Cl}^-}) + \lambda_1 q_B = 0 \qquad (\forall \lambda_1 \in [0, 1]) \tag{4}$$
 
-with $q_{\text{Cl}^-}(0) = -1\text{ e} \to q_{\text{Cl}^-}(1) = 0\text{ e}$ at fixed Lennard-Jones radius. Additionally, we evaluate the analytical Rocklin periodic-lattice shift (`Rocklin et al., 2013`):
+with $q_{\text{Cl}^-}(0) = -1\text{ e} \to q_{\text{Cl}^-}(1) = 0\text{ e}$ at fixed Lennard-Jones radius. Additionally, we evaluate the leading-order Rocklin periodic Wigner self-energy term (`Rocklin et al., 2013`):
 
-$$\Delta G_{\text{NET}} = -\frac{\xi_{\text{EW}} \, \Delta(q^2)}{8\pi\varepsilon_0 \varepsilon_s L} \left(1 - \dots\right) \tag{5}$$
+$$\Delta G_{\text{NET}} = -\frac{\xi_{\text{EW}} \, \Delta(q^2)}{8\pi\varepsilon_0 \varepsilon_s L} \tag{5}$$
 
-where $\xi_{\text{EW}} = -2.837297$ for cubic lattice symmetry (`L = 7.18 nm`), yielding exact magnitude `-0.25106 kcal/mol` exclusively across the $11$ $+2 \to +1$ bridge transformations.
+where $\xi_{\text{EW}} = -2.837297$ for cubic lattice symmetry (`L = 7.18 nm`, $\varepsilon_s = 78.4$), yielding exact magnitude `-0.25106 kcal/mol` exclusively across the $11$ $+2 \to +1$ bridge transformations.
 
 ### 2.3 Analytical Outer-Shell Dispersion Tail Correction (`LRC`)
 
@@ -67,29 +69,35 @@ $$\Delta G_{\text{LRC}}(m) = U_{\text{tail}}^{\text{cplx}}(m) - U_{\text{tail}}^
 
 where for each ligand atom $i \in m$ (with `OpenFF Sage 2.2.1` Lorentz–Berthelot parameters $\sigma_i, \varepsilon_i$):
 
-$$U_{\text{tail}}^{\text{solv}}(m) = -\frac{16\pi}{3} \rho_w \sum_{i \in m} \frac{\varepsilon_{i,w} \sigma_{i,w}^6}{r_c^3}, \qquad U_{\text{tail}}^{\text{cplx}}(m) = \sum_{i \in m} \sum_{\substack{j \in \text{prot} \\ r_c < r_{ij} \le R_{\text{outer}}}} \left[-4\varepsilon_{ij} \left(\frac{\sigma_{ij}}{r_{ij}}\right)^6 + v_{\text{prot}}(j) \rho_w \cdot 4\varepsilon_{i,w}\left(\frac{\sigma_{i,w}}{r_{ij}}\right)^6 \right] + U_{\text{bulk}, >R_{\text{outer}}} \tag{7}$$
+$$U_{\text{tail}}^{\text{solv}}(m) = -\frac{16\pi}{3} \rho_w \sum_{i \in m} \frac{\varepsilon_{i,w} \sigma_{i,w}^6}{r_c^3} \tag{7a}$$
 
-Because Eq. (6) depends solely on endpoint state geometries ($r_c, R_{\text{outer}}$, receptor pocket coordinates, and bound ligand coordinates), $\Delta\Delta G_{\text{LRC}}(A \to B) = \Delta G_{\text{LRC}}(B) - \Delta G_{\text{LRC}}(A)$ vanishes identically around every closed thermodynamic cycle (`0.000 kcal/mol` cycle perturbation).
+$$U_{\text{tail}}^{\text{cplx}}(m) = U_{\text{bulk}, >R_{\text{outer}}} + \sum_{i \in m} \sum_{j \in \mathcal{S}_i} \left[-4\varepsilon_{ij}\left(\frac{\sigma_{ij}}{r_{ij}}\right)^6 + v_{\text{prot}}(j) \rho_w \cdot 4\varepsilon_{i,w}\left(\frac{\sigma_{i,w}}{r_{ij}}\right)^6 \right] \tag{7b}$$
+
+with $\mathcal{S}_i = \{j \in \text{prot} : r_c < r_{ij} \le R_{\text{outer}}\}$. Because Eqs. (6)–(7b) depend solely on endpoint state geometries ($r_c, R_{\text{outer}}$, receptor pocket coordinates, and bound ligand coordinates), $\Delta\Delta G_{\text{LRC}}(A \to B) = \Delta G_{\text{LRC}}(B) - \Delta G_{\text{LRC}}(A)$ vanishes identically around every closed thermodynamic cycle (`0.000 kcal/mol` cycle perturbation).
 
 ### 2.4 Microstate Boltzmann Aggregation & Dual-Pose Partitioning (`P1–P5`)
 
-Given per-microstate anchored potentials $\{\Delta G_i\}_{i \in \mathcal{M}_c}$ and aqueous bulk populations $\{p_i^{\text{aq}}\}_{i \in \mathcal{M}_c}$ at $\text{pH } 8.50$, the macroscopic binding affinity for pure stereoisomer or achiral compound $c$ follows the stabilized Log-Sum-Exp partition identity:
+Given per-microstate anchored potentials $\{\Delta G_i\}_{i \in \mathcal{M}_c}$ and aqueous bulk populations $\{p_i^{\text{aq}}\}_{i \in \mathcal{M}_c}$ at $\text{pH } 8.50$, the macroscopic binding affinity for pure stereoisomer or achiral compound $c$ follows the stabilized Log-Sum-Exp partition identity ($E_0 = \min_{i \in \mathcal{M}_c} \Delta G_i$):
 
-$$\Delta G_{\text{bind}}(c) = E_0 - RT \ln \sum_{i \in \mathcal{M}_c} p_i^{\text{aq}} \exp\!\left(-\frac{\Delta G_i - E_0}{RT}\right), \qquad E_0 = \min_{i \in \mathcal{M}_c} \Delta G_i \tag{8}$$
+$$\Delta G_{\text{bind}}(c) = E_0 - RT \ln \sum_{i \in \mathcal{M}_c} p_i^{\text{aq}} \exp\!\left(-\frac{\Delta G_i - E_0}{RT}\right) \tag{8}$$
 
 For equimolar `STEREO_AND` racemates ($50{:}50$ $(R)/(S)$ mixture), macroscopic free energy combines enantiomer branch affinities $\Delta G_R, \Delta G_S$ (`P3–P4`):
 
-$$\Delta G_{\text{rac}} = -RT \ln \left( \tfrac{1}{2} e^{-\Delta G_R / RT} + \tfrac{1}{2} e^{-\Delta G_S / RT} \right) \in \big[\min(\Delta G_R, \Delta G_S),\; \min(\Delta G_R, \Delta G_S) + RT \ln 2\big] \tag{9}$$
+$$\Delta G_{\text{rac}} = -RT \ln\!\left(\tfrac{1}{2} e^{-\Delta G_R / RT} + \tfrac{1}{2} e^{-\Delta G_S / RT}\right) \tag{9a}$$
+
+$$\min(\Delta G_R, \Delta G_S) \le \Delta G_{\text{rac}} \le \min(\Delta G_R, \Delta G_S) + RT \ln 2 \tag{9b}$$
 
 For conformational ring flips evaluated via GPU free-energy perturbation between `pose 0` ($0^\circ$) and `pose 1` ($180^\circ$), the dual-pose stabilization adjustment is:
 
-$$\Delta G_{\text{flip}} = -RT \ln\!\left(1 + \exp\left(-\frac{\Delta G_{0 \to 1}}{RT}\right)\right) \le 0, \qquad P_{\text{pose 1}} = \frac{1}{1 + \exp(+\Delta G_{0 \to 1}/RT)} \tag{10}$$
+$$\Delta G_{\text{flip}} = -RT \ln\!\left(1 + \exp\!\left(-\frac{\Delta G_{0 \to 1}}{RT}\right)\right) \le 0 \tag{10a}$$
+
+$$P_{\text{pose 1}} = \frac{1}{1 + \exp(\Delta G_{0 \to 1}/RT)} \tag{10b}$$
 
 ### 2.5 Weighted Graph Laplacian MLE and Birge Calibration
 
-Combining multi-wave forward, reverse, $H_2$, and `HREX` observations per edge via inverse-variance weighting yields a connected graph $\mathcal{G} = (\mathcal{V}, \mathcal{E})$ ($|\mathcal{V}| = 67, |\mathcal{E}| = 114$). Node potentials $\mathbf{x} \in \mathbb{R}^{|\mathcal{V}|}$ minimize the weighted quadratic objective:
+Combining multi-wave forward, reverse, $H_2$, and `HREX` observations per edge via inverse-variance weighting yields a connected graph $\mathcal{G} = (\mathcal{V}, \mathcal{E})$ ($|\mathcal{V}| = 67, |\mathcal{E}| = 114$). Node potentials $\mathbf{x} \in \mathbb{R}^{|\mathcal{V}|}$ minimize the weighted quadratic objective with $w_e = \max(\sigma_e, 0.08)^{-2}$:
 
-$$J(\mathbf{x}) = \frac{1}{2} \sum_{e=(u,v) \in \mathcal{E}} w_e \big((x_v - x_u) - \widehat{\Delta\Delta G}_e\big)^2, \qquad w_e = \frac{1}{\max(\sigma_e, 0.08)^2} \tag{11}$$
+$$J(\mathbf{x}) = \frac{1}{2} \sum_{e=(u,v) \in \mathcal{E}} w_e \big((x_v - x_u) - \widehat{\Delta\Delta G}_e\big)^2 \tag{11}$$
 
 Normal equations $L \mathbf{x} = \mathbf{b}$ are solved via Moore–Penrose pseudoinverse $C = L^+$ (`rcond=1e-12`), shifted gauge-invariantly (`mle_gauge_invariance`) so median compound affinity equals `-9.0000 kcal/mol`. Systematic cycle inconsistency across $\nu = |\mathcal{E}| - (|\mathcal{V}| - 1) = 48$ degrees of freedom is absorbed via the Birge factor $b_{\text{Birge}} = \max\!\big(1, \sqrt{\chi^2/\nu}\big)$, inflating parameter covariance to $\Sigma = b_{\text{Birge}}^2 C$. Macroscopic compound variances propagate analytically via the partition gradient $g_i = \partial \Delta G_{\text{bind}}(c)/\partial \Delta G_i = w_i^{\text{cplx}}$:
 
@@ -236,12 +244,16 @@ class RealField (R : Type) where
   neg_add : ∀ a b, neg (add a b) = add (neg a) (neg b); neg_neg : ∀ a, neg (neg a) = a
   mul_comm : ∀ a b, mul a b = mul b a; mul_assoc : ∀ a b c, mul (mul a b) c = mul a (mul b c)
   mul_one : ∀ a, mul a one = a; one_mul : ∀ a, mul one a = a; mul_zero : ∀ a, mul a zero = zero
-  mul_add : ∀ a b c, mul a (add b c) = add (mul a b) (mul a c); mul_neg : ∀ a b, mul a (neg b) = neg (mul a b)
+  mul_add : ∀ a b c, mul a (add b c) = add (mul a b) (mul a c)
+  mul_neg : ∀ a b, mul a (neg b) = neg (mul a b)
   div_def : ∀ a b, div a b = mul a (div one b)
   mul_div_cancel : ∀ a b, le zero b → b ≠ zero → mul b (div a b) = a
-  div_zero : ∀ b, div zero b = zero; div_add : ∀ a b c, div (add a b) c = add (div a c) (div b c)
+  div_zero : ∀ b, div zero b = zero
+  div_add : ∀ a b c, div (add a b) c = add (div a c) (div b c)
   div_neg : ∀ a b, div (neg a) b = neg (div a b)
-  two_def : two = add one one; half_add_half : add half half = one; half_mul_two : mul half two = one
+  two_def : two = add one one
+  half_add_half : add half half = one
+  half_mul_two : mul half two = one
   le_refl : ∀ a, le a a; le_trans : ∀ {a b c}, le a b → le b c → le a c
   add_le_add_left : ∀ {a b} c, le a b → le (add c a) (add c b)
   add_le_add_right : ∀ {a b} c, le a b → le (add a c) (add b c)
@@ -252,10 +264,13 @@ class RealField (R : Type) where
   min2_le_left : ∀ a b, le (min2 a b) a; min2_le_right : ∀ a b, le (min2 a b) b
   le_min2 : ∀ {c a b}, le c a → le c b → le c (min2 a b)
   min2_eq_left_or_right : ∀ a b, min2 a b = a ∨ min2 a b = b
-  exp_zero : exp zero = one; exp_pos : ∀ x, le zero (exp x) ∧ exp x ≠ zero
-  exp_add : ∀ x y, exp (add x y) = mul (exp x) (exp y); exp_mono : ∀ {x y}, le x y → le (exp x) (exp y)
+  exp_zero : exp zero = one
+  exp_pos : ∀ x, le zero (exp x) ∧ exp x ≠ zero
+  exp_add : ∀ x y, exp (add x y) = mul (exp x) (exp y)
+  exp_mono : ∀ {x y}, le x y → le (exp x) (exp y)
   log_one : log one = zero; log_exp : ∀ x, log (exp x) = x
-  log_mul : ∀ {x y}, le zero x → x ≠ zero → le zero y → y ≠ zero → log (mul x y) = add (log x) (log y)
+  log_mul : ∀ {x y}, le zero x → x ≠ zero → le zero y → y ≠ zero →
+    log (mul x y) = add (log x) (log y)
   log_mono : ∀ {x y}, le zero x → x ≠ zero → le x y → le (log x) (log y)
   log_half : log half = neg (log two)
 ```
@@ -289,16 +304,19 @@ theorem P1_boltzmann_lower (rt e : R) (xs : List R)
   let e0 := listMin e xs
   have hle_len := partZShift_le_len rt e0 hrt hrt_ne (e :: xs) (listMin_le_mem e xs)
   have hz_nn := partZShift_nonneg rt e0 (e :: xs)
-  exact sub_le_sub_left e0 (F.mul_le_mul_of_nonneg_left rt hrt (F.log_mono hz_nn hz_ne hle_len))
+  exact sub_le_sub_left e0
+    (F.mul_le_mul_of_nonneg_left rt hrt (F.log_mono hz_nn hz_ne hle_len))
 
 theorem P2_boltzmann_monotone (rt e_new : R) (xs : List R)
     (hrt : F.le F.zero rt) (hz_ne : partZ rt xs ≠ F.zero) :
     F.le (boltzmannUnshifted rt (e_new :: xs)) (boltzmannUnshifted rt xs) := by
   unfold boltzmannUnshifted; simp only [partZ]
   have hexp_nn := (F.exp_pos (F.div (F.neg e_new) rt)).1
-  have hz_le : F.le (partZ rt xs) (F.add (F.exp (F.div (F.neg e_new) rt)) (partZ rt xs)) := by
+  have hz_le : F.le (partZ rt xs)
+      (F.add (F.exp (F.div (F.neg e_new) rt)) (partZ rt xs)) := by
     have h := F.add_le_add_right (partZ rt xs) hexp_nn; rw [F.zero_add] at h; exact h
-  exact F.neg_le_neg (F.mul_le_mul_of_nonneg_left rt hrt (F.log_mono (partZ_nonneg rt xs) hz_ne hz_le))
+  exact F.neg_le_neg
+    (F.mul_le_mul_of_nonneg_left rt hrt (F.log_mono (partZ_nonneg rt xs) hz_ne hz_le))
 ```
 
 #### Equimolar Racemate Identities, Permutation Symmetry, Charge Neutrality & Cycle Closure (`P3`, `P4`, `P5`, `P9`, `P12`, `P14`)
@@ -312,25 +330,32 @@ def racemateFreeEnergy (rt dG_R dG_S : R) : R :=
 
 theorem P4_racemate_identity (rt dG_R dG_S : R) :
     racemateFreeEnergy rt dG_R dG_S =
-      F.neg (F.mul rt (F.log (F.add (F.mul F.half (F.exp (F.div (F.neg dG_R) rt)))
-                                    (F.mul F.half (F.exp (F.div (F.neg dG_S) rt)))))) := rfl
+      F.neg (F.mul rt (F.log (F.add
+        (F.mul F.half (F.exp (F.div (F.neg dG_R) rt)))
+        (F.mul F.half (F.exp (F.div (F.neg dG_S) rt)))))) := rfl
 
 theorem P3_racemate_lower (rt dG_R dG_S : R)
-    (hrt : F.le F.zero rt) (hrt_ne : rt ≠ F.zero) (hz_ne : racemateZ rt dG_R dG_S ≠ F.zero) :
+    (hrt : F.le F.zero rt) (hrt_ne : rt ≠ F.zero)
+    (hz_ne : racemateZ rt dG_R dG_S ≠ F.zero) :
     F.le (F.min2 dG_R dG_S) (racemateFreeEnergy rt dG_R dG_S) := by
   unfold racemateFreeEnergy racemateZ; let m := F.min2 dG_R dG_S
-  have hR := F.exp_mono (F.div_le_div_of_pos_right rt hrt hrt_ne (F.neg_le_neg (F.min2_le_left dG_R dG_S)))
-  have hS := F.exp_mono (F.div_le_div_of_pos_right rt hrt hrt_ne (F.neg_le_neg (F.min2_le_right dG_R dG_S)))
+  have hR := F.exp_mono
+    (F.div_le_div_of_pos_right rt hrt hrt_ne (F.neg_le_neg (F.min2_le_left dG_R dG_S)))
+  have hS := F.exp_mono
+    (F.div_le_div_of_pos_right rt hrt hrt_ne (F.neg_le_neg (F.min2_le_right dG_R dG_S)))
   have hsum : F.le (F.add (F.mul F.half (F.exp (F.div (F.neg dG_R) rt)))
                           (F.mul F.half (F.exp (F.div (F.neg dG_S) rt))))
                    (F.exp (F.div (F.neg m) rt)) := by
     have h1 := add_le_add (F.mul_le_mul_of_nonneg_left F.half F.zero_le_half hR)
                           (F.mul_le_mul_of_nonneg_left F.half F.zero_le_half hS)
     have hdist : F.add (F.mul F.half (F.exp (F.div (F.neg m) rt)))
-                       (F.mul F.half (F.exp (F.div (F.neg m) rt))) = F.exp (F.div (F.neg m) rt) := by
+                       (F.mul F.half (F.exp (F.div (F.neg m) rt)))
+                 = F.exp (F.div (F.neg m) rt) := by
       rw [F.mul_comm F.half, ← F.mul_add, F.half_add_half, F.mul_one]
     rw [hdist] at h1; exact h1
-  have hz_nn := nonneg_add (mul_nonneg F.zero_le_half (F.exp_pos _).1) (mul_nonneg F.zero_le_half (F.exp_pos _).1)
+  have hz_nn := nonneg_add
+    (mul_nonneg F.zero_le_half (F.exp_pos _).1)
+    (mul_nonneg F.zero_le_half (F.exp_pos _).1)
   have hlog := F.log_mono hz_nn hz_ne hsum; rw [F.log_exp] at hlog
   have hmul := F.mul_le_mul_of_nonneg_left rt hrt hlog
   rw [F.mul_div_cancel (F.neg m) rt hrt hrt_ne] at hmul
@@ -339,7 +364,8 @@ theorem P3_racemate_lower (rt dG_R dG_S : R)
 theorem P3_racemate_upper (rt dG_R dG_S : R)
     (hrt : F.le F.zero rt) (hrt_ne : rt ≠ F.zero) (hhalf_ne : F.half ≠ F.zero)
     (hmul_ne : F.mul F.half (F.exp (F.div (F.neg (F.min2 dG_R dG_S)) rt)) ≠ F.zero) :
-    F.le (racemateFreeEnergy rt dG_R dG_S) (F.add (F.min2 dG_R dG_S) (F.mul rt (F.log F.two))) := by
+    F.le (racemateFreeEnergy rt dG_R dG_S)
+         (F.add (F.min2 dG_R dG_S) (F.mul rt (F.log F.two))) := by
   unfold racemateFreeEnergy racemateZ; let m := F.min2 dG_R dG_S
   have hterm_le : F.le (F.mul F.half (F.exp (F.div (F.neg m) rt)))
                        (F.add (F.mul F.half (F.exp (F.div (F.neg dG_R) rt)))
@@ -348,12 +374,14 @@ theorem P3_racemate_upper (rt dG_R dG_S : R)
     | inl hm =>
       have h1 := F.add_le_add_left (F.mul F.half (F.exp (F.div (F.neg dG_R) rt)))
                    (mul_nonneg F.zero_le_half (F.exp_pos (F.div (F.neg dG_S) rt)).1)
-      rw [F.add_zero] at h1; change F.le (F.mul F.half (F.exp (F.div (F.neg (F.min2 dG_R dG_S)) rt))) _
+      rw [F.add_zero] at h1
+      change F.le (F.mul F.half (F.exp (F.div (F.neg (F.min2 dG_R dG_S)) rt))) _
       rw [hm]; exact h1
     | inr hm =>
       have h1 := F.add_le_add_right (F.mul F.half (F.exp (F.div (F.neg dG_S) rt)))
                    (mul_nonneg F.zero_le_half (F.exp_pos (F.div (F.neg dG_R) rt)).1)
-      rw [F.zero_add] at h1; change F.le (F.mul F.half (F.exp (F.div (F.neg (F.min2 dG_R dG_S)) rt))) _
+      rw [F.zero_add] at h1
+      change F.le (F.mul F.half (F.exp (F.div (F.neg (F.min2 dG_R dG_S)) rt))) _
       rw [hm]; exact h1
   have hlo_nn := mul_nonneg F.zero_le_half (F.exp_pos (F.div (F.neg m) rt)).1
   have hlog := F.log_mono hlo_nn hmul_ne hterm_le
@@ -362,7 +390,8 @@ theorem P3_racemate_upper (rt dG_R dG_S : R)
   have hmul := F.mul_le_mul_of_nonneg_left rt hrt hlog
   rw [F.mul_add, F.mul_neg, F.mul_div_cancel (F.neg m) rt hrt hrt_ne] at hmul
   have hfin := F.neg_le_neg hmul
-  rw [F.neg_add, F.neg_neg, F.neg_neg, F.add_comm (F.mul rt (F.log F.two)) m] at hfin; exact hfin
+  rw [F.neg_add, F.neg_neg, F.neg_neg, F.add_comm (F.mul rt (F.log F.two)) m] at hfin
+  exact hfin
 
 theorem P5_permutation_invariant (rt : R) {l1 l2 : List R} (hp : ListPerm l1 l2) :
     boltzmannUnshifted rt l1 = boltzmannUnshifted rt l2 := by

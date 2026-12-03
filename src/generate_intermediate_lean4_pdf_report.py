@@ -166,16 +166,16 @@ def build_pdf_report(out_pdf_path: Path) -> None:
     author_s = ParagraphStyle("PaperAuthor", parent=styles["Normal"], fontName="Times-Roman", fontSize=9.2, leading=12.5, textColor=colors.HexColor("#1b4f72"), alignment=TA_CENTER, spaceAfter=6)
     abs_head_s = ParagraphStyle("AbsHead", parent=styles["Normal"], fontName="Times-Bold", fontSize=9.5, leading=12.0, textColor=colors.HexColor("#0e2f44"), spaceBefore=4, spaceAfter=2)
     abs_s = ParagraphStyle("AbsBody", parent=styles["Normal"], fontName="Times-Roman", fontSize=8.8, leading=12.2, textColor=colors.HexColor("#1f2933"), alignment=TA_JUSTIFY, leftIndent=12, rightIndent=12, spaceAfter=5)
-    h1_s = ParagraphStyle("SecH1", parent=styles["Normal"], fontName="Times-Bold", fontSize=11.0, leading=14.5, textColor=colors.HexColor("#0e2f44"), spaceBefore=9, spaceAfter=4)
-    h2_s = ParagraphStyle("SecH2", parent=styles["Normal"], fontName="Times-Bold", fontSize=9.6, leading=12.5, textColor=colors.HexColor("#1b4f72"), spaceBefore=6, spaceAfter=3)
-    body_s = ParagraphStyle("BodyJust", parent=styles["Normal"], fontName="Times-Roman", fontSize=9.2, leading=12.8, textColor=colors.HexColor("#1f2933"), alignment=TA_JUSTIFY, spaceAfter=4.5)
-    eq_s = ParagraphStyle("EqBlock", parent=styles["Normal"], fontName="Courier-Bold", fontSize=8.1, leading=11.0, textColor=colors.HexColor("#0e2f44"), alignment=TA_CENTER, backColor=colors.HexColor("#f4f6f8"), borderPadding=5, spaceBefore=3, spaceAfter=5)
-    code_s = ParagraphStyle("LeanPre", parent=styles["Normal"], fontName="Courier", fontSize=7.0, leading=8.9, textColor=colors.HexColor("#0b2538"), backColor=colors.HexColor("#f4f6f8"), borderPadding=6, spaceBefore=3, spaceAfter=5)
-    cap_s = ParagraphStyle("FigCap", parent=styles["Normal"], fontName="Times-Italic", fontSize=8.3, leading=11.0, textColor=colors.HexColor("#334155"), alignment=TA_JUSTIFY, spaceBefore=2, spaceAfter=6)
+    h1_s = ParagraphStyle("SecH1", parent=styles["Normal"], fontName="Times-Bold", fontSize=11.0, leading=14.5, textColor=colors.HexColor("#0e2f44"), spaceBefore=8.5, spaceAfter=4, keepWithNext=True)
+    h2_s = ParagraphStyle("SecH2", parent=styles["Normal"], fontName="Times-Bold", fontSize=9.6, leading=12.5, textColor=colors.HexColor("#1b4f72"), spaceBefore=6, spaceAfter=3, keepWithNext=True)
+    body_s = ParagraphStyle("BodyJust", parent=styles["Normal"], fontName="Times-Roman", fontSize=9.0, leading=13.2, textColor=colors.HexColor("#1f2933"), alignment=TA_JUSTIFY, spaceAfter=4.0)
+    eq_s = ParagraphStyle("EqBlock", parent=styles["Normal"], fontName="Times-Roman", fontSize=8.6, leading=12.2, textColor=colors.HexColor("#0e2f44"), alignment=TA_CENTER, backColor=colors.HexColor("#f4f6f8"), borderPadding=5, spaceBefore=3, spaceAfter=4.5)
+    code_s = ParagraphStyle("LeanPre", parent=styles["Normal"], fontName="Courier", fontSize=6.9, leading=8.6, textColor=colors.HexColor("#0b2538"), backColor=colors.HexColor("#f4f6f8"), borderPadding=6, spaceBefore=3, spaceAfter=4.5)
+    cap_s = ParagraphStyle("FigCap", parent=styles["Normal"], fontName="Times-Italic", fontSize=8.1, leading=10.5, textColor=colors.HexColor("#334155"), alignment=TA_JUSTIFY, spaceBefore=1.5, spaceAfter=4.5)
     th_s = ParagraphStyle("TH", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=7.6, leading=9.8, textColor=colors.white)
     tb_s = ParagraphStyle("TB", parent=styles["Normal"], fontName="Times-Roman", fontSize=7.7, leading=10.0, textColor=colors.HexColor("#1f2933"))
     tb_b = ParagraphStyle("TBB", parent=styles["Normal"], fontName="Times-Bold", fontSize=7.7, leading=10.0, textColor=colors.HexColor("#0e2f44"))
-    ref_s = ParagraphStyle("RefItem", parent=styles["Normal"], fontName="Times-Roman", fontSize=8.3, leading=11.2, textColor=colors.HexColor("#1f2933"), leftIndent=14, firstLineIndent=-14, spaceAfter=2.5)
+    ref_s = ParagraphStyle("RefItem", parent=styles["Normal"], fontName="Times-Roman", fontSize=7.8, leading=9.8, textColor=colors.HexColor("#1f2933"), leftIndent=14, firstLineIndent=-14, spaceAfter=1.2)
 
     story = []
 
@@ -247,35 +247,41 @@ def build_pdf_report(out_pdf_path: Path) -> None:
     # ------------------------------------------------------------------
     story.append(Paragraph("2. Theory and Mathematical Formulations", h1_s))
     story.append(Paragraph(
-        "For microstate transformation A -> B in complex (cplx) and bulk solvent (solv), relative binding free energy is "
-        "ddG_bind(A->B) = dG_cplx(A->B) - dG_solv(A->B), evaluated across a 3-stage hybrid Hamiltonian pathway (linear Stage 1 "
-        "decharging, Stage 2 Beutler soft-core Lennard-Jones alpha_LJ = 0.5 [6], Stage 3 linear recharging) and analyzed via "
-        "float64 MBAR [1] on uncorrelated samples selected by Chodera statistical inefficiency g_t = 1 + 2*tau_int [5].",
+        "For microstate transformation A &rarr; B in complex (cplx) and bulk solvent (solv), relative binding free energy is "
+        "&Delta;&Delta;G<sub>bind</sub>(A &rarr; B) = &Delta;G<sub>cplx</sub>(A &rarr; B) &minus; &Delta;G<sub>solv</sub>(A &rarr; B), "
+        "evaluated across a 3-stage hybrid Hamiltonian pathway (linear Stage 1 decharging, Stage 2 Beutler soft-core "
+        "Lennard-Jones &alpha;<sub>LJ</sub> = 0.5 [6], Stage 3 linear recharging) and analyzed via float64 MBAR [1] on "
+        "uncorrelated samples selected by Chodera statistical inefficiency g<sub>t</sub> = 1 + 2&tau;<sub>int</sub> [5].",
         body_s,
     ))
     story.append(Paragraph(
-        "Eq. (1-3): f_i = -ln Sum_n exp(-u_i(x_n)) / Sum_k N_k exp(f_k - u_k(x_n)),   O_{k,k+1} = Sum_n N_k W_{nk} W_{n,k+1}",
+        "<b>Eq. (1&ndash;3):</b> &nbsp; f<sub>i</sub> = &minus;ln &Sigma;<sub>n</sub> exp(&minus;u<sub>i</sub>(x<sub>n</sub>)) / "
+        "&Sigma;<sub>k</sub> N<sub>k</sub> exp(f<sub>k</sub> &minus; u<sub>k</sub>(x<sub>n</sub>)) "
+        "&nbsp;&nbsp;|&nbsp;&nbsp; O<sub>k,k+1</sub> = &Sigma;<sub>n</sub> N<sub>k</sub> W<sub>nk</sub> W<sub>n,k+1</sub>",
         eq_s,
     ))
     story.append(Paragraph(
-        "To eliminate periodic finite-size self-interaction offsets on +2 -> +1 bridges [3], a tethered Cl- ion (-1 -> 0 e) "
-        "co-alchemically balances the Stage 1 ligand charge schedule so net cell charge vanishes everywhere: "
-        "Q_box(lam1) = (q_prot + q_bg) + (1 - lam1)*(q_A + q_Cl) + lam1*q_B == 0. Missing attractive r^-6 dispersion beyond "
-        "r_c = 0.85 nm is restored analytically as a state-function integral up to R_outer = 2.00 nm [2] combining discrete "
-        "protein-ligand pairwise -4*eps*(sig/r)^6 interactions with displaced bulk water density (rho_w = 33.367 nm^-3). "
-        "Macroscopic compound affinities combine aqueous microstates via stabilized Log-Sum-Exp, 50:50 racemate entropy, "
-        "dual-pose 0/180-deg partition summation, and Birge-scaled weighted graph Laplacian MLE (L x = b) [1]:",
+        "To eliminate periodic finite-size self-interaction offsets on +2 &rarr; +1 bridges [3], a tethered Cl<sup>&minus;</sup> "
+        "ion (&minus;1 &rarr; 0 e) co-alchemically balances the Stage 1 ligand charge schedule so net cell charge vanishes "
+        "everywhere: Q<sub>box</sub>(&lambda;<sub>1</sub>) = (q<sub>prot</sub> + q<sub>bg</sub>) + (1 &minus; &lambda;<sub>1</sub>)"
+        "(q<sub>A</sub> + q<sub>Cl</sub>) + &lambda;<sub>1</sub>q<sub>B</sub> = 0. Missing attractive r<sup>&minus;6</sup> dispersion "
+        "beyond r<sub>c</sub> = 0.85 nm is restored analytically as a state-function integral up to R<sub>outer</sub> = 2.00 nm [2] "
+        "combining discrete protein-ligand pairwise &minus;4&epsilon;(&sigma;/r)<sup>6</sup> terms with displaced bulk water "
+        "density (&rho;<sub>w</sub> = 33.367 nm<sup>&minus;3</sup>). Macroscopic affinities combine aqueous microstates via stabilized "
+        "Log-Sum-Exp, 50:50 racemate entropy, dual-pose 0/180&deg; partition summation, and Birge-scaled Laplacian MLE (L x = b) [1]:",
         body_s,
     ))
     story.append(Paragraph(
-        "Eq. (4-7): dG_rac = -RT ln(0.5 e^(-G_R/RT) + 0.5 e^(-G_S/RT))   |   "
-        "dG_flip = -RT ln(1 + exp(-dG_01/RT)) <= 0   |   "
-        "b_Birge = max(1, sqrt(chi2 / dof))",
+        "<b>Eq. (4&ndash;7):</b> &nbsp; &Delta;G<sub>rac</sub> = &minus;RT ln(0.5 e<sup>&minus;G<sub>R</sub>/RT</sup> + "
+        "0.5 e<sup>&minus;G<sub>S</sub>/RT</sup>) &nbsp;&nbsp;|&nbsp;&nbsp; "
+        "&Delta;G<sub>flip</sub> = &minus;RT ln(1 + e<sup>&minus;&Delta;G<sub>01</sub>/RT</sup>) &le; 0 &nbsp;&nbsp;|&nbsp;&nbsp; "
+        "b<sub>Birge</sub> = max(1, (&chi;<sup>2</sup>/&nu;)<sup>1/2</sup>)",
         eq_s,
     ))
     story.append(Paragraph(
         "For end-state QM/NNP reweighting (AIMNet2 wB97M-D3 [10]), Zwanzig exponential averages are governed by Kish "
-        "effective sample size ESS = (Sum w_t)^2 / Sum (w_t^2) and gated strictly by ESS >= 15.0 and SE <= 0.65 kcal/mol.",
+        "effective sample size ESS = (&Sigma; w<sub>t</sub>)<sup>2</sup> / &Sigma; w<sub>t</sub><sup>2</sup> and gated strictly by "
+        "ESS &ge; 15.0 and SE &le; 0.65 kcal/mol.",
         body_s,
     ))
 
@@ -327,7 +333,7 @@ def build_pdf_report(out_pdf_path: Path) -> None:
     fig4 = RESULTS_DIR / "fig4_orchestration_and_diagnostics.png"
     if fig4.exists():
         story.append(KeepTogether([
-            Image(str(fig4), width=7.1 * inch, height=2.75 * inch),
+            Image(str(fig4), width=6.6 * inch, height=2.30 * inch),
             Paragraph(f"<b>Figure 1 (Telemetry):</b> 7-wave wall-time distribution (470 raw runs, 265.34 h raw / {total_gpu_h:.2f} GPU-h merged; 94 HREX runs with median acceptance {pd.Series(hrex_acc).median():.3f}) and MBAR SE ECDF (median {pd.Series(all_ses).median():.3f} kcal/mol) contrasted against AIMNet2 Kish ESS failure (0/67 accepted).", cap_s),
         ]))
 
@@ -340,20 +346,20 @@ def build_pdf_report(out_pdf_path: Path) -> None:
         f"(projected to 100 unique compound pairs in edges_rbfe_network.csv, {mle['n_fundamental_cycles']} fundamental cycles, "
         f"{mle['n_unprotected_bridges']} cut-bridges). Weighted Laplacian MLE yields Edge Residual RMSE = {mle['edge_residual_rmse_kcal']:.4f} kcal/mol, "
         f"Cycle Closure RMSE = {mle['cycle_closure_rmse_kcal']:.4f} kcal/mol (MAE = {mle['cycle_closure_mae_kcal']:.4f} kcal/mol, "
-        f"max = {mle['cycle_closure_max_abs_kcal']:.4f} kcal/mol), reduced chi2 = {mle['reduced_chi2']:.4f}, and Birge factor = {mle['birge_factor']:.4f}. "
+        f"max = {mle['cycle_closure_max_abs_kcal']:.4f} kcal/mol), reduced &chi;<sup>2</sup> = {mle['reduced_chi2']:.4f}, and Birge factor = {mle['birge_factor']:.4f}. "
         f"Shirts-Mobley-Chodera LRC tails spanned [{lrc_stats['raw_min_kcal']:.4f}, {lrc_stats['raw_max_kcal']:.4f}] kcal/mol "
         f"(relative centered span {lrc_stats['centered_span_kcal']:.4f} kcal/mol across {lrc_stats['n_microstates']}/67 nodes), and "
         f"35 GPU anilide flips resolved A_048 at {dp_stats['per_compound_corrections']['A_048']['p_pose1_boltzmann']*100:.2f}% flipped "
-        f"pose (-1.4517 kcal/mol). Conversely, <b>AIMNet2 end-state reweighting failed Kish ESS >= 15.0 ({aim_stats['n_microstates_accepted']}/67 "
-        f"accepted, complex ESS 1.00-1.27, pol ESS <= 5.26)</b> and was zero-weighted. Across 114 edges, 106/114 complex (median 0.1326) "
-        f"and 110/114 solvent (median 0.1434) met overlap >= 0.05; 8 complex (min 0.0093 on Q2EXT_008) and 4 solvent legs below 0.05 "
-        f"are retained transparently and downweighted by sigma_e^-2 (SE 0.57-2.80 kcal/mol).",
+        f"pose (&minus;1.4517 kcal/mol). Conversely, <b>AIMNet2 end-state reweighting failed Kish ESS &ge; 15.0 ({aim_stats['n_microstates_accepted']}/67 "
+        f"accepted, complex ESS 1.00&ndash;1.27, pol ESS &le; 5.26)</b> and was zero-weighted. Across 114 edges, 106/114 complex (median 0.1326) "
+        f"and 110/114 solvent (median 0.1434) met overlap &ge; 0.05; 8 complex (min 0.0093 on Q2EXT_008) and 4 solvent legs below 0.05 "
+        f"are retained transparently and downweighted by &sigma;<sub>e</sub><sup>&minus;2</sup> (SE 0.57&ndash;2.80 kcal/mol).",
         body_s,
     ))
     fig1 = RESULTS_DIR / "fig1_rbfe_network_and_cycles.png"
     if fig1.exists():
         story.append(KeepTogether([
-            Image(str(fig1), width=7.1 * inch, height=2.65 * inch),
+            Image(str(fig1), width=6.25 * inch, height=2.08 * inch),
             Paragraph("<b>Figure 2 (Topology):</b> Single-component 2-edge-connected perturbation graph (67 microstates, 114 edges, 0 cut-bridges) and 48 fundamental cycle closure residual histogram.", cap_s),
         ]))
 
@@ -371,26 +377,35 @@ def build_pdf_report(out_pdf_path: Path) -> None:
         body_s,
     ))
     lean_excerpt = (
-        "theorem P1_boltzmann_upper (rt e : R) (xs : List R) (hrt : F.le F.zero rt) (hone_ne : F.one != F.zero) :\n"
+        "theorem P1_boltzmann_upper (rt e : R) (xs : List R)\n"
+        "    (hrt : F.le F.zero rt) (hone_ne : F.one != F.zero) :\n"
         "    F.le (boltzmannCombine rt e xs) (listMin e xs) := by\n"
         "  unfold boltzmannCombine; dsimp only; let e0 := listMin e xs\n"
         "  have hge1 := partZShift_ge_one_of_mem rt e0 (e :: xs) (listMin_mem e xs)\n"
         "  have hlog : F.le F.zero (F.log (partZShift rt e0 (e :: xs))) := by\n"
-        "    have h := F.log_mono F.zero_le_one hone_ne hge1; rw [F.log_one] at h; exact h\n"
-        "  have hsub := sub_le_sub_left e0 (mul_nonneg hrt hlog); rw [sub_zero] at hsub; exact hsub\n\n"
-        "theorem P3_racemate_lower ... : F.le (F.min2 dG_R dG_S) (racemateFreeEnergy rt dG_R dG_S)\n"
-        "theorem P3_racemate_upper ... : F.le (racemateFreeEnergy rt dG_R dG_S) (F.add (F.min2 dG_R dG_S) (F.mul rt (F.log F.two)))\n\n"
+        "    have h := F.log_mono F.zero_le_one hone_ne hge1\n"
+        "    rw [F.log_one] at h; exact h\n"
+        "  have hsub := sub_le_sub_left e0 (mul_nonneg hrt hlog)\n"
+        "  rw [sub_zero] at hsub; exact hsub\n\n"
+        "theorem P3_racemate_lower ... :\n"
+        "    F.le (F.min2 dG_R dG_S) (racemateFreeEnergy rt dG_R dG_S)\n"
+        "theorem P3_racemate_upper ... :\n"
+        "    F.le (racemateFreeEnergy rt dG_R dG_S)\n"
+        "         (F.add (F.min2 dG_R dG_S) (F.mul rt (F.log F.two)))\n\n"
         "theorem P9_charge_conservation_exact (q_prot q_bg q_lig q_cl lam : R)\n"
         "    (h_env : F.add q_prot q_bg = F.zero) (h_pair : F.add q_lig q_cl = F.zero) :\n"
         "    totalBoxCharge q_prot q_bg q_lig q_cl lam = F.zero := by\n"
         "  unfold totalBoxCharge; rw [h_env, h_pair, F.mul_zero, F.add_zero]\n\n"
-        "theorem P14_hess_law_cycle_closure {V : Type} (phi : V -> R) (v0 : V) (mid : List V) :\n"
-        "    walkDiffSum phi v0 (mid ++ [v0]) = F.zero := by rw [walkDiffSum_telescope, sub_self]\n\n"
+        "theorem P14_hess_law_cycle_closure {V : Type} (phi : V -> R) (v0 : V)\n"
+        "    (mid : List V) : walkDiffSum phi v0 (mid ++ [v0]) = F.zero := by\n"
+        "  rw [walkDiffSum_telescope, sub_self]\n\n"
         "theorem mle_gauge_invariance {V : Type} (phi : V -> R) (c : R) (u v : V) :\n"
         "    sub (gaugeShift phi c v) (gaugeShift phi c u) = sub (phi v) (phi u) := by\n"
-        "  unfold gaugeShift sub; rw [F.neg_add]; have h := add_four (phi v) c (F.neg (phi u)) (F.neg c); rw [h, F.add_neg c, F.add_zero]"
+        "  unfold gaugeShift sub; rw [F.neg_add]\n"
+        "  have h := add_four (phi v) c (F.neg (phi u)) (F.neg c)\n"
+        "  rw [h, F.add_neg c, F.add_zero]"
     )
-    story.append(Preformatted(lean_excerpt, code_s))
+    story.append(KeepTogether([Preformatted(lean_excerpt, code_s)]))
 
     # ------------------------------------------------------------------
     # SECTION 7: RESULTS, PUBLIC BENCHMARK & SAR DISCUSSION
@@ -401,34 +416,34 @@ def build_pdf_report(out_pdf_path: Path) -> None:
         f"<b>Public ChEMBL CV & Track Concordance:</b> Curating N = {cv_stats['n_curated_flavivirus_compounds']} public ChEMBL "
         f"Flavivirus compounds ({cv_stats['n_denv2_biochemical_compounds']} DENV-2, 0 test InChIKey overlap, median/max Morgan "
         f"Tanimoto {cv_stats['test_to_chembl_tanimoto_median']:.4f} / {cv_stats['test_to_chembl_tanimoto_max']:.4f}) under 5-fold "
-        f"Murcko-scaffold GroupKFold yielded out-of-fold Kendall's tau = {cv_d['Ensemble_Top3']['kendall_tau_oof']:.4f} "
-        f"(Spearman rho = {cv_d['Ensemble_Top3']['spearman_rho_oof']:.4f}, R2 = {cv_d['Ensemble_Top3']['pearson_r2_oof']:.4f}, "
-        f"MAE = {cv_d['Ensemble_Top3']['mae_kcal_oof']:.4f} kcal/mol; ONNX DirectML ResidualNet tau = {cv_d['DirectML_ResidualNet']['kendall_tau_oof']:.4f}). "
-        f"Mean-centered similarity gating (w_qsar in [0.05, 0.22]) preserves tau = {tau_rh:.4f} (rho = {rho_rh:.4f}) against Track 1.<br/>"
+        f"Murcko-scaffold GroupKFold yielded out-of-fold Kendall's &tau; = {cv_d['Ensemble_Top3']['kendall_tau_oof']:.4f} "
+        f"(Spearman &rho; = {cv_d['Ensemble_Top3']['spearman_rho_oof']:.4f}, R<sup>2</sup> = {cv_d['Ensemble_Top3']['pearson_r2_oof']:.4f}, "
+        f"MAE = {cv_d['Ensemble_Top3']['mae_kcal_oof']:.4f} kcal/mol; ONNX DirectML ResidualNet &tau; = {cv_d['DirectML_ResidualNet']['kendall_tau_oof']:.4f}). "
+        f"Mean-centered similarity gating (w<sub>qsar</sub> &isin; [0.05, 0.22]) preserves &tau; = {tau_rh:.4f} (&rho; = {rho_rh:.4f}) against Track 1.<br/>"
         f"<b>Prospective SAR & Stereoselectivity:</b> Anchored predictions span [{rel_rng[0]:.4f}, {rel_rng[1]:.4f}] kcal/mol (Track 1) "
         f"and [{hyb_rng[0]:.4f}, {hyb_rng[1]:.4f}] kcal/mol (Track 2). Chiral pairs resolve (R) over (S) cleanly despite exact 0.0000 "
-        f"kcal/mol achiral solvent symmetry: A_001 (-7.4534) vs A_010 (-5.7268, ddG=+1.7266); A_017 (-8.2097) vs A_038 (-6.0812, "
-        f"ddG=+2.1285). C6 substituent medians follow 6-H (-9.9136, n=5) &lt; 6-Cl (-8.9970, n=47) &lt; 6-F (-7.1974, n=2).",
+        f"kcal/mol achiral solvent symmetry: A_001 (&minus;7.4534) vs A_010 (&minus;5.7268, &Delta;&Delta;G = +1.7266); A_017 (&minus;8.2097) vs A_038 (&minus;6.0812, "
+        f"&Delta;&Delta;G = +2.1285). C6 substituent medians follow 6-H (&minus;9.9136, n=5) &lt; 6-Cl (&minus;8.9970, n=47) &lt; 6-F (&minus;7.1974, n=2).",
         body_s,
     ))
     for fig_p, cap_t in [
-        (RESULTS_DIR / "fig2_potency_predictions_and_sar.png", "<b>Figure 3 (Prospective Spectrum):</b> Ranked 54-compound relative predictions anchored at median -9.0000 kcal/mol and C6 core substituent SAR distribution."),
+        (RESULTS_DIR / "fig2_potency_predictions_and_sar.png", "<b>Figure 3 (Prospective Spectrum):</b> Ranked 54-compound relative predictions anchored at median &minus;9.0000 kcal/mol and C6 core substituent SAR distribution."),
         (RESULTS_DIR / "fig3_mbar_overlap_and_hybrid_cv.png", "<b>Figure 4 (Overlap &amp; Public CV):</b> Complex and solvent MBAR adjacent-window overlap distributions vs P11 = 0.05 floor and 5-fold Murcko-scaffold ChEMBL benchmark across 8 models."),
-        (RESULTS_DIR / "fig5_chiral_pose_and_concordance.png", "<b>Figure 5 (Pose, Chirality &amp; Concordance):</b> 35-compound dual-pose Boltzmann flips (A_048 resolved at -1.4517 kcal/mol), enantiomer pocket selectivity inset, and Track 1 vs Track 2 concordance (tau = 0.9930)."),
+        (RESULTS_DIR / "fig5_chiral_pose_and_concordance.png", "<b>Figure 5 (Pose, Chirality &amp; Concordance):</b> 35-compound dual-pose Boltzmann flips (A_048 resolved at &minus;1.4517 kcal/mol), enantiomer pocket selectivity inset, and Track 1 vs Track 2 concordance (&tau; = 0.9930)."),
     ]:
         if fig_p.exists():
-            story.append(KeepTogether([Image(str(fig_p), width=7.1 * inch, height=2.65 * inch), Paragraph(cap_t, cap_s)]))
+            story.append(KeepTogether([Image(str(fig_p), width=6.05 * inch, height=1.94 * inch), Paragraph(cap_t, cap_s)]))
 
     # ------------------------------------------------------------------
     # SECTION 8 & 9: ROADMAP, CONCLUSIONS & LICENSING
     # ------------------------------------------------------------------
     story.append(Paragraph("8. Limitations & Quantitative Engineering Roadmap", h1_s))
     story.append(Paragraph(
-        "Observed campaign bottlenecks (reduced chi2 = 3.8241, Birge = 1.9555, cycle RMSE = 2.9032 kcal/mol, 8/114 complex "
-        "overlaps &lt; 0.05, AIMNet2 ESS = 1.00-5.26) motivate four direct improvements: (1) online Fisher-metric thermodynamic "
-        "trailblazing to replace static lambda schedules on large R/S mirror perturbations and maintain O_{k,k+1} &gt;= 0.10; "
-        "(2) bidirectional non-equilibrium Crooks/NEQ switching trajectories (2-5 ps) for AIMNet2 refinement so variance converges "
-        "without ESS collapse; (3) expanded REST2 solute regions encompassing catalytic triad sidechains with &gt;= 5 ns windows "
+        "Observed campaign bottlenecks (reduced &chi;<sup>2</sup> = 3.8241, Birge = 1.9555, cycle RMSE = 2.9032 kcal/mol, 8/114 complex "
+        "overlaps &lt; 0.05, AIMNet2 ESS = 1.00&ndash;5.26) motivate four direct improvements: (1) online Fisher-metric thermodynamic "
+        "trailblazing to replace static &lambda; schedules on large R/S mirror perturbations and maintain O<sub>k,k+1</sub> &ge; 0.10; "
+        "(2) bidirectional non-equilibrium Crooks/NEQ switching trajectories (2&ndash;5 ps) for AIMNet2 refinement so variance converges "
+        "without ESS collapse; (3) expanded REST2 solute regions encompassing catalytic triad sidechains with &ge; 5 ns windows "
         "on high-hysteresis hubs (max 11.09 kcal/mol); and (4) verified IEEE-754 interval error bounds inside Lean 4.",
         body_s,
     ))
